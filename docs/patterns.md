@@ -62,11 +62,16 @@ existing one does not fit. Deviating is allowed; deviating silently is what prod
   176 ms (FCP 956 → 780 ms); a feature that needs a script must say what it does that HTML and CSS cannot.
 - **SEO is owned by the layout.** `src/layouts/Base.astro` emits title, description, canonical,
   Open Graph, Twitter, JSON-LD (built in `src/lib/seo.ts`) and font preloads. A page passes
-  `description` and optional extra JSON-LD; it never writes `<head>` tags. Every page shares one
-  share image, `SHARE_IMAGE` (`/og/site.png`).
-- **The share image is generated, never drawn by hand.** `src/pages/og/site.png.ts` renders the
-  site's one card with satori and resvg, and every page links to it (owner decision, 2026-09-11:
-  no per-page cards for now). It writes the copy over `src/assets/share/home-ground.png`, rendered
+  `description` and optional extra JSON-LD; it never writes `<head>` tags. A project page passes
+  its product's own card as `ogImage` (`projectShareImage()` in `src/lib/images.ts`); every other
+  page, and a project page whose product has no card yet, shares `SHARE_IMAGE` (`/og/site.png`).
+- **Every current project has its own card, drawn in its own repository.** The product's
+  `design/social-card/social-card.html` is rendered to a 1200x630 JPEG and copied to
+  `src/assets/cards/<slug>.jpg`, named by its slug; `tests/cards.test.mjs` fails when a current
+  project has none, and `pnpm build-check` reads each project page's `og:image` and
+  `twitter:image` (owner decision, 2026-11-26, [#63](https://github.com/martonpaulo/martonpaulo.github.io/issues/63), replacing «no per-page cards» of 2026-09-11 for project pages).
+- **The site's share image is generated, never drawn by hand.** `src/pages/og/site.png.ts` renders
+  the site's card with satori and resvg for every page but the project pages. It writes the copy over `src/assets/share/home-ground.png`, rendered
   by `pnpm share-ground` from `scripts/share-home/ground.html` (the page glow and every product's
   icon, `src/assets/share/<slug>.png`, on a wall in perspective), because satori cannot draw 3D
   transforms or blur. Re-render the ground when a product or its icon changes.
