@@ -40,3 +40,9 @@ jobs:
       - run: pnpm test
       # The archive's folders and db/earlier.json agree (#42).
       - run: pnpm archive-check
+
+      # The page frame in the three engines visitors use: the navigation stays at the top, covers no
+      # content and no page scrolls sideways, at phone, tablet and desktop sizes (#76).
+      - run: pnpm exec playwright-core install --with-deps chromium webkit firefox
+      - run: pnpm build
+      - run: pnpm engines-check
