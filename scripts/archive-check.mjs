@@ -1,7 +1,10 @@
 // Fails when db/earlier.json and the archive disagree (#42): a folder with no entry, an entry
 // with no folder that is not marked planned, or a planned entry that is already archived.
 //
-//   node scripts/archive-check.mjs [--site DIR | --live [--base URL]]
+//   node scripts/archive-check.mjs [--site DIR | --live [--base URL]] [--earlier FILE]
+//
+// --earlier FILE reads that list instead of db/earlier.json, for the tests: with no planned entry
+// in the real list, they need a fixture that has one.
 //
 // An entry counts as archived when its live address answers: a folder in the repository that is
 // not published yet is not reachable, so its entry stays planned. The live archive, served
@@ -31,7 +34,9 @@ const ARCHIVE = "https://github.com/martonpaulo/archive.git";
 const FOLDER_ANSWER = 200;
 // The archive's answer off a folder: GitHub Pages' 404, with the page that sends the visitor on.
 const ABSENT_ANSWER = 404;
-const earlier = JSON.parse(readFileSync(new URL("../db/earlier.json", import.meta.url), "utf8"));
+const earlier = JSON.parse(
+  readFileSync(argument("--earlier") ?? new URL("../db/earlier.json", import.meta.url), "utf8"),
+);
 const site = JSON.parse(readFileSync(new URL("../db/site.json", import.meta.url), "utf8"));
 
 function siteFolders(dir) {

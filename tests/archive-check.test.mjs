@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "node:test";
+import { after, test } from "node:test";
 
 const script = new URL("../scripts/archive-check.mjs", import.meta.url).pathname;
 const earlier = JSON.parse(readFileSync(new URL("../db/earlier.json", import.meta.url), "utf8"));
@@ -19,6 +19,25 @@ function run(folders) {
     rmSync(site, { recursive: true, force: true });
   }
 }
+
+// The real list has no planned entry once every project is archived, so the planned-entry tests
+// read a copy of it with one (#75): the script's --earlier option points at that copy.
+const fixtureDir = mkdtempSync(join(tmpdir(), "archive-earlier-"));
+const withPlanned = join(fixtureDir, "earlier.json");
+writeFileSync(
+  withPlanned,
+  JSON.stringify([
+    ...earlier,
+    {
+      slug: "planned-fixture",
+      project: "planned-fixture",
+      planned: true,
+      period: { from: 2026, to: 2026 },
+    },
+  ]),
+);
+after(() => rmSync(fixtureDir, { recursive: true, force: true }));
+const plannedSlug = "planned-fixture";
 
 const built = earlier.filter((entry) => !entry.planned).map((entry) => entry.slug);
 
@@ -73,8 +92,10 @@ test("live: an entry whose folder answers 404 fails", async () => {
 });
 
 test("live: a planned entry that already answers fails", async () => {
-  const planned = earlier.find((entry) => entry.planned).slug;
-  const result = await runLive((slug) => (built.includes(slug) || slug === planned ? 200 : 404));
+  const planned = plannedSlug;
+  const result = await runLive((slug) => (built.includes(slug) || slug === planned ? 200 : 404), {
+    args: ["--live", "--earlier", withPlanned],
+  });
   assert.equal(result.status, 1);
   assert.match(result.stdout, new RegExp(`PLANNED ${planned}`));
 });
@@ -135,15 +156,15 @@ function fixtureArchive(folders) {
 }
 
 test("clone: a folder whose live address answers 404 keeps its entry planned", async () => {
-  const planned = earlier.find((entry) => entry.planned).slug;
+  const planned = plannedSlug;
   const { root, env } = fixtureArchive([...built, planned]);
   try {
     const served = (slug) => (built.includes(slug) ? 200 : 404);
-    const kept = await runLive(served, { args: [], env });
+    const kept = await runLive(served, { args: ["--earlier", withPlanned], env });
     assert.equal(kept.status, 0, kept.stdout);
     assert.match(kept.stdout, /archive check OK \(/);
     const hidden = await runLive((slug) => (slug === built[0] ? 404 : served(slug)), {
-      args: [],
+      args: ["--earlier", withPlanned],
       env,
     });
     assert.equal(hidden.status, 1);
@@ -181,7 +202,9 @@ test("neither source readable: fails in CI", async () => {
 // Off the proxy no Cloudflare rule redirects a missing folder, so a redirect is no longer the
 // archive's "absent" answer: it is read as an error, never as a folder that is not there (#75).
 test("live: a redirect is never read as absent", async () => {
-  const result = await runLive((slug) => (built.includes(slug) ? 200 : 301));
+  const result = await runLive((slug) =>
+    slug === built[0] ? 301 : built.includes(slug) ? 200 : 404,
+  );
   assert.equal(result.status, 1);
   assert.match(result.stdout, /UNREAD \S+: \S+ answers 301/);
 });
