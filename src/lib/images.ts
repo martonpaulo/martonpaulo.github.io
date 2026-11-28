@@ -1,4 +1,5 @@
 /** Responsive image settings shared by every place a project image renders. */
+import type { ShareImage } from "./pages";
 import type { Project } from "./projects";
 
 /**
@@ -93,3 +94,9 @@ const cards = import.meta.glob<{ default: ImageMetadata }>("../assets/cards/*.jp
 /** A project's social card, or undefined when the product draws none. */
 export const projectCard = (slug: string): ImageMetadata | undefined =>
   cards[`../assets/cards/${slug}.jpg`]?.default;
+
+/** A project page's share image: the product's own card when it has one (#63). */
+export function projectShareImage(slug: string): ShareImage | undefined {
+  const card = projectCard(slug);
+  return card && { path: card.src, type: "image/jpeg" };
+}

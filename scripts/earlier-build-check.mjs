@@ -9,12 +9,13 @@
 // the repository of a project that has no public source link. Every indexed page's meta
 // description keeps the length search engines show whole (#59). A subject folded into another
 // leaves a redirect page that is not in the sitemap (#69). No footer links Earlier work (#68).
-// Every page carries the security and referrer policies (#75).
+// Every page carries the security and referrer policies (#75). A project page shares its own card (#63).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { descriptionLength } from "../src/lib/descriptions.ts";
 import { shownFigures } from "../src/lib/figures.ts";
+import { SHARE_IMAGE } from "../src/lib/pages.ts";
 import { CONTENT_SECURITY_POLICY, REFERRER_POLICY } from "../src/lib/policies.ts";
 import { homeProjects, rankedProjects } from "../src/lib/status.ts";
 import {
@@ -229,8 +230,29 @@ for (const file of walk(dist)) {
 }
 if (policed === 0) problems.push(`POLICY ${dist}: no page from the base layout`);
 
+// A project page shares its product's own card when one exists, else the site's image (#63): both
+// og:image and twitter:image, absolute, and the card's file is in the build.
+// Astro names a built image after the first source file with its content, so only the folder is read.
+const BUILT_CARD = new RegExp(`^${site.url.replace(/\/$/, "")}/_astro/[\\w.-]+\\.jpg$`);
+const OG_IMAGE = /<meta property="og:image" content="([^"]*)"/;
+const TWITTER_IMAGE = /<meta name="twitter:image" content="([^"]*)"/;
+let shared = 0;
+for (const project of projects.filter(hasPage)) {
+  const html = page(pagePath(project));
+  const og = OG_IMAGE.exec(html)?.[1];
+  const card = existsSync(new URL(`../src/assets/cards/${project.slug}.jpg`, import.meta.url));
+  if (!og) problems.push(`SHARE ${pagePath(project)}: no og:image`);
+  else if (card ? !BUILT_CARD.test(og) : og !== new URL(SHARE_IMAGE.path, site.url).href)
+    problems.push(`SHARE ${pagePath(project)}: og:image ${og}, card ${card ? "exists" : "absent"}`);
+  else if (card && !existsSync(join(dist, new URL(og).pathname)))
+    problems.push(`SHARE ${pagePath(project)}: ${og} is not in ${dist}`);
+  if (og && TWITTER_IMAGE.exec(html)?.[1] !== og)
+    problems.push(`SHARE ${pagePath(project)}: twitter:image differs from og:image`);
+  shared += 1;
+}
+
 for (const line of problems) say(line);
 if (problems.length) process.exit(1);
 say(
-  `earlier build check OK (${unlisted.length} unlisted pages, ${described} descriptions, ${policed} pages with policies)`,
+  `earlier build check OK (${unlisted.length} unlisted pages, ${described} descriptions, ${policed} pages with policies, ${shared} project share images)`,
 );

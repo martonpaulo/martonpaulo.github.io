@@ -9,7 +9,13 @@ import Eyebrow from "../components/Eyebrow.astro";
 import KindLabels from "../components/KindLabels.astro";
 import Base from "../layouts/Base.astro";
 import { byYear, getCopy, getProjects, getSite } from "../lib/db";
-import { heroImageSizes, heroImageWidths, imageQuality, projectCard } from "../lib/images";
+import {
+  heroImageSizes,
+  heroImageWidths,
+  imageQuality,
+  projectCard,
+  projectShareImage,
+} from "../lib/images";
 import {
   discontinuedNotice,
   hasPage,
@@ -51,6 +57,7 @@ const card = projectCard(project.slug);
   title={project.name}
   description={description}
   ogType="article"
+  ogImage={projectShareImage(project.slug)}
   jsonLd={[softwareNode(site, project)]}
   noindex={isDiscontinued(project)}
 >
