@@ -109,7 +109,7 @@ scrollbar's room, so nothing moves sideways between a short page and a long one
 ([#43](https://github.com/martonpaulo/martonpaulo.github.io/issues/43)).
 
 **Copy in the first person, plain and short.** The home page opens with the name and role as an
-eyebrow and one claim as the heading: "Software made with care". Section headings are
+eyebrow and one claim as the heading: "From idea to shipped product". Section headings are
 nouns ("Work", "Lately", "Get in touch"), not greetings, and no heading ends in a full stop. No adjectives about passion; the
 projects carry that.
 

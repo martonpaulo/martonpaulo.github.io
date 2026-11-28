@@ -10,17 +10,17 @@
     "newTabSite": "(opens the project's own site in a new tab)"
   },
   "home": {
-    "greeting": "Software<br />made with care",
-    "featuredHeading": "Things I've made",
+    "greeting": "From idea<br />to shipped product",
+    "featuredHeading": "Selected work",
     "allWork": "All projects",
     "nowHeading": "Lately",
-    "moreAbout": "More about me"
+    "moreAbout": "How I work"
   },
   "projects": {
     "title": "Projects",
-    "lede": "Everything I build and look after today.",
+    "lede": "Products I designed, built and still maintain, with a live version or the source code where it is public.",
     "note": "Ranked by real use, availability and recent work. Retired, older and study projects are under Earlier work.",
-    "description": "Everything Marton Paulo has built: web, macOS and iOS apps, a browser extension, tablet plugins, a typeface and libraries, with live demos and source code.",
+    "description": "Software Marton Paulo designed, built and maintains: web, macOS and iOS apps, a browser extension, tablet plugins, a typeface and libraries, with live demos.",
     "listHeading": "All projects",
     "filterLabel": "Filter by subject",
     "filterAll": "Everything",
@@ -52,7 +52,7 @@
   },
   "about": {
     "title": "About",
-    "description": "{name}, {role} in {location}: what he builds, the stack he works with, the languages he speaks and life off the keyboard.",
+    "description": "{name}, {role} in {location}: how he ships with AI coding agents, the stack he works with, his education and the languages he speaks.",
     "biographyLabel": "Biography",
     "nowHeading": "Lately",
     "stackHeading": "What I work with",
@@ -61,7 +61,7 @@
   },
   "contact": {
     "title": "Get in touch",
-    "lede": "Email is the fastest way to reach {givenName}. LinkedIn works too, and all the code is on GitHub.",
+    "lede": "To talk about a role or a project, email {givenName}: it is the fastest way to reach him. His work history is on LinkedIn, and his public code is on GitHub.",
     "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
     "sourceLink": "Source on GitHub"
   },

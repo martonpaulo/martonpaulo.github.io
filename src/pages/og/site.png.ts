@@ -115,7 +115,7 @@ export const GET: APIRoute = async () => {
                   marginTop: 22,
                   maxWidth: 470,
                 }),
-                // Two lines, broken after the title ("Senior full-stack developer / and vibe coder").
+                // The role wraps at the width below ("Senior full-stack / developer").
                 text(person.role, {
                   fontSize: 36,
                   fontWeight: 500,
