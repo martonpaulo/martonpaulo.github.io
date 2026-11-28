@@ -33,7 +33,8 @@
     "kinds-check": "node scripts/kinds.mjs --check",
     "layout-check": "node scripts/layout-check.mjs dist",
     "text-width-check": "python3 scripts/text_width_check.py src dist",
-    "state-check": "node scripts/state-check.mjs dist"
+    "state-check": "node scripts/state-check.mjs dist",
+    "engines-check": "node scripts/engines-check.mjs dist"
   },
   "packageManager": "pnpm@11.7.0",
   "dependencies": {

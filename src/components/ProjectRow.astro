@@ -26,41 +26,65 @@ const { nav } = await getCopy();
        keyboard: the name is the one stop, and the icon is the larger target a
        pointer finds first. */
   }
-  <a
-    class="project-row__icon-link"
-    href={item.href}
-    tabindex="-1"
-    aria-hidden="true"
-    {...linkAttributes}
-  >
-    <Image
-      class="project-row__icon"
-      src={item.icon}
-      alt=""
-      width={ROW_ICON_SIZE}
-      height={ROW_ICON_SIZE}
-      densities={[1, 2]}
-      loading="lazy"
-      decoding="async"
-    />
-  </a>
+  {
+    item.href ? (
+      <a
+        class="project-row__icon-link"
+        href={item.href}
+        tabindex="-1"
+        aria-hidden="true"
+        {...linkAttributes}
+      >
+        <Image
+          class="project-row__icon"
+          src={item.icon}
+          alt=""
+          width={ROW_ICON_SIZE}
+          height={ROW_ICON_SIZE}
+          densities={[1, 2]}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    ) : (
+      /* An Earlier work entry with no published page and no public repository links nowhere (#75). */
+      <span class="project-row__icon-link">
+        <Image
+          class="project-row__icon"
+          src={item.icon}
+          alt=""
+          width={ROW_ICON_SIZE}
+          height={ROW_ICON_SIZE}
+          densities={[1, 2]}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+    )
+  }
   <div class="project-row__text">
     <Heading class="project-row__title">
-      <a href={item.href} {...linkAttributes}>
-        <span class="project-row__name">{item.name}</span>
-        {
-          item.external && (
-            <>
-              <span class="project-row__arrow" aria-hidden="true">
-                ↗
-              </span>
-              <span class="visually-hidden">
-                {item.external === "site" ? nav.newTabSite : nav.newTab}
-              </span>
-            </>
-          )
-        }
-      </a>
+      {
+        item.href ? (
+          <a href={item.href} {...linkAttributes}>
+            <span class="project-row__name">{item.name}</span>
+            {item.external && (
+              <>
+                <span class="project-row__arrow" aria-hidden="true">
+                  ↗
+                </span>
+                <span class="visually-hidden">
+                  {item.external === "site" ? nav.newTabSite : nav.newTab}
+                </span>
+              </>
+            )}
+          </a>
+        ) : (
+          <span class="project-row__unlinked">
+            <span class="project-row__name">{item.name}</span>
+          </span>
+        )
+      }
     </Heading>
     <p class="project-row__tagline">{item.tagline}</p>
   </div>

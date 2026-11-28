@@ -22,7 +22,10 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
-import { launchChrome, openBuilt } from "./lib/browser.mjs";
+import sharp from "sharp";
+
+import { launchChrome, openBuilt, scrollToMiddle } from "./lib/browser.mjs";
+import { exitOnFailures } from "./lib/failures.mjs";
 import { serveDist } from "./lib/serve-dist.mjs";
 import { subjectPath } from "../src/lib/subjects.ts";
 
@@ -61,6 +64,19 @@ const ARROW_PAGES = ["/", "/projects/"];
 const ARROW = 'a [aria-hidden="true"]';
 /** Pixels below the arrow's box that an underline offset can reach. */
 const UNDERLINE_REACH = 6;
+/**
+ * How far, on 0 to 255, one channel of a pixel may change between two shots of the same arrow:
+ * Chromium dithers the page light's gradients, so a repaint can move a pixel by one level (#76),
+ * while an underline moves its pixels by far more.
+ */
+const DITHER = 2;
+
+/** Whether two PNG shots of one box differ by no more than the light's dithering. */
+async function sameInk(first, second) {
+  const [a, b] = await Promise.all([first, second].map((png) => sharp(png).raw().toBuffer()));
+  if (a.length !== b.length) return false;
+  return a.every((value, index) => Math.abs(value - b[index]) <= DITHER);
+}
 
 /** The widths where a row's meta sits beside the name, centred in the row (#66). */
 const ROW_WIDTHS = [1024, 1280];
@@ -293,7 +309,7 @@ try {
     for (let index = 0; index < (await marks.count()); index += 1) {
       const arrow = marks.nth(index);
       const link = arrow.locator("xpath=ancestor::a[1]");
-      await arrow.scrollIntoViewIfNeeded();
+      await scrollToMiddle(arrow);
       await link.hover();
       await arrow.evaluate((mark) => mark.style.setProperty("color", "transparent", "important"));
       const box = await arrow.boundingBox();
@@ -304,7 +320,7 @@ try {
         for (const part of [anchor, ...anchor.querySelectorAll("*")])
           part.style.setProperty("text-decoration-line", "none", "important");
       });
-      if (!hovered.equals(await shot()))
+      if (!(await sameInk(hovered, await shot())))
         failures.push(
           `${path}: the arrow of «${(await link.innerText()).trim().split("\n")[0]}» is underlined on hover`,
         );
@@ -320,8 +336,5 @@ try {
   close();
 }
 
-if (failures.length > 0) {
-  process.stderr.write(`${failures.join("\n")}\n`);
-  process.exit(1);
-}
+exitOnFailures(failures);
 process.stdout.write("layout-check: pass\n");

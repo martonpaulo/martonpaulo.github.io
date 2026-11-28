@@ -26,8 +26,9 @@ import { join, relative, sep } from "node:path";
 
 import sharp from "sharp";
 
-import { launchChrome, openBuilt } from "./lib/browser.mjs";
+import { launchChrome, openBuilt, scrollToMiddle } from "./lib/browser.mjs";
 import { ratio } from "./lib/contrast.mjs";
+import { exitOnFailures } from "./lib/failures.mjs";
 import { serveDist } from "./lib/serve-dist.mjs";
 
 const dist = process.argv[2];
@@ -306,7 +307,7 @@ try {
         await shot(target, `${name}-${label}`);
         return look;
       };
-      if (!family.hidden) await target.scrollIntoViewIfNeeded();
+      if (!family.hidden) await scrollToMiddle(target);
       await release();
 
       // Rest, or current.
@@ -357,7 +358,7 @@ try {
         );
         if (index >= 0) {
           const other = page.locator(CONTROL).nth(index);
-          await other.scrollIntoViewIfNeeded();
+          await scrollToMiddle(other);
           await release();
           const resting = await lookOf(other);
           await other.hover();
@@ -387,7 +388,7 @@ try {
     const where = `${family.name} disabled, ${sample.path}`;
     await visit(sample.path);
     const target = page.locator(CONTROL).nth(sample.index);
-    await target.scrollIntoViewIfNeeded();
+    await scrollToMiddle(target);
     await target.evaluate((element) => element.setAttribute("aria-disabled", "true"));
     await release();
     const rest = await lookOf(target);
@@ -456,10 +457,7 @@ try {
   close();
 }
 
-if (failures.length > 0) {
-  process.stderr.write(`${[...new Set(failures)].join("\n")}\n`);
-  process.exit(1);
-}
+exitOnFailures(failures);
 process.stdout.write(
   `state-check: ${FAMILIES.length} families, ${rendered} renders in ${SCHEMES.length} schemes, pass\n`,
 );

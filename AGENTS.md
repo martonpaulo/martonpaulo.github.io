@@ -9,7 +9,7 @@
 - Benefit-first description: Marton Paulo's personal site: a static portfolio of projects, skills and contact links, built with Astro from a few JSON files and published to GitHub Pages at martonpaulo.com.
 - Repository: `martonpaulo/martonpaulo.github.io` (public)
 - Public identifiers: the domain `martonpaulo.com`. The npm package name is private and never published.
-- Landing page: the site itself, canonical URL `https://martonpaulo.com`, served by GitHub Pages from this repository's `Deploy` workflow behind the owner-managed Cloudflare proxy. The certificate and proxy details, and the GitHub settings that look wrong but are settled, are in `docs/hosting.md`.
+- Landing page: the site itself, canonical URL `https://martonpaulo.com`, served by GitHub Pages from this repository's `Deploy` workflow, its DNS record off the Cloudflare proxy ([#75](https://github.com/martonpaulo/martonpaulo.github.io/issues/75)). The certificate and header details, and the GitHub settings that look wrong but are settled, are in `docs/hosting.md`.
 - Icon: `public/favicon.svg`
 - Skill packs: core, design, web
 - License: `MIT`
@@ -50,15 +50,16 @@ Before editing under a path, read the file its row names. A module with rules of
 with its reason. Read it before proposing a feature. `docs/patterns.md` holds the patterns the code
 repeats; a change that would break one, or establish a new one, stops and asks the owner first.
 
-| Command         | What it does                                                                                                                                                   |
-| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`      | Astro dev server at `http://localhost:4321`                                                                                                                    |
-| `pnpm check`    | `astro check`: type-checks `.astro` and `.ts`, validates every `db/*.json` against its schema                                                                  |
-| `pnpm lint`     | ESLint, Prettier in check mode, then the repository text checks in `scripts/`                                                                                  |
-| `pnpm format`   | Prettier in write mode                                                                                                                                         |
-| `pnpm test`     | Node's test runner over `tests/`: invariants in `db/` the schema cannot express                                                                                |
-| `pnpm build`    | Static build into `dist/`, including sitemap, share images and redirects                                                                                       |
-| `pnpm validate` | `check`, `lint`, `test`, the archive and kinds checks, `build`, then the build, text-width, layout and state checks over `dist/`; the gate before every commit |
+| Command              | What it does                                                                                                                                                                                                          |
+| :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`           | Astro dev server at `http://localhost:4321`                                                                                                                                                                           |
+| `pnpm check`         | `astro check`: type-checks `.astro` and `.ts`, validates every `db/*.json` against its schema                                                                                                                         |
+| `pnpm lint`          | ESLint, Prettier in check mode, then the repository text checks in `scripts/`                                                                                                                                         |
+| `pnpm format`        | Prettier in write mode                                                                                                                                                                                                |
+| `pnpm test`          | Node's test runner over `tests/`: invariants in `db/` the schema cannot express                                                                                                                                       |
+| `pnpm build`         | Static build into `dist/`, including sitemap, share images and redirects                                                                                                                                              |
+| `pnpm validate`      | `check`, `lint`, `test`, the archive and kinds checks, `build`, then the build, text-width, layout and state checks over `dist/`; the gate before every commit                                                        |
+| `pnpm engines-check` | The page frame in Chromium, WebKit and Firefox at phone, tablet and desktop sizes over `dist/`; the Validate workflow runs every engine, and on the Mac it takes one engine name, such as `pnpm engines-check webkit` |
 
 ## Instruction hierarchy and sources of truth
 

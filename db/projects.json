@@ -45,7 +45,6 @@
     "stack": ["Swift", "SwiftUI", "IMAP", "OAuth 2.0"],
     "tags": ["macos", "productivity", "email"],
     "links": {
-      "live": "https://mailbell.martonpaulo.com/",
       "source": "https://github.com/martonpaulo/mailbell"
     },
     "status": "discontinued",
@@ -139,7 +138,6 @@
     "stack": ["React", "TypeScript", "Vite"],
     "tags": ["local-first", "tools", "print"],
     "links": {
-      "live": "https://todoprint.martonpaulo.com/",
       "source": "https://github.com/martonpaulo/todo-print"
     },
     "status": "discontinued",
@@ -195,9 +193,7 @@
     "year": 2026,
     "stack": ["Swift", "SwiftUI", "Core Data", "CloudKit", "EventKit"],
     "tags": ["ios", "macos", "productivity", "local-first"],
-    "links": {
-      "live": "https://smartdesk.martonpaulo.com/"
-    },
+    "links": {},
     "note": "Personal app, never released. Its page describes what it did.",
     "status": "discontinued",
     "discontinuedOn": "2026-10",
@@ -216,9 +212,7 @@
     "year": 2026,
     "stack": ["Swift", "SwiftUI", "Google People API"],
     "tags": ["ios", "contacts", "local-first"],
-    "links": {
-      "live": "https://orbit.martonpaulo.com/"
-    },
+    "links": {},
     "note": "Personal app, not released. The page says what it will do.",
     "status": "discontinued",
     "tile": "lilac",
@@ -279,7 +273,6 @@
     "stack": ["React", "TypeScript", "React Flow", "ELK", "GitHub API"],
     "tags": ["developer-tools", "data-visualization"],
     "links": {
-      "live": "https://issues.martonpaulo.com/",
       "source": "https://github.com/martonpaulo/issues-graph"
     },
     "status": "discontinued",
@@ -372,12 +365,11 @@
     "stack": ["React", "TypeScript", "Airtable"],
     "tags": ["languages", "data"],
     "links": {
-      "live": "https://linguae.martonpaulo.com/",
       "source": "https://github.com/martonpaulo/linguae"
     },
     "status": "discontinued",
     "discontinuedOn": "2026-11",
-    "discontinuedReason": "No longer maintained; its last build stays in the archive.",
+    "discontinuedReason": "No longer maintained; its language list stays in the archive.",
     "kinds": ["web"],
     "cardAlt": "Linguae on a rose card: the language table with its filters, codes and status chips such as vigorous, threatened and endangered.",
     "gradient": "linear-gradient(135deg,#6a1030 0%,#86193d 38%,#a52a52 68%,#c64b72 100%)",

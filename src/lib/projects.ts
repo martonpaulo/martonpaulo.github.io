@@ -80,8 +80,10 @@ export const earlierPath = "/projects/earlier/";
 export interface RowItem {
   key: string;
   name: string;
-  href: string;
-  /** Where the link leaves the site for, opening in a new tab: a project's own site, or the archive. */
+  /** Null for an Earlier work entry with no published page and no public repository (#75). */
+  href: string | null;
+  /** Where the link leaves the site for, opening in a new tab: a project's own site, or the archive
+   * or a repository, which take the plain new-tab words. */
   external: false | "site" | "archive";
   tagline: string;
   icon: ImageMetadata;

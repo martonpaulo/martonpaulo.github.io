@@ -5,7 +5,25 @@
 // the same checks without the variable.
 import { existsSync } from "node:fs";
 
-import { chromium } from "playwright-core";
+import { chromium, firefox, webkit } from "playwright-core";
+
+/** The three engines a visitor's browser runs on, as Playwright ships them (#76). */
+export const ENGINES = { chromium, webkit, firefox };
+
+/**
+ * Launches Playwright's own build of `name` (chromium, webkit or firefox) headless; it throws
+ * naming the install command when that build is missing.
+ */
+export async function launchEngine(name, options = {}) {
+  try {
+    return await ENGINES[name].launch({ headless: true, ...options });
+  } catch (error) {
+    throw new Error(
+      `${name} did not start; install the engines with \`pnpm exec playwright-core install chromium webkit firefox\``,
+      { cause: error },
+    );
+  }
+}
 
 const TESTING_APP = "/Applications/Google Chrome for Testing.app";
 const TESTING_BINARY = "Contents/MacOS/Google Chrome for Testing";
@@ -26,6 +44,17 @@ export async function launchChrome(options = {}) {
     if (!executablePath) throw error;
     return chromium.launch({ executablePath, headless: true, ...options });
   }
+}
+
+/**
+ * Scrolls `locator`'s element to the middle of the window at once. The navigation bar is fixed over
+ * the top of the window (#76), so an element scrolled only until it shows can sit under the bar,
+ * where a hover reaches the bar instead.
+ */
+export function scrollToMiddle(locator) {
+  return locator.evaluate((element) =>
+    element.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }),
+  );
 }
 
 /** Opens `path` of the build served at `origin` in `page`; throws when it does not answer 200. */

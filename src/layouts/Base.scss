@@ -9,9 +9,31 @@
   border-radius: var(--radius-pill);
   z-index: 20;
 
+  // Below the navigation, so the focused link covers none of its items (#76).
   &:focus {
-    top: var(--space-3);
+    top: calc(var(--nav-block) + 2 * var(--space-3));
   }
+}
+
+// A disc of --glow-size blurred by --glow-blur, drawn as a radial gradient with no `filter`: WebKit
+// drops a filter whose buffer passes its size limit: on a phone at a pixel ratio of 3 neither
+// `filter: blur()` disc this large was drawn, and on a Retina desktop one could go missing (#76).
+// The stops follow a Gaussian blur's fall-off across the disc's edge, one blur radius apart, out to
+// twice the blur.
+@mixin blurred-disc($color) {
+  $edge: "var(--glow-size) / 2";
+  $blur: "var(--glow-blur)";
+  width: calc(var(--glow-size) + 4 * var(--glow-blur));
+  height: calc(var(--glow-size) + 4 * var(--glow-blur));
+  margin: calc(-2 * var(--glow-blur));
+  background: radial-gradient(
+    circle closest-side,
+    #{$color} calc(#{$edge} - 2 * #{$blur}),
+    color-mix(in srgb, #{$color} 84%, transparent) calc(#{$edge} - #{$blur}),
+    color-mix(in srgb, #{$color} 50%, transparent) calc(#{$edge}),
+    color-mix(in srgb, #{$color} 16%, transparent) calc(#{$edge} + #{$blur}),
+    transparent calc(#{$edge} + 2 * #{$blur})
+  );
 }
 
 // Ambient light: two blurred discs, one blue and one teal, sit still at the
@@ -27,22 +49,20 @@
   &::after {
     content: "";
     position: absolute;
-    width: var(--glow-size);
-    height: var(--glow-size);
-    border-radius: 50%;
-    filter: blur(var(--glow-blur));
   }
 
   &::before {
     top: calc(-0.4 * var(--glow-size));
     left: calc(50% - 0.8 * var(--glow-size));
-    background: color-mix(in srgb, var(--bg-glow) var(--glow-strength), transparent);
+    @include blurred-disc(color-mix(in srgb, var(--bg-glow) var(--glow-strength), transparent));
   }
 
   &::after {
     top: calc(-0.2 * var(--glow-size));
     left: calc(50% + 0.1 * var(--glow-size));
-    background: color-mix(in srgb, var(--bg-glow-cool) var(--glow-strength-cool), transparent);
+    @include blurred-disc(
+      color-mix(in srgb, var(--bg-glow-cool) var(--glow-strength-cool), transparent)
+    );
   }
 }
 

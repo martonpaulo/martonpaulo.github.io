@@ -14,17 +14,17 @@ sends an agent here before it edits `.github/`.
 - The canonical URL is `https://martonpaulo.com`, served by GitHub Pages from the `Deploy`
   workflow. The domain is registered at Hostinger and its DNS is delegated to Cloudflare
   nameservers; both are owner-managed and nothing in this repository touches them.
-- HTTPS is terminated by the Cloudflare proxy in front of GitHub Pages, so
-  `http://martonpaulo.com/` already answers `301` to the HTTPS canonical.
-- Because the apex `A` records resolve to Cloudflare rather than to the GitHub Pages addresses,
-  GitHub cannot issue its own certificate: `PUT /repos/martonpaulo/martonpaulo.github.io/pages`
-  with `https_enforced: true` fails with `404 The certificate does not exist yet`, and the Pages
-  metadata keeps `https_enforced: false` and an `http://` `html_url`. That mismatch is expected and
-  is not a defect to fix from this repository.
-- It affects no visitor only while Cloudflare can accept the origin's `*.github.io` certificate for
-  the apex: under Full (strict) every uncached path answers `526`
-  ([#40](https://github.com/martonpaulo/martonpaulo.github.io/issues/40)), because a strict origin
-  check matches the requested or target hostname and the apex's target is an IP.
+- The DNS record is a DNS-only `CNAME` to `martonpaulo.github.io`, off the Cloudflare proxy, so
+  GitHub Pages serves the site and its own certificate and redirects `http://` to HTTPS
+  ([#75](https://github.com/martonpaulo/martonpaulo.github.io/issues/75), owner decision of
+  2026-11-28 in [martonpaulo/domain#20](https://github.com/martonpaulo/domain/issues/20)): Spanish
+  ISPs block Cloudflare addresses during LaLiga matches, and the proxy left the site blank there.
+- `www.martonpaulo.com` is also a DNS-only `CNAME` to `martonpaulo.github.io`; GitHub Pages
+  redirects it to the apex, since this repository's custom domain is the apex.
+- GitHub Pages sends no custom header. The content security policy and the referrer policy are
+  `meta` tags in `src/layouts/Base.astro`, from `src/lib/policies.ts`, and `pnpm build-check`
+  fails on a page without them. HSTS, `X-Content-Type-Options`, `X-Frame-Options` and CSP
+  `frame-ancestors` cannot be sent from a static page, so the site goes without them.
 - Since 2026-09-09 each sibling project is served on its own subdomain
   (`https://<product>.martonpaulo.com/`, one GitHub Pages custom domain per repository).
 
@@ -37,7 +37,7 @@ sends an agent here before it edits `.github/`.
   footer year current. It writes the deployed commit to `/build.txt` and its last step reads the
   live site back with `scripts/live_build_check.py`.
 - `Live` requests uncached paths after each deploy and daily, and fails on any non-2xx answer: the
-  proxy's settings change without a commit, and a cached page hides a refused origin.
+  DNS and Pages settings change without a commit, and a cached page hides a refused origin.
   Its `archive` job compares `db/earlier.json` with the archive's folders the same way, since a
   folder can be added there without a commit here
   ([#42](https://github.com/martonpaulo/martonpaulo.github.io/issues/42)).

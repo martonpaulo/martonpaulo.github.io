@@ -1,11 +1,15 @@
 // Fails when db/earlier.json and the archive disagree (#42): a folder with no entry, an entry
 // with no folder that is not marked planned, or a planned entry that is already archived.
 //
-//   node scripts/archive-check.mjs [--site DIR | --live [--base URL]]
+//   node scripts/archive-check.mjs [--site DIR | --live [--base URL]] [--earlier FILE]
 //
-// An entry counts as archived when its live address answers: a folder in the repository that
-// Cloudflare still redirects away is not reachable, so its entry stays planned. The live archive
-// answers 200 at a project folder and redirects every other path, so it proves each entry but
+// --earlier FILE reads that list instead of db/earlier.json, for the tests: with no planned entry
+// in the real list, they need a fixture that has one.
+//
+// An entry counts as archived when its live address answers: a folder in the repository that is
+// not published yet is not reachable, so its entry stays planned. The live archive, served
+// straight from GitHub Pages off the Cloudflare proxy (#75), answers 200 at a project folder and
+// 404 at every other path, so it proves each entry but
 // cannot list a folder that has no entry; that direction needs the repository's folder list,
 // from --site DIR or a shallow, treeless clone of the private martonpaulo/archive, which works
 // wherever git can read it (the Mac). CI has no token for that repository, so
@@ -28,11 +32,11 @@ const argument = (name) => {
 
 const ARCHIVE = "https://github.com/martonpaulo/archive.git";
 const FOLDER_ANSWER = 200;
-// The archive's answer off a folder: a 3xx redirect to martonpaulo.com/404.
-const REDIRECT_FIRST = 300;
-const REDIRECT_LAST = 399;
-const isRedirect = (status) => status >= REDIRECT_FIRST && status <= REDIRECT_LAST;
-const earlier = JSON.parse(readFileSync(new URL("../db/earlier.json", import.meta.url), "utf8"));
+// The archive's answer off a folder: GitHub Pages' 404, with the page that sends the visitor on.
+const ABSENT_ANSWER = 404;
+const earlier = JSON.parse(
+  readFileSync(argument("--earlier") ?? new URL("../db/earlier.json", import.meta.url), "utf8"),
+);
 const site = JSON.parse(readFileSync(new URL("../db/site.json", import.meta.url), "utf8"));
 
 function siteFolders(dir) {
@@ -63,8 +67,8 @@ function clonedFolders() {
   }
 }
 
-// Each entry's live status: true when its folder answers 200, false when the archive redirects
-// it away. Any other answer, or no answer, fails the check: it is never read as "absent".
+// Each entry's live status: true when its folder answers 200, false when the archive answers 404.
+// Any other answer, or no answer, fails the check: it is never read as "absent".
 async function liveFolders(base) {
   const present = new Set();
   const unread = new Set();
@@ -75,7 +79,7 @@ async function liveFolders(base) {
       try {
         const response = await fetch(url, { redirect: "manual" });
         if (response.status === FOLDER_ANSWER) present.add(entry.slug);
-        else if (!isRedirect(response.status)) {
+        else if (response.status !== ABSENT_ANSWER) {
           unread.add(entry.slug);
           problems.push(`UNREAD ${entry.slug}: ${url} answers ${response.status}`);
         }
@@ -131,7 +135,7 @@ if (present.size === 0) {
 const listed = new Set(earlier.map((entry) => entry.slug));
 const missing = (slug) =>
   folders?.has(slug)
-    ? `MISSING ${slug}: the archive repository has its folder but its live address redirects away; keep it planned until it answers`
+    ? `MISSING ${slug}: the archive repository has its folder but its live address answers 404; keep it planned until it answers`
     : `MISSING ${slug}: no archive folder and not planned`;
 problems.push(
   ...[...(folders ?? [])]

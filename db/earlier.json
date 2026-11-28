@@ -2,7 +2,6 @@
   {
     "slug": "orbit",
     "project": "orbit",
-    "planned": true,
     "period": {
       "from": 2026,
       "to": 2026
@@ -35,7 +34,6 @@
   {
     "slug": "smart-desk",
     "project": "smart-desk",
-    "planned": true,
     "period": {
       "from": 2025,
       "to": 2026
@@ -44,7 +42,6 @@
   {
     "slug": "linguae",
     "project": "linguae",
-    "planned": true,
     "period": {
       "from": 2025,
       "to": 2026

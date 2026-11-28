@@ -49,7 +49,9 @@ words, and several items in one label are separated by a comma (`LABEL_SEPARATOR
 `src/lib/copy.ts`), never by a middle dot. Lists use a small accent dot.
 
 **A still light.** Two blurred discs, one blue and one teal, sit at the top of every page. They
-do not move: the owner tried a drifting light and preferred the room quiet.
+do not move: the owner tried a drifting light and preferred the room quiet. Each is a radial
+gradient, never a `filter: blur()`, which WebKit skips at an iPhone's pixel ratio
+([#76](https://github.com/martonpaulo/martonpaulo.github.io/issues/76)).
 
 **Tiles shaped like App Store stories.** The card model is Apple's "Today" card: a small caption,
 a bold title and one line at the top, the artwork filling the bottom, a large continuous corner, a
@@ -85,7 +87,8 @@ lives in the navigation pill, the favicon and the share images, in the accent. T
 transparent background and a dark halo, so it reads on a white, black or coloured tab bar.
 
 **A floating pill for navigation.** Three destinations and the mark, translucent over the page,
-sticky at the top. It never grows a menu because there is nothing to hide in it.
+fixed at the top of the window, so it stays in place in every engine
+([#76](https://github.com/martonpaulo/martonpaulo.github.io/issues/76)). It never grows a menu because there is nothing to hide in it.
 
 **Earlier work has its own tab.** The home page and the project tabs show only current work. A
 retired product, an older project or a course exercise is one row on the Earlier work tab, the last

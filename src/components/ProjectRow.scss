@@ -60,7 +60,7 @@
 
 // inline-flex rather than block: the target grows to the tappable minimum
 // without the link claiming the full width of the row it sits in.
-.project-row__title a {
+.project-row__title :is(a, .project-row__unlinked) {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
@@ -126,7 +126,8 @@
     opacity var(--state-duration) var(--state-ease);
 }
 
-.project-row__icon-link {
+// Only a real link lifts its icon: an unlinked row's icon sits still (#75).
+a.project-row__icon-link {
   @include states.image-link(".project-row__icon");
 }
 
@@ -134,7 +135,7 @@
 // name takes the muted text colour, which still meets AA on the page (tests/contrast.test.mjs),
 // and the icon fades; both come back while the row is pointed at or holds focus (#43).
 .project-row--retired {
-  .project-row__title a {
+  .project-row__title :is(a, .project-row__unlinked) {
     color: var(--text-muted);
   }
 
