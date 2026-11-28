@@ -38,8 +38,8 @@ export function projectTarget(project: TargetProject): { href: string; external:
 
 /**
  * Where the old /projects/<slug>/ URL of a project leads now (#57): a current project's target; a
- * retired one's frozen build in the archive, or its live site while its folder is planned, or the
- * Earlier work tab when it has neither.
+ * retired one's frozen build in the archive, or its public repository while its folder is planned,
+ * or the Earlier work tab when it has neither, since a retired project's old host is gone (#75).
  */
 export function oldPageTarget(
   project: TargetProject,
@@ -50,5 +50,5 @@ export function oldPageTarget(
   if (isCurrent(project)) return projectTarget(project).href;
   const entry = earlier.find((item) => item.project === project.slug);
   if (entry && !entry.planned) return `${archive}${entry.slug}/`;
-  return project.links.live ?? earlierPath;
+  return project.links.source ?? earlierPath;
 }

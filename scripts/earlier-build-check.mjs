@@ -202,6 +202,15 @@ for (const path of ["/projects/", ...subjectTabs]) {
   if (!page(path).includes(earlierHref)) problems.push(`NO EARLIER TAB ${path}`);
 }
 
+// A planned entry's archive folder is not published, so no page links it: its row leads to its
+// public repository, or nowhere (#75). archive-check proves every other entry's folder answers.
+for (const entry of earlier.filter((e) => e.planned)) {
+  const folder = `href="${site.archive}${entry.slug}/"`;
+  for (const file of walk(dist))
+    if (readFileSync(file, "utf8").includes(folder))
+      problems.push(`UNPUBLISHED ${file}: links ${site.archive}${entry.slug}/`);
+}
+
 // Every page the base layout builds carries the security and referrer policies before its
 // viewport tag, ahead of every stylesheet and font, since GitHub Pages sends no header of its own
 // (#75). A redirect page Astro writes has no layout and carries neither.

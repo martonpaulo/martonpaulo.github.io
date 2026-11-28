@@ -39,7 +39,7 @@ test("an entry with no folder that is not planned fails", () => {
 });
 
 // The live archive, as CI reads it when the private repository is refused: 200 at a folder,
-// a redirect anywhere else (#42).
+// a 404 anywhere else, now that it is served off the Cloudflare proxy (#42, #75).
 async function runLive(answer, { args = ["--live"], env = process.env } = {}) {
   const { createServer } = await import("node:http");
   const { spawn } = await import("node:child_process");
@@ -61,27 +61,27 @@ async function runLive(answer, { args = ["--live"], env = process.env } = {}) {
 }
 
 test("live: the archive and the list agree", async () => {
-  const result = await runLive((slug) => (built.includes(slug) ? 200 : 301));
+  const result = await runLive((slug) => (built.includes(slug) ? 200 : 404));
   assert.equal(result.status, 0, result.stdout);
   assert.match(result.stdout, /archive check OK, live/);
 });
 
-test("live: an entry whose folder redirects away fails", async () => {
-  const result = await runLive((slug) => (built.includes(slug) && slug !== built[0] ? 200 : 301));
+test("live: an entry whose folder answers 404 fails", async () => {
+  const result = await runLive((slug) => (built.includes(slug) && slug !== built[0] ? 200 : 404));
   assert.equal(result.status, 1);
   assert.match(result.stdout, new RegExp(`MISSING ${built[0]}`));
 });
 
 test("live: a planned entry that already answers fails", async () => {
   const planned = earlier.find((entry) => entry.planned).slug;
-  const result = await runLive((slug) => (built.includes(slug) || slug === planned ? 200 : 301));
+  const result = await runLive((slug) => (built.includes(slug) || slug === planned ? 200 : 404));
   assert.equal(result.status, 1);
   assert.match(result.stdout, new RegExp(`PLANNED ${planned}`));
 });
 
 test("live: an error answer fails and is never read as absent", async () => {
   const result = await runLive((slug) =>
-    slug === built[0] ? 500 : built.includes(slug) ? 200 : 301,
+    slug === built[0] ? 500 : built.includes(slug) ? 200 : 404,
   );
   assert.equal(result.status, 1);
   assert.match(result.stdout, new RegExp(`UNREAD ${built[0]}`));
@@ -96,13 +96,13 @@ test("a refused clone falls back to the live archive instead of crashing", async
     GIT_CONFIG_KEY_0: "url./nonexistent-archive/.insteadOf",
     GIT_CONFIG_VALUE_0: "https://github.com/martonpaulo/",
   };
-  const result = await runLive((slug) => (built.includes(slug) ? 200 : 301), { args: [], env });
+  const result = await runLive((slug) => (built.includes(slug) ? 200 : 404), { args: [], env });
   assert.equal(result.status, 0, result.stdout);
   assert.match(result.stdout, /not readable here/);
   assert.match(result.stdout, /archive check OK, live/);
 });
 
-// A clone that holds a folder the live archive still redirects away, as when the archive's
+// A clone that holds a folder the live archive does not publish yet, as when the archive's
 // Cloudflare rule does not yet let a new folder through: the entry stays planned (#43).
 function fixtureArchive(folders) {
   const root = mkdtempSync(join(tmpdir(), "archive-repo-"));
@@ -134,15 +134,15 @@ function fixtureArchive(folders) {
   return { root, env };
 }
 
-test("clone: a folder whose live address redirects away keeps its entry planned", async () => {
+test("clone: a folder whose live address answers 404 keeps its entry planned", async () => {
   const planned = earlier.find((entry) => entry.planned).slug;
   const { root, env } = fixtureArchive([...built, planned]);
   try {
-    const served = (slug) => (built.includes(slug) ? 200 : 301);
+    const served = (slug) => (built.includes(slug) ? 200 : 404);
     const kept = await runLive(served, { args: [], env });
     assert.equal(kept.status, 0, kept.stdout);
     assert.match(kept.stdout, /archive check OK \(/);
-    const hidden = await runLive((slug) => (slug === built[0] ? 301 : served(slug)), {
+    const hidden = await runLive((slug) => (slug === built[0] ? 404 : served(slug)), {
       args: [],
       env,
     });
@@ -176,4 +176,12 @@ test("neither source readable: fails in CI", async () => {
   const env = { ...unreachable, ...refusedClone, CI: "true" };
   const result = await runLive(() => 403, { args: [], env });
   assert.equal(result.status, 1);
+});
+
+// Off the proxy no Cloudflare rule redirects a missing folder, so a redirect is no longer the
+// archive's "absent" answer: it is read as an error, never as a folder that is not there (#75).
+test("live: a redirect is never read as absent", async () => {
+  const result = await runLive((slug) => (built.includes(slug) ? 200 : 301));
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /UNREAD \S+: \S+ answers 301/);
 });
