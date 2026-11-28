@@ -369,7 +369,7 @@
     },
     "status": "discontinued",
     "discontinuedOn": "2026-11",
-    "discontinuedReason": "No longer maintained; its last build stays in the archive.",
+    "discontinuedReason": "No longer maintained; its language list stays in the archive.",
     "kinds": ["web"],
     "cardAlt": "Linguae on a rose card: the language table with its filters, codes and status chips such as vigorous, threatened and endangered.",
     "gradient": "linear-gradient(135deg,#6a1030 0%,#86193d 38%,#a52a52 68%,#c64b72 100%)",
