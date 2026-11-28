@@ -131,9 +131,10 @@ origin, and makes no request to a third party from the visitor's browser.
   why: no CMS, no translations, no blog, no forms.
 - Share images render once at build time in the site's dark colour scheme.
 - The custom domain is registered at Hostinger and its DNS is served by Cloudflare, both managed
-  outside this repository. Because the apex resolves to Cloudflare rather than to GitHub, GitHub
-  cannot issue its own certificate: Cloudflare terminates HTTPS and redirects `http://`, while the
-  Pages metadata keeps `https_enforced: false` and an `http://` URL. That mismatch is expected.
+  outside this repository. The record is DNS-only, so GitHub Pages serves the site with its own
+  certificate. GitHub Pages sends no custom header: the content security and referrer policies are
+  `meta` tags, and HSTS, `X-Content-Type-Options` and `X-Frame-Options` are not sent
+  (`docs/hosting.md`).
 
 <br />
 

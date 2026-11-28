@@ -9,11 +9,13 @@
 // the repository of a project that has no public source link. Every indexed page's meta
 // description keeps the length search engines show whole (#59). A subject folded into another
 // leaves a redirect page that is not in the sitemap (#69). No footer links Earlier work (#68).
+// Every page carries the security and referrer policies (#75).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { descriptionLength } from "../src/lib/descriptions.ts";
 import { shownFigures } from "../src/lib/figures.ts";
+import { CONTENT_SECURITY_POLICY, REFERRER_POLICY } from "../src/lib/policies.ts";
 import { homeProjects, rankedProjects } from "../src/lib/status.ts";
 import {
   mergedInto,
@@ -200,6 +202,26 @@ for (const path of ["/projects/", ...subjectTabs]) {
   if (!page(path).includes(earlierHref)) problems.push(`NO EARLIER TAB ${path}`);
 }
 
+// Every page the base layout builds carries the security and referrer policies before its
+// viewport tag, ahead of every stylesheet and font, since GitHub Pages sends no header of its own
+// (#75). A redirect page Astro writes has no layout and carries neither.
+const policyTags = [
+  `<meta http-equiv="Content-Security-Policy" content="${CONTENT_SECURITY_POLICY}">`,
+  `<meta name="referrer" content="${REFERRER_POLICY}">`,
+];
+let policed = 0;
+for (const file of walk(dist)) {
+  const html = readFileSync(file, "utf8").replace(/&#39;/g, "'");
+  if (html.includes('http-equiv="refresh"')) continue;
+  const viewport = html.indexOf('<meta name="viewport"');
+  const head = viewport < 0 ? "" : html.slice(0, viewport);
+  for (const tag of policyTags) if (!head.includes(tag)) problems.push(`POLICY ${file}: no ${tag}`);
+  policed += 1;
+}
+if (policed === 0) problems.push(`POLICY ${dist}: no page from the base layout`);
+
 for (const line of problems) say(line);
 if (problems.length) process.exit(1);
-say(`earlier build check OK (${unlisted.length} unlisted pages, ${described} descriptions)`);
+say(
+  `earlier build check OK (${unlisted.length} unlisted pages, ${described} descriptions, ${policed} pages with policies)`,
+);

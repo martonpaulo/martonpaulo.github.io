@@ -9,7 +9,7 @@
 - Benefit-first description: Marton Paulo's personal site: a static portfolio of projects, skills and contact links, built with Astro from a few JSON files and published to GitHub Pages at martonpaulo.com.
 - Repository: `martonpaulo/martonpaulo.github.io` (public)
 - Public identifiers: the domain `martonpaulo.com`. The npm package name is private and never published.
-- Landing page: the site itself, canonical URL `https://martonpaulo.com`, served by GitHub Pages from this repository's `Deploy` workflow behind the owner-managed Cloudflare proxy. The certificate and proxy details, and the GitHub settings that look wrong but are settled, are in `docs/hosting.md`.
+- Landing page: the site itself, canonical URL `https://martonpaulo.com`, served by GitHub Pages from this repository's `Deploy` workflow, its DNS record off the Cloudflare proxy ([#75](https://github.com/martonpaulo/martonpaulo.github.io/issues/75)). The certificate and header details, and the GitHub settings that look wrong but are settled, are in `docs/hosting.md`.
 - Icon: `public/favicon.svg`
 - Skill packs: core, design, web
 - License: `MIT`
