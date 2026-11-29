@@ -14,14 +14,7 @@ const current = projects.filter((project) => project.status !== "discontinued");
 
 // shortcut: the cards the Mac Task of #63 still draws and renders; each one leaves this list in
 // the commit that adds its file, and the list is empty when #63 closes.
-const OWED = [
-  "batuque",
-  "dele-diario",
-  "leve",
-  "panoram",
-  "trickle-tabs",
-  "workbench",
-];
+const OWED = ["batuque", "dele-diario", "leve", "panoram", "trickle-tabs", "workbench"];
 
 test("every current project has its card, but those still owed", () => {
   const missing = current.map((project) => project.slug).filter((slug) => !hasCard(slug));
