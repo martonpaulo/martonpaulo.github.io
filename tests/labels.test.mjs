@@ -10,6 +10,7 @@ import { LABEL_SEPARATOR, labelOf } from "../src/lib/copy.ts";
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 
+// rule: UI-15
 test("several items of one label are joined by a comma", () => {
   assert.equal(LABEL_SEPARATOR, ", ");
   assert.equal(labelOf(["Supernote plugin", "macOS app"]), "Supernote plugin, macOS app");

@@ -9,7 +9,7 @@
 - Benefit-first description: Marton Paulo's personal site: a static portfolio of projects, skills and contact links, built with Astro from a few JSON files and published to GitHub Pages at martonpaulo.com.
 - Repository: `martonpaulo/martonpaulo.github.io` (public)
 - Public identifiers: the domain `martonpaulo.com`. The npm package name is private and never published.
-- Landing page: the site itself, canonical URL `https://martonpaulo.com`, served by GitHub Pages from this repository's `Deploy` workflow, its DNS record off the Cloudflare proxy ([#75](https://github.com/martonpaulo/martonpaulo.github.io/issues/75)). The certificate and header details, and the GitHub settings that look wrong but are settled, are in `docs/hosting.md`.
+- Landing page: the site itself, canonical URL `https://martonpaulo.com`, served by GitHub Pages from this repository's `Deploy` workflow, its DNS record off the Cloudflare proxy ([#75](https://github.com/martonpaulo/martonpaulo.github.io/issues/75)). The certificate and header details, and the GitHub settings that look wrong but are settled, are in `docs/rules/hosting.md`.
 - Icon: `public/favicon.svg`
 - Skill packs: core, design, web
 - License: `MIT`
@@ -37,18 +37,19 @@ Change an identifier or policy recorded above only through an explicit task desc
 
 Before editing under a path, read the file its row names. A module with rules of its own keeps them in its own `AGENTS.md` of at most 150 lines, beside a `CLAUDE.md` symlink, and has a row here; this file stays at most 200 lines.
 
-| Path       | Read first                                                    |
-| :--------- | :------------------------------------------------------------ |
-| `db/`      | `docs/patterns.md`                                            |
-| `src/`     | `docs/patterns.md; docs/design-system.md for a visual change` |
-| `tests/`   | `docs/patterns.md`                                            |
-| `.github/` | `docs/hosting.md`                                             |
+| Path       | Read first                                                  |
+| :--------- | :---------------------------------------------------------- |
+| `db/`      | `docs/rules/` (`python3 scripts/rules_check.py for <path>`) |
+| `src/`     | `docs/rules/; docs/design-system.md for a visual change`    |
+| `tests/`   | `docs/rules/`                                               |
+| `.github/` | `docs/rules/hosting.md`                                     |
 
 ## What the site is and how it is built
 
 `docs/product.md` says what the site is for, who reads it, and what it will never do, each non-goal
-with its reason. Read it before proposing a feature. `docs/patterns.md` holds the patterns the code
-repeats; a change that would break one, or establish a new one, stops and asks the owner first.
+with its reason. Read it before proposing a feature. `docs/rules/` holds the rules the code
+follows, one `## <ID>: <title>` per rule, checked by `scripts/rules_check.py` in `pnpm lint`; `python3 scripts/rules_check.py for <path>`
+prints the rules of a path before it changes, and a change that would break one, or establish a new pattern, stops and asks the owner first (rule: COD-14).
 
 | Command              | What it does                                                                                                                                                                                                          |
 | :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

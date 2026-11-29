@@ -1,5 +1,5 @@
 // Recomputes the period of every Earlier work entry from its original repository and fails when
-// db/earlier.json says otherwise. The rule is in docs/patterns.md, "Earlier work".
+// db/earlier.json says otherwise. The rule is docs/rules/projects.md (rule: PRJ-17).
 //
 //   node scripts/earlier-periods.mjs <clones-dir>
 //

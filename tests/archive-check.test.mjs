@@ -41,6 +41,7 @@ const plannedSlug = "planned-fixture";
 
 const built = earlier.filter((entry) => !entry.planned).map((entry) => entry.slug);
 
+// rule: PRJ-15
 test("the archive and the list agree", () => {
   assert.equal(run(built).status, 0);
 });

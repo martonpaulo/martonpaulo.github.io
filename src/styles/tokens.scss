@@ -133,7 +133,7 @@
   --enter-stagger: 40ms;
 
   /* Interaction states (#45). Every hover, focus, press, current and disabled look is one of these;
-     docs/design-system.md, "Interaction states", says which control family takes which, and
+     the family table of docs/design-system.md says which control family takes which, and
      tests/states.test.mjs fails on a state rule that uses anything else. */
   --state-duration: var(--duration);
   --state-ease: var(--ease-out);

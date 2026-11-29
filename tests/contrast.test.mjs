@@ -52,6 +52,7 @@ function colourAt(list, t) {
   return list.at(-1).rgb;
 }
 
+// rule: UI-4, rule: UI-17
 test("every home card's muted ink holds AA over the gradient wherever the copy sits", () => {
   const checked = homeProjects(projects, site.url).filter((project) => stops(project.gradient));
   assert.ok(checked.length > 0, "no home project has a 135deg gradient to check");

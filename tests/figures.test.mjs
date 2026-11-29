@@ -11,6 +11,7 @@ import {
 
 const metrics = (stars, downloads) => ({ stars, downloads, forks: 5 });
 
+// rule: PRJ-8
 test("a project over both thresholds shows its stars, then its downloads", () => {
   assert.deepEqual(shownFigures(metrics(29, 442)), [
     { kind: "stars", count: 29 },

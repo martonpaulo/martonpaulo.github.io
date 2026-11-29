@@ -11,6 +11,7 @@ import {
   rankedProjects,
 } from "../src/lib/status.ts";
 
+// rule: PRJ-13
 test("the current lists leave discontinued projects out and keep the order", () => {
   const projects = [
     { slug: "a", status: "active" },
@@ -62,6 +63,7 @@ const OWNER = [
   [project("DELE Diario", figures(0, 0, 0, false, false, 304, 574, 574), false), 25],
 ];
 
+// rule: PRJ-7
 test("the score weighs use, availability, work and recent activity as the owner set", () => {
   const projects = OWNER.map(([p]) => p);
   const scores = projectScores(projects, SITE);

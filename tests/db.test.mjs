@@ -18,6 +18,7 @@ const [projects, links, site, copy] = await Promise.all(
 
 const SEARCH_SNIPPET_MAX = 160;
 
+// rule: CNT-5
 test("every project has a unique slug", () => {
   const slugs = projects.map((project) => project.slug);
   assert.equal(new Set(slugs).size, slugs.length, `duplicate slugs in ${slugs.join(", ")}`);
@@ -49,6 +50,7 @@ const OWNER_CURRENT = [
   "workbench",
 ];
 
+// rule: PRJ-5
 test("the current projects are exactly the owner's list", () => {
   const current = projects.filter((project) => project.status !== "discontinued");
   assert.deepEqual(current.map((project) => project.slug).sort(), OWNER_CURRENT);
@@ -84,6 +86,7 @@ test("every project kind has a label in the copy", () => {
 
 // A kind is the platform a project runs on, shown as a tag on its card and row: a kind no current
 // project has, or a label without a kind, is a leftover (#43).
+// rule: PRJ-9
 test("every kind is a platform a current project has, with a label", () => {
   const current = projects.filter((project) => project.status !== "discontinued");
   for (const project of projects) {
@@ -102,6 +105,7 @@ test("every kind is a platform a current project has, with a label", () => {
 
 // The tabs are subjects (#43): every current project has exactly one, a retired one has none, and
 // every subject has a current project, so no tab is empty.
+// rule: PRJ-10
 test("every current project has one subject, and every subject a current project", () => {
   for (const project of projects) {
     const current = project.status !== "discontinued";
@@ -188,6 +192,7 @@ test("a discontinued project says when and why it stopped, and no other project 
 // shortcut: the repositories are those the data names with a public source and a site (every
 // Earlier work source counts, as most of them had one); a repository the data does not name is not
 // seen. Read the owner's repository list when a session can.
+// rule: PRJ-4
 test("no project page takes a path the site or a public repository already answers", async () => {
   const { readdir } = await import("node:fs/promises");
   const site = (await readdir(new URL("../src/pages/", import.meta.url))).map((name) =>

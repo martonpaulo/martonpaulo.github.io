@@ -16,6 +16,7 @@ const current = projects.filter((project) => project.status !== "discontinued");
 // the commit that adds its file, and the list is empty when #63 closes.
 const OWED = ["batuque", "dele-diario", "leve", "panoram", "trickle-tabs", "workbench"];
 
+// rule: PRJ-1
 test("every current project has its card, but those still owed", () => {
   const missing = current.map((project) => project.slug).filter((slug) => !hasCard(slug));
   assert.deepEqual(missing.sort(), [...OWED].sort());

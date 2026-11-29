@@ -65,32 +65,32 @@ TypeScript stays on major 6 until `astro check` supports 7.
 
 ## I want to…
 
-| I want to…                                 | Do this                                                                                                                                                                                     |
-| :----------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Add or edit a project, the bio, a link     | Edit `db/projects.json`, `db/person.json` or `db/links.json`; labels live in `db/copy.json`. The shape is enforced by `src/content.config.ts`; a wrong value fails the build.               |
-| Put a project on the home page             | The home page shows the six current projects with the highest score (`docs/patterns.md`). Refresh its figures with `GH_TOKEN=… node scripts/metrics.mjs`; each of the six needs an `image`. |
-| Change the order of projects within a year | Reorder them in `db/projects.json`; the site keeps the file's order.                                                                                                                        |
-| Give a project a short link                | Every project with a `live` URL already answers at `/p/<slug>/`.                                                                                                                            |
-| Change a colour, font or spacing           | Read `docs/design-system.md`, then change the token in `src/styles/tokens.scss`.                                                                                                            |
-| Run everything CI runs                     | `pnpm validate`                                                                                                                                                                             |
-| Check the share images                     | `pnpm build`, then look in `dist/og/`.                                                                                                                                                      |
+| I want to…                                 | Do this                                                                                                                                                                                                  |
+| :----------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add or edit a project, the bio, a link     | Edit `db/projects.json`, `db/person.json` or `db/links.json`; labels live in `db/copy.json`. The shape is enforced by `src/content.config.ts`; a wrong value fails the build.                            |
+| Put a project on the home page             | The home page shows the six current projects with the highest score (`docs/rules/projects.md`, PRJ-7). Refresh its figures with `GH_TOKEN=… node scripts/metrics.mjs`; each of the six needs an `image`. |
+| Change the order of projects within a year | Reorder them in `db/projects.json`; the site keeps the file's order.                                                                                                                                     |
+| Give a project a short link                | Every project with a `live` URL already answers at `/p/<slug>/`.                                                                                                                                         |
+| Change a colour, font or spacing           | Read `docs/design-system.md`, then change the token in `src/styles/tokens.scss`.                                                                                                                         |
+| Run everything CI runs                     | `pnpm validate`                                                                                                                                                                                          |
+| Check the share images                     | `pnpm build`, then look in `dist/og/`.                                                                                                                                                                   |
 
 <br />
 
 ## How it is put together
 
-| Where                      | What it owns                                                                                         |
-| :------------------------- | :--------------------------------------------------------------------------------------------------- |
-| `db/`                      | Every word of content and interface copy, one JSON file per collection                               |
-| `src/content.config.ts`    | The collections and schemas over `db/`                                                               |
-| `src/lib/`                 | Typed readers and the logic pages call: projects, navigation, seo, copy                              |
-| `src/layouts/Base.astro`   | The `<head>`: title, description, canonical, Open Graph, JSON-LD, fonts                              |
-| `src/components/`          | One `.astro` (markup) beside one `.scss` (style) per component                                       |
-| `src/styles/`              | Tokens, element defaults, utilities, motion, the breakpoint mixin, page styles                       |
-| `src/pages/`               | index, projects, a page per project and per kind, about, 404                                         |
-| `src/pages/og/site.png.ts` | The one share image, rendered with satori and resvg                                                  |
-| `src/assets/`              | Project artwork and the share image's ground                                                         |
-| `docs/`                    | `product.md` (what the site is for and will never do) and `design-system.md` (what each token means) |
+| Where                      | What it owns                                                                                                                                |
+| :------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| `db/`                      | Every word of content and interface copy, one JSON file per collection                                                                      |
+| `src/content.config.ts`    | The collections and schemas over `db/`                                                                                                      |
+| `src/lib/`                 | Typed readers and the logic pages call: projects, navigation, seo, copy                                                                     |
+| `src/layouts/Base.astro`   | The `<head>`: title, description, canonical, Open Graph, JSON-LD, fonts                                                                     |
+| `src/components/`          | One `.astro` (markup) beside one `.scss` (style) per component                                                                              |
+| `src/styles/`              | Tokens, element defaults, utilities, motion, the breakpoint mixin, page styles                                                              |
+| `src/pages/`               | index, projects, a page per project and per kind, about, 404                                                                                |
+| `src/pages/og/site.png.ts` | The one share image, rendered with satori and resvg                                                                                         |
+| `src/assets/`              | Project artwork and the share image's ground                                                                                                |
+| `docs/`                    | `rules/` (the rules the code follows), `product.md` (what the site is for and will never do) and `design-system.md` (what each token means) |
 
 <br />
 
@@ -134,7 +134,7 @@ origin, and makes no request to a third party from the visitor's browser.
   outside this repository. The record is DNS-only, so GitHub Pages serves the site with its own
   certificate. GitHub Pages sends no custom header: the content security and referrer policies are
   `meta` tags, and HSTS, `X-Content-Type-Options` and `X-Frame-Options` are not sent
-  (`docs/hosting.md`).
+  (`docs/rules/hosting.md`).
 
 <br />
 

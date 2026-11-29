@@ -306,7 +306,7 @@ const projects = defineCollection({
  * db/projects.json, by `project`, which then gives the name, tagline, kinds and source, or a
  * frozen build of its own, which carries them. `slug` is its folder at archive.martonpaulo.com;
  * `planned` marks one whose folder does not exist yet. `period` is the years of real work, by the
- * rule in docs/patterns.md, "Earlier work"; scripts/earlier-periods.mjs recomputes it.
+ * rule: PRJ-17 of docs/rules/projects.md; scripts/earlier-periods.mjs recomputes it.
  */
 const earlier = defineCollection({
   loader: listFromDb("earlier", "slug"),

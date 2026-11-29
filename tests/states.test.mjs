@@ -1,7 +1,7 @@
 // The interaction-state system (#45): every hover, focus, press, current and disabled look comes
 // from the --state-* and --focus-* tokens in src/styles/tokens.scss, and a state change uses only
-// properties the browser repaints or composites, never layout. docs/design-system.md,
-// "Interaction states", is the spec this enforces.
+// properties the browser repaints or composites, never layout. docs/rules/interface.md,
+// UI-7 to UI-12, is the spec this enforces.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -107,6 +107,7 @@ const all = await Promise.all(
   })),
 );
 
+// rule: UI-12
 test("a state rule changes only paint, from the shared state tokens", () => {
   const wrong = [];
   for (const { path, list } of all) {
@@ -157,6 +158,7 @@ test("the parser reads nesting and finds a raw hover colour", () => {
 });
 
 // Each state's ink on its ground, as tokens.scss resolves them (#45): text 4.5:1, the ring 3:1.
+// rule: UI-7
 test("every state keeps its contrast", async () => {
   const tokens = await readFile(join(SRC, "styles/tokens.scss"), "utf8");
   const colour = (name) => {
@@ -182,6 +184,7 @@ test("every state keeps its contrast", async () => {
 // The precedence is written once (#52): only src/styles/_states.scss may style a current control,
 // or repaint a control's fill or ink on hover or press, so a component's rule order can never let a
 // hover beat a current look again.
+// rule: UI-10
 test("only the state mixins style a current control or a hover and press fill or ink", () => {
   const wrong = [];
   for (const { path, list } of all) {
@@ -200,6 +203,7 @@ test("only the state mixins style a current control or a hover and press fill or
 
 // One hover for every button (#58): the ring belongs to a current pill alone, and the primary and
 // secondary buttons both take the button mixin, so neither can grow a hover of its own again.
+// rule: UI-8
 test("only a current pill draws the ring, and both buttons share one hover", async () => {
   const ringed = [];
   for (const { path, list } of all) {

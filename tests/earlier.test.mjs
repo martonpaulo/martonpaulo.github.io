@@ -34,6 +34,7 @@ test("every project name, current or earlier, is plain and unique", () => {
   }
 });
 
+// rule: PRJ-14
 test("an entry names an existing project, and the discontinued projects are exactly those", () => {
   const named = new Set(earlier.map((entry) => entry.project).filter(Boolean));
   for (const slug of named) assert.ok(bySlug.has(slug), `db/earlier.json names unknown ${slug}`);
@@ -74,6 +75,7 @@ test("no project slug takes a path the projects section already uses", () => {
 
 // A subject's tab is /projects/<subject>/ (#70): a reserved name or a project's slug, whose old
 // page address redirects there, would make two pages claim one address.
+// rule: PRJ-10
 test("no subject takes a reserved path or a project's old page address", () => {
   for (const subject of projectSubjects) {
     assert.ok(!reservedProjectPaths.includes(subject), `${subject} is a reserved path`);
@@ -82,6 +84,7 @@ test("no subject takes a reserved path or a project's old page address", () => {
 });
 
 // Every row shows an icon: the product's own, or one scripts/icons.mjs draws (#43).
+// rule: PRJ-12
 test("every entry, current or earlier, has its icon file", () => {
   const icon = (slug) => new URL(`../src/assets/share/${slug}.png`, import.meta.url);
   const current = projects.filter((project) => project.status !== "discontinued");

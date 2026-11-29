@@ -24,6 +24,7 @@ test("every custom property declared in tokens.scss appears in tokens.css", asyn
   assert.match(css, /@media \(min-width: 112rem\)/, "the ultrawide rule is missing");
 });
 
+// rule: UI-19
 test("fonts.css points only at published font files", () => {
   const css = decode(fileAt("fonts.css").bytes);
   const urls = [...css.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1]);

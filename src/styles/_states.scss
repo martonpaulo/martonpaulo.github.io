@@ -2,7 +2,7 @@
 // focus and press. Every control family takes its state rules from a mixin here, never from rules of
 // its own, so no rule order or specificity in a component can let a hover repaint a current tab, nav
 // item or button. The looks themselves are the --state-* tokens in tokens.scss; the spec is
-// docs/design-system.md, "Interaction states", and scripts/state-check.mjs renders every family in
+// docs/rules/interface.md (rule: UI-7 to UI-12), and scripts/state-check.mjs renders every family in
 // every state and combination against it.
 
 /// A current control: the page or tab the visitor is on.
