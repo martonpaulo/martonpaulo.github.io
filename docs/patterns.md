@@ -85,7 +85,8 @@ existing one does not fit. Deviating is allowed; deviating silently is what prod
   ([#57](https://github.com/martonpaulo/martonpaulo.github.io/issues/57)).
 - **Redirects come from data.** `/p/<slug>` sends a visitor to a project's live URL, and each old
   `/projects/<slug>/` and `/work/<slug>/` page to where the project now leads (a page with
-  `noindex` and a canonical link until the proxy answers them with a 301); the lists are derived
+  `noindex`, a canonical link and a `meta` refresh: the site is served DNS-only, so no Cloudflare 301 rule
+  can exist, and the page is the redirect, [#57](https://github.com/martonpaulo/martonpaulo.github.io/issues/57)); the lists are derived
   from `db/projects.json` in `astro.config.ts` and excluded from the sitemap and `robots.txt`.
   Since 2026-09-09 each sibling project is served on its own subdomain
   (`https://<product>.martonpaulo.com/`, one GitHub Pages custom domain per repository), so `live`
