@@ -17,7 +17,6 @@ const current = projects.filter((project) => project.status !== "discontinued");
 const OWED = [
   "batuque",
   "dele-diario",
-  "ink-tools",
   "leve",
   "panoram",
   "trickle-tabs",
