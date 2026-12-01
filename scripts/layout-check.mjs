@@ -157,6 +157,16 @@ try {
         return Object.fromEntries(Object.entries(parts).map(([name, at]) => [name, top(at)]));
       }, TAB_PARTS);
       places.push({ path, place });
+      // Every tab chip, the current one included, is whole inside the window (#84).
+      const outside = await page.locator(".work-filters a").evaluateAll((links) =>
+        links
+          .filter((link) => {
+            const box = link.getBoundingClientRect();
+            return box.left < 0 || box.right > document.documentElement.clientWidth;
+          })
+          .map((link) => link.textContent.trim()),
+      );
+      for (const name of outside) failures.push(`${width}px: ${path}: the tab ${name} is cut off`);
     }
     const [first] = places;
     for (const { path, place } of places) {
