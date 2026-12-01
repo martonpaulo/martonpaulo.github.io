@@ -70,3 +70,25 @@ export function aboutDescription(
 ): string {
   return fill(template, { name: person.name, role: person.role, location: person.location });
 }
+
+/** One piece of a text: a hyphenated word kept whole, or the text between such words. */
+export interface TextPart {
+  text: string;
+  whole: boolean;
+}
+
+/**
+ * Splits a text around its hyphenated words («e-ink», «command-line»), so each can be kept on one
+ * line: a browser breaks a line after a hyphen, which left «e-» and «ink» on two lines (#87).
+ */
+export function hyphenatedParts(text: string): TextPart[] {
+  const parts: TextPart[] = [];
+  let at = 0;
+  for (const match of text.matchAll(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu)) {
+    if (match.index > at) parts.push({ text: text.slice(at, match.index), whole: false });
+    parts.push({ text: match[0], whole: true });
+    at = match.index + match[0].length;
+  }
+  if (at < text.length) parts.push({ text: text.slice(at), whole: false });
+  return parts;
+}

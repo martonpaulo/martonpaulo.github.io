@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { aboutDescription } from "../src/lib/copy.ts";
+import { aboutDescription, hyphenatedParts } from "../src/lib/copy.ts";
 
 const BANNED_WORDS = [
   "unlock",
@@ -163,4 +163,16 @@ test("the Contact text names email once and points at no list it may not have", 
   const lede = copy.contact.lede;
   assert.equal(lede.match(/\bemail\b/gi)?.length, 1, lede);
   assert.doesNotMatch(lede, /these projects/i);
+});
+
+// A browser breaks a line after a hyphen; a tagline keeps its hyphenated words whole (#87).
+test("hyphenatedParts keeps each hyphenated word whole and the rest as it is", () => {
+  const text = "Unofficial plugins for Supernote e-ink tablets, with a command-line tool.";
+  const parts = hyphenatedParts(text);
+  assert.equal(parts.map((part) => part.text).join(""), text);
+  assert.deepEqual(
+    parts.filter((part) => part.whole).map((part) => part.text),
+    ["e-ink", "command-line"],
+  );
+  assert.deepEqual(hyphenatedParts("no hyphen"), [{ text: "no hyphen", whole: false }]);
 });

@@ -29,6 +29,7 @@ import {
 } from "../lib/projects";
 import { softwareNode } from "../lib/seo";
 import { isDiscontinued } from "../lib/status";
+import WholeWords from "../components/WholeWords.astro";
 
 export async function getStaticPaths() {
   // A page only for a current project with no site of its own (#57), at /<slug>/; every other
@@ -65,7 +66,7 @@ const card = projectCard(project.slug);
     <header class="project__header stack-center">
       <Eyebrow as="p"><KindLabels labels={labels} /></Eyebrow>
       <h1 class="project__title">{project.name}</h1>
-      <p class="lede hero-summary">{project.tagline}</p>
+      <p class="lede hero-summary"><WholeWords text={project.tagline} /></p>
       {
         notice && (
           <p class="project__notice">

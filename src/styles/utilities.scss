@@ -67,6 +67,11 @@
   margin-top: var(--space-6);
 }
 
+/* A word that must not break across lines, such as «e-ink» (#87). */
+.nowrap {
+  white-space: nowrap;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

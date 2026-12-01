@@ -9,6 +9,7 @@ import { externalLinkAttributes } from "../lib/links";
 import { kindLabels, projectTarget, tileValue, type Project } from "../lib/projects";
 import Eyebrow from "./Eyebrow.astro";
 import KindLabels from "./KindLabels.astro";
+import WholeWords from "./WholeWords.astro";
 
 /**
  * A project as a pastel tile: kind, name, one line, and its artwork bleeding
@@ -66,7 +67,7 @@ const siteId = `project-card-site-${project.slug}`;
           )
         }</Heading
       >
-      <p class="project-card__tagline">{project.tagline}</p>
+      <p class="project-card__tagline"><WholeWords text={project.tagline} /></p>
     </div>
     {
       art && (

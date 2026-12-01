@@ -1,0 +1,16 @@
+---
+import { hyphenatedParts } from "../lib/copy";
+
+/** A text whose hyphenated words never break across lines (#87). */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+{
+  hyphenatedParts(text).map((part) =>
+    part.whole ? <span class="nowrap">{part.text}</span> : part.text,
+  )
+}

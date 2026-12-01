@@ -7,6 +7,7 @@ import { getCopy } from "../lib/db";
 import { ROW_ICON_SIZE } from "../lib/images";
 import { externalLinkAttributes } from "../lib/links";
 import type { RowItem } from "../lib/projects";
+import WholeWords from "./WholeWords.astro";
 
 /** A project as one line in a list: its icon, name, what it does, kind and year or period. */
 interface Props {
@@ -109,7 +110,7 @@ const { nav } = await getCopy();
         )
       }
     </div>
-    <p class="project-row__tagline">{item.tagline}</p>
+    <p class="project-row__tagline"><WholeWords text={item.tagline} /></p>
   </div>
   <ul class="project-row__meta" role="list">
     {/* Each platform the project runs on, then the year, one per line, no divider (#55). */}
