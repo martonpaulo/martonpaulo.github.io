@@ -29,6 +29,12 @@
   --tile-ink-muted: var(--tile-ink-light-muted);
 }
 
+// On a dark tile the relief's top hairline of light reads as a halo round the art, so it is left
+// out there (#92).
+.project-card[data-ink="light"] .project-card__art img {
+  filter: var(--shadow-relief-on-dark);
+}
+
 .project-card__surface {
   position: relative;
   display: grid;
@@ -84,7 +90,7 @@
 // the tallest card's height; the art box takes that leftover height, so every
 // picture starts the same distance under its text and stays flush with the
 // bottom (#64, owner D4 A). A screenshot then fills a taller box from its top
-// left corner, and an icon is centred in it.
+// left corner, and an icon sits in its bottom right corner (#92).
 .project-card__art {
   position: relative;
   align-self: stretch;
@@ -150,10 +156,11 @@
   object-position: right bottom;
 }
 
-// Icons float in the middle of the lower half.
+// An icon sits where a screenshot would start its corner: at the bottom right, one padding from
+// both edges of the tile, so a row of tiles reads as one family of art (#92).
 .project-card__art--contain {
   display: grid;
-  place-items: center;
+  place-items: end;
 
   img {
     width: var(--card-icon-size);
