@@ -79,10 +79,21 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
-          sparse-checkout: scripts/live_build_check.py
+          sparse-checkout: |
+            scripts/live_build_check.py
+            scripts/indexnow.mjs
+            db/site.json
+            public/indexnow.txt
           sparse-checkout-cone-mode: false
 
       # A green upload is not what the site serves: read the commit back through the proxy, with a
       # query no cache has seen. It fails while the proxy refuses the origin (#40).
       - name: Read the live site back
         run: python3 scripts/live_build_check.py https://martonpaulo.com/build.txt "${{ github.event.workflow_run.head_sha || github.sha }}" --timeout 300
+
+      # Tell Bing, and Copilot through it, which pages the site now serves (#108). The weekly
+      # rebuild changes no page worth a new crawl, and an IndexNow outage never marks a good deploy red.
+      - name: Notify IndexNow
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs

@@ -55,11 +55,11 @@ GitHub Pages sends no custom header, so the content security policy and the refe
 
 ## HST-5: Deploy runs only after Validate
 
-`Deploy` must run only after `Validate` succeeds on `main`, never repeating those checks, and publish on every such run, plus the weekly schedule that keeps the bio's `{years}` and the footer year current; it writes the deployed commit to `/build.txt`, and its last step reads the live site back with `scripts/live_build_check.py`.
+`Deploy` must run only after `Validate` succeeds on `main`, never repeating those checks, and publish on every such run, plus the weekly schedule that keeps the bio's `{years}` and the footer year current; it writes the deployed commit to `/build.txt`, reads the live site back with `scripts/live_build_check.py`, and then, except on the weekly schedule, sends the live sitemap's URLs to IndexNow with `scripts/indexnow.mjs` and the key `public/indexnow.txt` serves, a step whose failure never fails the deploy ([#108](https://github.com/martonpaulo/martonpaulo.github.io/issues/108)).
 
 - status: implemented
 - guard: review
-- paths: `.github/workflows/deploy.yml`, `scripts/live_build_check.py`
+- paths: `.github/workflows/deploy.yml`, `scripts/live_build_check.py`, `scripts/indexnow.mjs`, `public/indexnow.txt`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
 
 ## HST-6: Live reads the site every day
