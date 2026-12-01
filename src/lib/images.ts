@@ -2,6 +2,8 @@
 import type { ShareImage } from "./pages";
 import type { Project } from "./projects";
 
+export { coverEnlargement } from "./cover";
+
 /**
  * The first card's image is the largest paint on a desktop home page, so it alone
  * is fetched at high priority, ahead of the other images; every other card waits
@@ -46,9 +48,15 @@ const artWidth: Record<CardImageFit, (card: string) => string> = {
   full: (card) => card,
 };
 
-/** The `sizes` hint for one card image, which differs by how the art is fitted. */
-export function cardImageSizes(fit: CardImageFit): string {
-  const width = artWidth[fit];
+/**
+ * The `sizes` hint for one card image, which differs by how the art is fitted, multiplied by how
+ * much wider than its box the art is drawn, so a high-density screen gets a file with enough pixels.
+ */
+export function cardImageSizes(fit: CardImageFit, enlargement = 1): string {
+  const width = (card: string) => {
+    const box = artWidth[fit](card);
+    return enlargement === 1 ? box : `calc(${box} * ${enlargement.toFixed(3)})`;
+  };
   return [
     `(min-width: 112rem) ${width(cardWidths.ultrawide)}`,
     `(min-width: 48rem) ${width(cardWidths.tablet)}`,
