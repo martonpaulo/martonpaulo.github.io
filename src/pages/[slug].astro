@@ -130,7 +130,7 @@ const art = project.image ?? { src: projectIcon(project.slug), alt: "", fit: "co
     }
 
     <div class="project__body">
-      <p>{project.description}</p>
+      <p class="measure">{project.description}</p>
       <DefinitionList rows={projectMetaRows(project, copy)} />
     </div>
   </article>

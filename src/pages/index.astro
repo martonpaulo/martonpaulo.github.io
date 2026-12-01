@@ -32,7 +32,7 @@ const { intro, marks } = introWithYears(person);
 
   <section class="section" aria-labelledby="now-heading">
     <SectionHeading id="now-heading" title={home.nowHeading} />
-    <ul class="home__now dot-list" role="list">
+    <ul class="dot-list measure" role="list">
       {person.now.map((item) => <li>{item}</li>)}
     </ul>
     <p class="home__more actions">

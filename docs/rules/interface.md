@@ -251,12 +251,12 @@ The site must have no preloaders, entrance animations on scroll, gradient blobs,
 
 ## UI-25: Checks every change passes
 
-Every change must pass these checks, drawn from WCAG 2.2, Apple's Human Interface Guidelines and the usual practice of restraint, and verified with Lighthouse on every page before a push: text fills its column, with no reading measure of its own, and only the subtitle under a page title (`.hero-summary`) takes `--width-subtitle` ([#44](https://github.com/martonpaulo/martonpaulo.github.io/issues/44)); landmarks and a skip link are on every page; there is no layout shift, as every image has intrinsic dimensions and the fonts preload; and the page keeps Lighthouse at 100 in performance, accessibility, best practices and SEO.
+Every change must pass these checks, drawn from WCAG 2.2, Apple's Human Interface Guidelines and the usual practice of restraint, and verified with Lighthouse on every page before a push: layout blocks fill their column, running text (a paragraph or list longer than two lines, such as About, a project's description, the home «Lately» list and the Contact text) takes the one reading measure `--width-prose` of 38 rem, the block centred in its column ([#89](https://github.com/martonpaulo/martonpaulo.github.io/issues/89)), and only the subtitle under a page title (`.hero-summary`) takes `--width-subtitle` ([#44](https://github.com/martonpaulo/martonpaulo.github.io/issues/44)); no other text takes a width of its own; landmarks and a skip link are on every page; there is no layout shift, as every image has intrinsic dimensions and the fonts preload; and the page keeps Lighthouse at 100 in performance, accessibility, best practices and SEO.
 
 - status: implemented
 - guard: review
 - paths: `src/**`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- decision: [#89](https://github.com/martonpaulo/martonpaulo.github.io/issues/89)
 
 ## UI-26: Body paragraphs start at one edge
 

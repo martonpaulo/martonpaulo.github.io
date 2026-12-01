@@ -2,6 +2,11 @@
   padding-block: var(--space-6) var(--space-4);
 }
 
+// The contact text is long running text: it takes the reading measure and stays centred (#85, #89).
+.footer .lede {
+  max-width: var(--width-prose);
+}
+
 // The colophon's links, side by side and wrapping on a narrow screen.
 .footer__links {
   list-style: none;

@@ -30,6 +30,7 @@
 - Skills baseline applied: `2026-11-26`
 - Skills baseline divergence `host-fixed-repository-name` at `4588ac536cc6868f682c26309beb47f55d6de5d7`: the slug is `martonpaulo.github.io`, not a lowercase hyphenated name, because GitHub Pages fixes a user site's repository name to `<user>.github.io` (owner decision, 2026-09-17, [martonpaulo/skill-deck#286](https://github.com/martonpaulo/skill-deck/issues/286)).
 - Skills baseline divergence `workflow-names` at `4588ac536cc6868f682c26309beb47f55d6de5d7`: `live.yml` (`Live`) requests uncached paths daily, because the Cloudflare proxy's settings change without a commit and a cached page hides a refused origin ([#40](https://github.com/martonpaulo/martonpaulo.github.io/issues/40)); Deploy's read-back runs only after a deploy (assumption taken during the unattended alignment of [#21](https://github.com/martonpaulo/martonpaulo.github.io/issues/21), 2026-11-26).
+- Skills baseline divergence `text-width` at `8adc0713a17d8cacad417c60f5b87d78c743eced`: `scripts/text_width_check.py` also allows the one reading measure `var(--width-prose)` on running text (rule UI-25), so it differs from Workbench's copy (owner decision D9 A, 2026-12-01, [#89](https://github.com/martonpaulo/martonpaulo.github.io/issues/89)).
 
 Change an identifier or policy recorded above only through an explicit task describing the migration and its effects.
 

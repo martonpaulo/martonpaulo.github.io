@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Refuse a width cap on text in a web page's styles and markup (workbench#2124).
+"""Refuse a width cap on text in a web page's styles and markup (workbench#2124), but the one reading measure.
 
-On the owner's web pages text fills its column: the page's one column width (a `.container` or a
-`--page-width` token) is the only width text gets, never a reading measure of its own
-(interface standard rule 17). This check reads the stylesheets and pages under each PATH and
-prints one line per cap:
+On this site layout blocks fill their column: the page's one column width (a `.container` or a
+`--page-width` token) is their width. Running text, long paragraphs and lists, takes one reading
+measure, the token `--width-prose`, and no other width (rule UI-25, a local divergence from interface
+standard rule 17, owner decision of 2026-12-01 on #89). This check reads the stylesheets and pages
+under each PATH and prints one line per cap:
 
 - any width property (`width`, `max-width`, `inline-size`, `max-inline-size`) whose value holds a
   `ch` length or a `--measure` token, on any selector;
-- any custom property named `--measure...`, or one whose value is a `ch` length, but `--width-subtitle`;
-- a `max-width` or `max-inline-size` other than `none`, `100%` or `var(--page-width)` on a text
+- any custom property named `--measure...`, or one whose value is a `ch` length, but `--width-subtitle`
+  and `--width-prose`;
+- a `max-width` or `max-inline-size` other than `none`, `100%`, `var(--page-width)` or the reading
+  measure `var(--width-prose)` on a text
   selector, a pseudo-element such as `::before` excepted: its last part is a text element (`p`, `h1` to `h6`, `li`, `blockquote`...) or a
   class named for text (`lead`, `summary`, `copy`, `prose`, `description`...), unless the same class
   also names a control (`button`, `icon`, `badge`...);
@@ -17,9 +20,11 @@ prints one line per cap:
   `max-w-[..ch]`, `prose` without `max-w-none`, and any `max-w-*` but `max-w-none`/`max-w-full` on a
   text element.
 
-The one exception (owner, 2026-11-26): the centred subtitle under the page's main title, the element
+The reading measure (owner, 2026-12-01, #89): a `max-width` or `max-inline-size` of exactly
+`var(--width-prose)` passes on any selector, so one token owns the measure. The other exception
+(owner, 2026-11-26): the centred subtitle under the page's main title, the element
 with the class `hero-summary`, may take a `max-width` or `max-inline-size` in a rule that centres it
-(`margin` or `margin-inline` with `auto`). Nothing else may.
+(`margin` or `margin-inline` with `auto`). Nothing else may take a width of its own.
 
 The sibling rule (owner, 2026-11-26): the page reserves the scrollbar's space, so a short page and a
 long page rendered at the same width keep the same content left edge. When the paths hold any style
@@ -47,7 +52,7 @@ SKIPPED_PARTS = {"node_modules", "vendor", ".git"}
 WIDTH_PROPS = {"width", "max-width", "inline-size", "max-inline-size"}
 CAP_PROPS = {"max-width", "max-inline-size"}
 NOT_A_CAP = {"none", "100%", "auto", "fit-content", "min-content", "max-content", "inherit", "initial",
-             "unset", "revert", "revert-layer", "var(--page-width)"}
+             "unset", "revert", "revert-layer", "var(--page-width)", "var(--width-prose)"}
 TEXT_TAGS = {"p", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ul", "ol", "dl", "dt", "dd", "blockquote",
              "figcaption", "caption", "summary", "small", "span", "strong", "em", "label", "legend", "q",
              "cite", "address", "pre"}
@@ -58,6 +63,8 @@ CONTROL_WORDS = {"button", "btn", "icon", "img", "image", "logo", "avatar", "dot
                  "toggle", "switch", "input", "thumb", "swatch", "glyph", "bar", "spinner", "media"}
 SUBTITLE_CLASS = "hero-summary"
 SUBTITLE_WIDTH = "--width-subtitle"
+# The one reading measure of running text (#89): its token, and the only cap a text selector may take.
+PROSE_WIDTH = "--width-prose"
 CH_LENGTH = re.compile(r"(?<![\w-])-?\d*\.?\d+ch\b")
 MEASURE_VAR = re.compile(r"var\(\s*--measure")
 LAST_COMPOUND = re.compile(r"[^\s>+~]+$")
@@ -68,7 +75,8 @@ TAILWIND_CAP = re.compile(r"^(?:[\w-]+:)*max-w-(.+)$")
 GUTTER_SELECTORS = {"html", ":root"}
 GUTTER_RULE = ("the page reserves the scrollbar's space, so short and long pages share one left edge "
                "(interface standard rule 17, workbench#2124)")
-RULE = "text fills its column, with no width cap of its own (interface standard rule 17, workbench#2124)"
+RULE = ("layout blocks fill their column and running text takes only the reading measure "
+        "var(--width-prose) (rule UI-25, #89)")
 
 
 def strip_comments(css: str) -> str:
@@ -167,7 +175,7 @@ def declaration_problems(selectors: list[str], declarations, centred: bool) -> l
     shown = ", ".join(selectors) or "(top level)"
     for line, prop, value in declarations:
         if prop.startswith("--"):
-            if prop.startswith("--measure") or (CH_LENGTH.search(value) and prop != SUBTITLE_WIDTH):
+            if prop.startswith("--measure") or (CH_LENGTH.search(value) and prop not in (SUBTITLE_WIDTH, PROSE_WIDTH)):
                 found.append((line, f"{shown} {{ {prop}: {value} }}: a reading-measure token; {RULE}"))
             continue
         if prop not in WIDTH_PROPS:

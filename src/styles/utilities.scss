@@ -10,7 +10,13 @@
   color: var(--text-muted);
 }
 
-/* The subtitle directly under a page's title: the one text with a width of its own (#44). */
+/* Running text on the one reading measure, the block centred in its column (#89). */
+.measure {
+  max-width: var(--width-prose);
+  margin-inline: auto;
+}
+
+/* The subtitle directly under a page's title, on its own width (#44). */
 .hero-summary {
   max-width: var(--width-subtitle);
   margin-inline: auto;

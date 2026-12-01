@@ -1,6 +1,4 @@
 ---
-import "../styles/pages/about.scss";
-
 import DefinitionList from "../components/DefinitionList.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
@@ -25,7 +23,7 @@ const description = aboutDescription(about.description, person);
 >
   <Hero title={title} lede={lead} />
 
-  <div class="about">
+  <div class="measure">
     <section class="section" aria-label={about.biographyLabel}>
       {rest.map((paragraph) => <p>{paragraph}</p>)}
     </section>
