@@ -18,3 +18,9 @@ export const reportBugUrl = (repository: string, title: string) =>
 
 /** Every link that leaves the site opens in a new tab and drops the referrer. */
 export const externalLinkAttributes = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+/**
+ * The ids of the page's one copy of each new-tab note, which a link names with aria-describedby, so
+ * the note stays out of the heading text crawlers and summaries read (#104). `Base.astro` renders both.
+ */
+export const NEW_TAB_NOTE_ID = { site: "new-tab-site-note", page: "new-tab-note" } as const;

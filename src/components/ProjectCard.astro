@@ -11,7 +11,7 @@ import {
   imageQuality,
   isPriorityCard,
 } from "../lib/images";
-import { externalLinkAttributes } from "../lib/links";
+import { externalLinkAttributes, NEW_TAB_NOTE_ID } from "../lib/links";
 import { kindLabels, projectTarget, tileValue, type Project } from "../lib/projects";
 import Eyebrow from "./Eyebrow.astro";
 import KindLabels from "./KindLabels.astro";
@@ -39,20 +39,20 @@ const { project, index, headingLevel: Heading = "h3" } = Astro.props;
 // A tile shows at most two kinds, so the label stays on one line and every title of a row starts at
 // one height; the Projects list shows all of them (#94).
 const TILE_KINDS = 2;
-const { kinds, nav } = await getCopy();
+const { kinds } = await getCopy();
 const target = projectTarget(project);
 const tile = tileValue(project, index);
 const art = project.image;
 // The link points at its own heading rather than repeating the name, so the
 // copy keeps one owner and the accessible name is the visible one.
 const titleId = `project-card-title-${project.slug}`;
-const siteId = `project-card-site-${project.slug}`;
 ---
 
 <a
   class="project-card"
   href={target.href}
-  aria-labelledby={target.external ? `${titleId} ${siteId}` : titleId}
+  aria-labelledby={titleId}
+  aria-describedby={target.external ? NEW_TAB_NOTE_ID.site : undefined}
   {...target.external ? externalLinkAttributes : {}}
   style={`--tile: ${tile}`}
   data-ink={project.ink}
@@ -68,9 +68,6 @@ const siteId = `project-card-site-${project.slug}`;
             <>
               <span class="project-card__arrow" aria-hidden="true">
                 ↗
-              </span>
-              <span class="visually-hidden" id={siteId}>
-                {nav.newTabSite}
               </span>
             </>
           )

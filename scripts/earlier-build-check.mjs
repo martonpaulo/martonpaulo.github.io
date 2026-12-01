@@ -260,6 +260,23 @@ for (const project of projects.filter(hasPage)) {
   shared += 1;
 }
 
+// The new-tab note stays out of heading text: a link names the page's one copy of it with
+// aria-describedby, and that copy is on the page (#104).
+const { nav } = read("copy");
+const HEADING = /<h([1-6])[^>]*>(.*?)<\/h\1>/gs;
+let newTabLinks = 0;
+for (const file of walk(dist)) {
+  const html = readFileSync(file, "utf8");
+  for (const [, , text] of html.matchAll(HEADING))
+    if (text.includes(nav.newTab) || text.includes(nav.newTabSite))
+      problems.push(`NEW TAB ${file}: a heading holds the new-tab note`);
+  for (const [, id] of html.matchAll(/aria-describedby="([^"]+)"/g)) {
+    newTabLinks += 1;
+    if (!html.includes(`id="${id}"`)) problems.push(`NEW TAB ${file}: no element ${id}`);
+  }
+}
+if (newTabLinks === 0) problems.push("NEW TAB: no link names the new-tab note");
+
 // The Person node states the stack, the school and the canonical home URL from db/person.json (#107).
 const person = read("person");
 const graph = JSON.parse(
