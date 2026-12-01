@@ -4,6 +4,7 @@
   "role": "Senior Full Stack Engineer and AI Developer",
   "location": "Spain",
   "careerStart": "2019-11",
+  "alumniOf": "PUC Minas",
   "bio": [
     "I'm a senior full stack engineer and AI developer, and I have been writing software for {years} years. In my recent enterprise work I built Java 21 services on Spring WebFlux and .NET, the React and TypeScript screens that use them, and the REST and Kafka integrations between them. I started as a front-end developer. Keyboard access and screen reader labels are still the first things I check on a screen.",
     "On that team I also built an agent toolkit on GitHub Copilot CLI. Its skills take a ticket from the brief to a verification report. MCP servers connect the agent to the team's issue tracker, wiki and code host, and a local runner repeats the CI checks on my machine. At home I wrote Workbench, a set of Claude Code skills that plan, implement, review and release my own projects. Several agents can work on one backlog at once, and no change reaches the main branch until its project's tests pass. On these projects I write each issue and its acceptance criteria, and the agents write most of the code against them.",

@@ -18,11 +18,14 @@ export function personNode(site: Site, person: Person, links: Link[]): JsonLdNod
     name: person.name,
     givenName: person.givenName,
     jobTitle: person.role,
-    url: site.url,
+    // The home page's own URL, with the trailing slash the canonical writes, as the WebSite node does.
+    url: `${site.url}/`,
     email,
     sameAs: social.map((link) => link.url),
     address: { "@type": "PostalAddress", addressCountry: person.location },
     knowsLanguage: person.languages.map((language) => language.name),
+    knowsAbout: person.stack.flatMap((group) => group.items),
+    alumniOf: { "@type": "EducationalOrganization", name: person.alumniOf },
   };
 }
 

@@ -260,6 +260,19 @@ for (const project of projects.filter(hasPage)) {
   shared += 1;
 }
 
+// The Person node states the stack, the school and the canonical home URL from db/person.json (#107).
+const person = read("person");
+const graph = JSON.parse(
+  /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(page("/"))?.[1] ?? "{}",
+);
+const personLd = graph["@graph"]?.find((node) => node["@type"] === "Person");
+const stackItems = person.stack.flatMap((group) => group.items);
+if (personLd?.url !== `${site.url}/`) problems.push(`PERSON /: url ${personLd?.url}`);
+if (personLd?.knowsAbout?.join() !== stackItems.join())
+  problems.push("PERSON /: knowsAbout differs from the stack in db/person.json");
+if (personLd?.alumniOf?.name !== person.alumniOf || !person.bio.join(" ").includes(person.alumniOf))
+  problems.push(`PERSON /: alumniOf ${personLd?.alumniOf?.name} is not the school the bio names`);
+
 for (const line of problems) say(line);
 // One primary action per view (#88): the 404 page's is Home, so Contact's Email is quiet there,
 // and stays the one primary action of the home page's Contact section.

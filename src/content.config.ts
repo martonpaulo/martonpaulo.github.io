@@ -68,6 +68,8 @@ const person = defineCollection({
     location: z.string(),
     /** The month the first job began, as YYYY-MM. `{years}` in the bio is counted from it at build time. */
     careerStart: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+    /** The school of the degree the bio names; the Person node's alumniOf, and the bio must name it. */
+    alumniOf: z.string(),
     bio: z.array(z.string()).min(1),
     now: z.array(z.string()),
     languages: z.array(
