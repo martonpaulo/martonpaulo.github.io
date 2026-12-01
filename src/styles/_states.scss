@@ -51,6 +51,12 @@ $live: ':not([aria-current], [aria-disabled="true"], :disabled)';
       background-color: $current-fill;
       border-color: $current-fill;
       color: $current-ink;
+
+      // A drawing in a current pill takes its ink too, as one colour: the mark's accent layer
+      // would vanish on the accent fill (#110).
+      svg > * {
+        fill: currentColor;
+      }
     }
 
     // Pressing the page the visitor is already on goes nowhere, so a press shows no shade: only

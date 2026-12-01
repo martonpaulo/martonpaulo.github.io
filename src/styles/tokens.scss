@@ -26,6 +26,12 @@
   --highlight: var(--primary);
   --highlight-ink: var(--bg);
   --mark-ink: var(--heading);
+  /* The mark (#110): the stack's three layers, interface on top, and the spark landing on it.
+     public/favicon.svg holds the same colours as literals, being a file served on its own. */
+  --logo-interface: var(--primary);
+  --logo-service: var(--tile-mint);
+  --logo-data: #5b7684;
+  --logo-spark: #ffffff;
   /* An Earlier work icon at rest: greyed and faded, full again on hover and focus (#43). */
   --retired-opacity: 60%;
 

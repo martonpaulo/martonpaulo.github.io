@@ -1,9 +1,11 @@
 ---
 import "./Mark.scss";
 
+import { markSide, markSymbol } from "../lib/mark";
+
 /**
- * The bracket mark, carried over from the previous site's icon: two brackets
- * with an offset shadow. It is the only logo and it stays small.
+ * The mark: three layers of full stack work and a spark landing on top (#110), drawn from
+ * public/favicon.svg without its tile. It is the only logo and it stays small.
  */
 interface Props {
   size?: number;
@@ -11,17 +13,15 @@ interface Props {
 }
 
 const { size = 20, class: className } = Astro.props;
+const side = markSide();
 ---
 
 <svg
   class:list={["mark", className]}
   width={size}
   height={size}
-  viewBox="0 0 24 24"
-  fill="none"
+  viewBox={`0 0 ${side} ${side}`}
   aria-hidden="true"
   focusable="false"
->
-  <path class="mark__shadow" d="M10.5 4.5h-5v17h5M15.5 4.5h5v17h-5"></path>
-  <path class="mark__ink" d="M9 3H4v17h5M16 3h5v17h-5"></path>
-</svg>
+  set:html={markSymbol()}
+/>

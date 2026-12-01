@@ -20,7 +20,7 @@ How the site looks, moves and answers the hand. Moved from `docs/patterns.md` an
 - [UI-12: A state changes only paint](#ui-12-a-state-changes-only-paint)
 - [UI-13: One dark scheme](#ui-13-one-dark-scheme)
 - [UI-14: One aqua accent](#ui-14-one-aqua-accent)
-- [UI-15: The bracket lives only in the mark](#ui-15-the-bracket-lives-only-in-the-mark)
+- [UI-15: No bracket around a label](#ui-15-no-bracket-around-a-label)
 - [UI-16: A still light](#ui-16-a-still-light)
 - [UI-17: Tiles shaped like App Store stories](#ui-17-tiles-shaped-like-app-store-stories)
 - [UI-18: Real screenshots, anchored to the edge](#ui-18-real-screenshots-anchored-to-the-edge)
@@ -159,9 +159,9 @@ The accent, `#7fd0e6`, must be spent only on what can be acted on or what names 
 - paths: `src/styles/tokens.scss`, `src/components/**`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
 
-## UI-15: The bracket lives only in the mark
+## UI-15: No bracket around a label
 
-The site's signature `[ ]` must live only in the mark, never around a label, a title or a bullet, which the owner tried and which read as decoration; a label is plain words, in uppercase but for the home eyebrow above the headline, which is sentence case ([#100](https://github.com/martonpaulo/martonpaulo.github.io/issues/100)), several items in one label are separated by a comma (`LABEL_SEPARATOR` in `src/lib/copy.ts`), never by a middle dot, and lists use a small accent dot.
+A bracket `[ ]` must never wrap a label, a title or a bullet, which the owner tried and which read as decoration, and the mark has none since the stack replaced it ([#110](https://github.com/martonpaulo/martonpaulo.github.io/issues/110)); a label is plain words, in uppercase but for the home eyebrow above the headline, which is sentence case ([#100](https://github.com/martonpaulo/martonpaulo.github.io/issues/100)), several items in one label are separated by a comma (`LABEL_SEPARATOR` in `src/lib/copy.ts`), never by a middle dot, and lists use a small accent dot.
 
 - status: implemented
 - guard: test
@@ -197,11 +197,11 @@ Every featured image must be the product itself, captured from the live app at t
 
 ## UI-19: Two voices
 
-Exactly two font files must load, both free, from the site's own origin: Gabarito at 700 for headings and buttons, with tight tracking so a sentence reads as one shape, and Figtree at 400 for everything else, with no monospace, the previous site's brackets surviving only as the mark; the mark (two brackets with an offset shadow) lives in the navigation pill, the favicon and the share images, in the accent, and the favicon has a transparent background and a dark halo, so it reads on a white, black or coloured tab bar.
+Exactly two font files must load, both free, from the site's own origin: Gabarito at 700 for headings and buttons, with tight tracking so a sentence reads as one shape, and Figtree at 400 for everything else, with no monospace; the mark is three stacked layers of full stack work (interface in the accent, service in `--tile-mint`, data in a muted slate) with a white spark landing on top, the home headline's idea, its geometry written once in `public/favicon.svg` and read by every other surface through `src/lib/mark.ts`: the navigation pill draws it without its tile, in the `--logo-*` tokens, and the favicon, `favicon.ico` (16, 32 and 48 px, rendered by `node scripts/favicon.mjs`) and the touch icon (180 px, opaque, square-cornered) show it on its own `--bg` tile, so it reads on a white, black or coloured tab bar and on Google's round icon ([#110](https://github.com/martonpaulo/martonpaulo.github.io/issues/110)).
 
 - status: implemented
 - guard: test
-- paths: `src/lib/fonts.ts`, `public/favicon.svg`, `tests/design.test.mjs`
+- paths: `src/lib/fonts.ts`, `src/lib/mark.ts`, `public/favicon.svg`, `public/favicon.ico`, `src/components/Mark.*`, `tests/design.test.mjs`, `tests/mark.test.mjs`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
 
 ## UI-20: A floating pill for navigation

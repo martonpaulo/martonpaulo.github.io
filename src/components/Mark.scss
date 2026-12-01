@@ -3,21 +3,31 @@
   overflow: visible;
 }
 
-.mark__shadow,
-.mark__ink {
-  stroke-width: 2.4;
-  stroke-linecap: square;
+.mark__data {
+  fill: var(--logo-data);
 }
 
-.mark__shadow {
-  stroke: color-mix(in srgb, currentColor 30%, transparent);
+.mark__service {
+  fill: var(--logo-service);
+}
+
+.mark__interface {
+  fill: var(--logo-interface);
+}
+
+.mark__spark {
+  fill: var(--logo-spark);
   transition: transform var(--state-duration) var(--state-ease);
 }
 
-.mark__ink {
-  stroke: currentColor;
+// The spark lands on the stack under the pointer.
+a:hover .mark__spark {
+  transform: var(--state-nudge);
 }
 
-a:hover .mark__shadow {
-  transform: var(--state-nudge);
+// Forced colours keep the shapes, in the one text colour the visitor chose.
+@media (forced-colors: active) {
+  .mark > * {
+    fill: CanvasText;
+  }
 }

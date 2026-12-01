@@ -26,6 +26,7 @@ const PAINT = new Set([
   "text-decoration",
   "text-decoration-color",
   "cursor",
+  "fill",
 ]);
 /** Paint properties whose value must be a state or focus token. */
 const TOKENED = new Set([
@@ -36,6 +37,7 @@ const TOKENED = new Set([
   "transform",
   "opacity",
   "outline",
+  "fill",
 ]);
 const KEYWORDS = new Set(["none", "currentColor", "inherit", "transparent"]);
 const STATE_VALUE = /var\(--(state|focus)-/;

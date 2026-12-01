@@ -35,11 +35,11 @@ Each sign is one rule of `docs/rules/interface.md`:
 
 - A deep blue-green room, the only scheme (rule: UI-13).
 - White headings, one aqua accent (rule: UI-14).
-- The bracket, kept small: only in the mark (rule: UI-15).
+- No bracket left: labels are plain words (rule: UI-15).
 - A still light of two discs (rule: UI-16).
 - Tiles shaped like App Store stories (rule: UI-17).
 - Real screenshots, anchored to the edge (rule: UI-18).
-- A rounded bold display face against a plain body, and the bracket mark (rule: UI-19).
+- A rounded bold display face against a plain body, and the stack mark (rule: UI-19).
 - A floating pill for navigation (rule: UI-20).
 - Earlier work on its own tab, its rows quieter (rule: PRJ-13, rule: UI-21).
 - The tab row of three groups (rule: UI-22).
@@ -73,6 +73,7 @@ and can be inspected in the browser. Their meaning:
 | `--text`, `--text-muted`                                                                             | Body text at two levels of emphasis; both pass AA on `--bg`                                                          |
 | `--heading`, `--primary`, `--primary-strong`                                                         | Warm white headings; aqua links and controls, and their hover                                                        |
 | `--focus`                                                                                            | White keyboard-focus indicator, distinct from the aqua interactive accent                                            |
+| `--logo-*`                                                                                           | The mark's three layers and its spark, on the pill (rule: UI-19)                                                     |
 | `--tile-*`, `--tile-ink`, `--tile-ink-muted`, `--tile-ink-light*`                                    | The eight fallback pastel tiles, the dark ink for them and light cards, the light ink for dark cards                 |
 | `--font-display`, `--font-body`                                                                      | The two voices                                                                                                       |
 | `--text-*`                                                                                           | The type scale; the three largest steps are fluid                                                                    |
