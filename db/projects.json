@@ -152,7 +152,7 @@
     "slug": "windowhop",
     "name": "WindowHop",
     "tagline": "A window switcher for macOS, with a preview of every open window.",
-    "description": "A native macOS window switcher with large app icons or live previews, bound to a keyboard shortcut. It is free and GPL-licensed, with no telemetry. WindowHop is derived from AltTab, the open-source switcher; I develop it in Swift and AppKit and ship public releases with automatic updates through Sparkle.",
+    "description": "A native macOS window switcher with large app icons or live previews, bound to a keyboard shortcut. It is free and GPL-licensed, with no telemetry. WindowHop is derived from AltTab, the open-source switcher; I develop it in Swift and AppKit, and each release reaches users through automatic updates with Sparkle.",
     "year": 2026,
     "stack": ["Swift", "AppKit", "Sparkle"],
     "tags": ["macos", "productivity", "open-source"],

@@ -10,7 +10,7 @@
     "newTabSite": "(opens the project's own site in a new tab)"
   },
   "home": {
-    "greeting": "I ship full&nbsp;stack products with AI&nbsp;agents",
+    "greeting": "I build full&nbsp;stack products with AI&nbsp;agents",
     "featuredHeading": "Selected work",
     "allWork": "All projects",
     "nowHeading": "Lately",
@@ -52,7 +52,7 @@
   },
   "about": {
     "title": "About",
-    "description": "{name} is a {role} in {location}. This page covers his stack, the agent tooling he builds and the languages he speaks.",
+    "description": "{name} is a {role} based in {location}. He works with teams in Latin America and Europe, in Java, React and Swift.",
     "biographyLabel": "Biography",
     "nowHeading": "Lately",
     "stackHeading": "What I work with",
@@ -61,7 +61,7 @@
   },
   "contact": {
     "title": "Get in touch",
-    "lede": "Email me about a full stack or AI role, or about one of these projects. Email is the fastest way to reach me. My work history is on LinkedIn, and my public code is on GitHub.",
+    "lede": "Email me about a full stack or AI role, or about one of these projects. I'm based in Spain and work with teams in Latin America and Europe. Email is the fastest way to reach me. My work history is on LinkedIn, and my public code is on GitHub.",
     "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
     "sourceLink": "Source on GitHub"
   },

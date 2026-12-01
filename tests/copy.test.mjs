@@ -3,6 +3,7 @@
 // words, no hype, none of the phrasing machine-written text leans on). Rule-of-three adjective lists
 // and slogans are judged by a reader; a regular expression cannot tell them from an ordinary list.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
@@ -39,16 +40,25 @@ const BANNED_WORDS = [
   "harnesses",
   "harnessing",
   "crafted",
+  "ship",
+  "ships",
+  "shipped",
+  "shipping",
 ];
 
 // Phrases and shapes, each with the name a failure prints.
 const BANNED_PATTERNS = [
   [/\bat the intersection of\b/i, "«at the intersection of»"],
   [/\bnot (just|only|merely)\b/i, "a «not just X but Y» contrast"],
-  [/\bsafe to ship\b/i, "«safe to ship»"],
   [/\bfrom (an? )?(idea|concept) to\b/i, "a «from X to Y» slogan"],
   [/(^|[.?:;]\s+)Whether\b/, "a sentence that starts with «Whether»"],
   [/\u2014/, "an em dash"],
+  [/\s\u2013\s|\p{L}\u2013\p{L}/u, "an en dash used as a dash"],
+  [
+    /\b(since|for a living)\b.*\b(19|20)\d\d\b|\bsince (19|20)\d\d\b/i,
+    "a fixed start year; say {years}",
+  ],
+  [/\bfor a living\b/i, "«for a living»"],
 ];
 
 // Fields that transcribe text drawn in an image, which the alt text must repeat as it is.
@@ -100,10 +110,14 @@ test("the check flags an exclamation mark and a banned word", () => {
 test("the check flags each banned phrase and a colon in a tagline", () => {
   assert.equal(breach("Tools that leverage agents."), "the banned word «leverage»");
   assert.equal(breach("Windows, not just apps."), "a «not just X but Y» contrast");
-  assert.equal(breach("Code that is safe to ship."), "«safe to ship»");
-  assert.equal(breach("From idea to shipped product."), "a «from X to Y» slogan");
+  assert.equal(breach("Code that is safe to ship."), "the banned word «ship»");
+  assert.equal(breach("From idea to finished product."), "a «from X to Y» slogan");
   assert.equal(breach("Fast. Whether you code or not."), "a sentence that starts with «Whether»");
   assert.equal(breach("A tool \u2014 for you."), "an em dash");
+  assert.equal(breach("A tool \u2013 for you."), "an en dash used as a dash");
+  assert.equal(breach("Active 2024\u20132025."), null);
+  assert.equal(breach("I ship apps."), "the banned word «ship»");
+  assert.equal(breach("Writing code since 2019."), "a fixed start year; say {years}");
   assert.equal(breach("Coffee: order and pay.", "[0].tagline"), "a colon in a tagline");
   assert.equal(breach("Windows, not just apps.", "[0].cardAlt"), null);
   assert.equal(breach("Free until 2:00 PM.", "[0].description"), null);
@@ -130,3 +144,15 @@ test("the About description keeps the role's capitals", async () => {
     "Name, AI Developer in Place.",
   );
 });
+
+// `pnpm validate` tests before it builds, so this part runs only when a build is present.
+const built = new URL("../dist/", import.meta.url);
+test(
+  "no built page shows an unfilled {years}",
+  { skip: !existsSync(new URL("index.html", built)) && "no build in dist/" },
+  async () => {
+    for (const page of ["index.html", "about/index.html"]) {
+      assert.doesNotMatch(await readFile(new URL(page, built), "utf8"), /\{years\}/, page);
+    }
+  },
+);
