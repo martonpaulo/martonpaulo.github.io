@@ -14,6 +14,8 @@ import {
   heroImageWidths,
   imageQuality,
   projectCard,
+  projectIcon,
+  ROW_ICON_SIZE,
   projectShareImage,
 } from "../lib/images";
 import {
@@ -52,6 +54,9 @@ const notice = discontinuedNotice(project, copy, site.locale);
 // the rest of the web sees when the link is shared. The home tiles show the
 // drawing alone, which is a different job.
 const card = projectCard(project.slug);
+// A page with neither shows its icon on its tile's gradient, so it never opens on less than its
+// tile shows (#91).
+const art = project.image ?? { src: projectIcon(project.slug), alt: "", fit: "contain" as const };
 ---
 
 <Base
@@ -108,21 +113,19 @@ const card = projectCard(project.slug);
           />
         </figure>
       ) : (
-        project.image && (
-          <figure
-            class:list={["project__art", `project__art--${project.image.fit}`]}
-            style={`--tile: ${tileValue(project, 0)}`}
-          >
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              widths={heroImageWidths}
-              sizes={heroImageSizes}
-              quality={imageQuality}
-              loading="eager"
-            />
-          </figure>
-        )
+        <figure
+          class:list={["project__art", `project__art--${art.fit}`]}
+          style={`--tile: ${tileValue(project, 0)}`}
+        >
+          <Image
+            src={art.src}
+            alt={art.alt}
+            widths={heroImageWidths}
+            sizes={heroImageSizes}
+            quality={imageQuality}
+            loading="eager"
+          />
+        </figure>
       )
     }
 
@@ -136,16 +139,38 @@ const card = projectCard(project.slug);
     {
       newer && (
         <a href={projectPath(newer)} class="project__sibling">
-          <span class="project__sibling-label">{copy.newer}</span>
-          <span class="project__sibling-name">{newer.name}</span>
+          <Image
+            class="project__sibling-icon"
+            src={projectIcon(newer.slug)}
+            alt=""
+            width={ROW_ICON_SIZE}
+            height={ROW_ICON_SIZE}
+            densities={[1, 2]}
+            loading="lazy"
+          />
+          <span class="project__sibling-text">
+            <span class="project__sibling-label">{copy.newer}</span>
+            <span class="project__sibling-name">{newer.name}</span>
+          </span>
         </a>
       )
     }
     {
       older && (
         <a href={projectPath(older)} class="project__sibling project__sibling--older">
-          <span class="project__sibling-label">{copy.older}</span>
-          <span class="project__sibling-name">{older.name}</span>
+          <Image
+            class="project__sibling-icon"
+            src={projectIcon(older.slug)}
+            alt=""
+            width={ROW_ICON_SIZE}
+            height={ROW_ICON_SIZE}
+            densities={[1, 2]}
+            loading="lazy"
+          />
+          <span class="project__sibling-text">
+            <span class="project__sibling-label">{copy.older}</span>
+            <span class="project__sibling-name">{older.name}</span>
+          </span>
         </a>
       )
     }

@@ -1,3 +1,5 @@
+@use "../breakpoints" as bp;
+
 .project__header {
   padding-block: var(--space-5) var(--space-4);
 }
@@ -10,7 +12,9 @@
   margin-top: var(--space-2);
 }
 
+// The tile's own panel: its gradient, its corner and its 16:10 shape (#91).
 .project__art {
+  aspect-ratio: var(--card-art-ratio);
   margin: 0;
   display: grid;
   place-items: center;
@@ -52,13 +56,25 @@
   }
 }
 
+// The description, then its facts; side by side from 64 rem (#91).
 .project__body {
   display: grid;
   gap: var(--space-4);
   margin: var(--space-5) auto 0;
 }
 
+@include bp.up("desktop") {
+  .project__body {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    column-gap: var(--space-5);
+  }
+}
+
 .project__siblings {
+  // The same 48 px as a Projects row's icon (ROW_ICON_SIZE).
+  --project-sibling-icon: 3rem;
+
   display: flex;
   justify-content: space-between;
   gap: var(--space-3);
@@ -67,15 +83,29 @@
   border-top: var(--hairline) solid var(--border);
 }
 
+// Newer and Older at the two ends of one row, each with its project's icon (#91).
 .project__sibling {
-  display: grid;
-  gap: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   text-decoration: none;
 
   &--older {
+    flex-direction: row-reverse;
     margin-left: auto;
     text-align: right;
   }
+}
+
+.project__sibling-icon {
+  flex: none;
+  width: var(--project-sibling-icon);
+  height: var(--project-sibling-icon);
+}
+
+.project__sibling-text {
+  display: grid;
+  gap: var(--space-1);
 }
 
 .project__sibling-label {
