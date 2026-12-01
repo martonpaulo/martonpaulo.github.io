@@ -55,6 +55,9 @@ const site = defineCollection({
   }),
 });
 
+/** A month as YYYY-MM. */
+const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+
 const person = defineCollection({
   loader: objectFromDb("person"),
   schema: z.object({
@@ -67,11 +70,27 @@ const person = defineCollection({
     introMarks: z.array(z.string()),
     location: z.string(),
     /** The month the first job began, as YYYY-MM. `{years}` in the bio is counted from it at build time. */
-    careerStart: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+    careerStart: yearMonth,
     /** The school of the degree the bio names; the Person node's alumniOf, and the bio must name it. */
     alumniOf: z.string(),
     bio: z.array(z.string()).min(1),
     now: z.array(z.string()),
+    /**
+     * The dated work history on About, newest first, each fact from the owner's record (#102).
+     * `employerNote` describes the employer; a role with no `to` is the current one.
+     */
+    work: z
+      .array(
+        z.object({
+          title: z.string(),
+          employer: z.string(),
+          employerNote: z.string().optional(),
+          from: yearMonth,
+          to: yearMonth.optional(),
+          summary: z.string(),
+        }),
+      )
+      .min(1),
     languages: z.array(
       z.object({
         name: z.string(),
@@ -158,6 +177,11 @@ const copy = defineCollection({
       description: z.string(),
       biographyLabel: z.string(),
       nowHeading: z.string(),
+      workHeading: z.string(),
+      workRole: z.string(),
+      workEmployerNote: z.string(),
+      workPeriod: z.string(),
+      workNow: z.string(),
       stackHeading: z.string(),
       languagesHeading: z.string(),
       interestsHeading: z.string(),
@@ -284,10 +308,7 @@ const projects = defineCollection({
       // exactly when a project is discontinued, which tests/db.test.mjs checks.
       status: z.enum(["active", "archived", "discontinued"]),
       /** The month it stopped, as YYYY-MM. */
-      discontinuedOn: z
-        .string()
-        .regex(/^\d{4}-(0[1-9]|1[0-2])$/)
-        .optional(),
+      discontinuedOn: yearMonth.optional(),
       /** One short sentence, shown after "Discontinued in <Month YYYY>." */
       discontinuedReason: z.string().optional(),
       /** Where to go instead, when a public alternative exists. */

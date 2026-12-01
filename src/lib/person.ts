@@ -48,3 +48,35 @@ export function introWithYears(person: Person, today = new Date()) {
     marks: person.introMarks.map((mark) => fill(mark, { years })),
   };
 }
+
+type Role = Person["work"][number];
+type WorkCopy = Pick<
+  CollectionEntry<"copy">["data"]["about"],
+  "workRole" | "workEmployerNote" | "workPeriod" | "workNow"
+>;
+
+/** The years a role ran: "2023 to 2024", "2022" within one year, or "2025 to now" while it runs. */
+export function workYears(role: Role, copy: WorkCopy): string {
+  const [from] = role.from.split("-");
+  const [to] = role.to?.split("-") ?? [copy.workNow];
+  return from === to ? from! : fill(copy.workPeriod, { from: from!, to: to! });
+}
+
+/** The work history as label/value rows, newest first as `db/person.json` keeps it (#102). */
+export function workRows(person: Person, copy: WorkCopy) {
+  return person.work.map((role) => ({
+    term: workYears(role, copy),
+    value: fill(copy.workRole, {
+      title: role.title,
+      employer: role.employerNote
+        ? fill(copy.workEmployerNote, { employer: role.employer, note: role.employerNote })
+        : role.employer,
+      summary: role.summary,
+    }),
+  }));
+}
+
+/** The role that has no end month yet, the Person node's employer. */
+export function currentRole(person: Person): Role | undefined {
+  return person.work.find((role) => !role.to);
+}

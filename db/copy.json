@@ -55,6 +55,11 @@
     "description": "{name}, {role} based in Latin America and Spain, working with US and European teams in Java, React and Swift.",
     "biographyLabel": "Biography",
     "nowHeading": "Lately",
+    "workHeading": "Work history",
+    "workRole": "{title}, {employer}. {summary}",
+    "workEmployerNote": "{employer}, {note}",
+    "workPeriod": "{from} to {to}",
+    "workNow": "now",
     "stackHeading": "What I work with",
     "languagesHeading": "Languages",
     "interestsHeading": "Off the keyboard"

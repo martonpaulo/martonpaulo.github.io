@@ -5,7 +5,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import Base from "../layouts/Base.astro";
 import { aboutDescription, fill } from "../lib/copy";
 import { getCopy, getPerson, getSite } from "../lib/db";
-import { bioParagraphs, languageRows, stackRows } from "../lib/person";
+import { bioParagraphs, languageRows, stackRows, workRows } from "../lib/person";
 import { profilePageNode } from "../lib/seo";
 
 const person = await getPerson();
@@ -26,6 +26,11 @@ const description = aboutDescription(about.description, person);
   <div class="measure">
     <section class="section" aria-label={about.biographyLabel}>
       {rest.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    <section class="section" aria-labelledby="work-heading">
+      <SectionHeading id="work-heading" title={about.workHeading} />
+      <DefinitionList rows={workRows(person, about)} />
     </section>
 
     <section class="section" aria-labelledby="now-heading">

@@ -17,6 +17,51 @@
     "Building Mac menu bar apps in Swift, such as a world clock with a meeting-time slider and a calendar companion that never shows an event's name.",
     "Building browser tools in React and TypeScript that run offline, such as a table editor and a world map you can colour in."
   ],
+  "work": [
+    {
+      "title": "Senior Full Stack Developer",
+      "employer": "ITX",
+      "employerNote": "a US software consultancy",
+      "from": "2025-04",
+      "summary": "Full stack work on a client's payroll and HR platform."
+    },
+    {
+      "title": "Front-End Software Engineer",
+      "employer": "Wiley",
+      "from": "2023-07",
+      "to": "2024-11",
+      "summary": "Worked on the redesign of the Leadership Practices Inventory, a platform used by more than 5 million people in over 100 countries."
+    },
+    {
+      "title": "Freelance Developer",
+      "employer": "Notram Tech",
+      "employerNote": "my own company",
+      "from": "2023-01",
+      "to": "2023-06",
+      "summary": "Front-end, back-end and mobile work for clients, including the International Esperanto Institute."
+    },
+    {
+      "title": "Front-End Software Engineer",
+      "employer": "Jobsity",
+      "from": "2022-01",
+      "to": "2022-12",
+      "summary": "Worked on a Silverlight to Angular migration for Zebra Technologies."
+    },
+    {
+      "title": "Front-End Software Engineer",
+      "employer": "Viitra",
+      "from": "2020-12",
+      "to": "2021-11",
+      "summary": "Worked on a process-mining tool for Brazil's National Council of Justice, with UFPE."
+    },
+    {
+      "title": "Developer",
+      "employer": "UFPE accessibility lab",
+      "from": "2019-11",
+      "to": "2020-12",
+      "summary": "Accessibility work and an Electron port, on a scholarship."
+    }
+  ],
   "languages": [
     {
       "name": "Portuguese",

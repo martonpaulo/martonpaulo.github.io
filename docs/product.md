@@ -26,7 +26,8 @@ says what it does and one engineering fact a reader can check; AI appears where 
 
 - Presents a curated list of projects, each with what it is, what it was built with, when, and
   where to try it or read the code.
-- Tells who Marton is in his own voice: bio, current focus, stack, languages spoken, and interests.
+- Tells who Marton is in his own voice: bio, a short dated work history (title, employer and years
+  of each role, newest first, [#102](https://github.com/martonpaulo/martonpaulo.github.io/issues/102)), current focus, stack, languages spoken, and interests.
 - Makes contact one action away: email, LinkedIn and GitHub from every page.
 - Is found by search engines and previews well when shared: canonical URLs, titles, descriptions,
   Open Graph and Twitter cards, sitemap, robots, and structured data for a person.
@@ -51,7 +52,7 @@ says what it does and one engineering fact a reader can check; AI appears where 
   and its results; an "open to work" line or a CV file goes stale and adds no proof
   ([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
 - **Make a claim without a source.** Every claim in the copy is backed by shipped work a reader can
-  check on the site, its links or the work history on LinkedIn: a shipped product, a download
+  check on the site, its links, the work history on About or LinkedIn: a shipped product, a download
   count, a stack, a degree. The AI claims rest on the agent tooling he built and uses, never on
   a title he has not held or a feature he has not shipped.
 - **Serve as a playground for the stack.** Every dependency must earn its place through a visible

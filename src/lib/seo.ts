@@ -1,6 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 
 import type { Project } from "./projects";
+import { currentRole } from "./person";
 import { pagePath } from "./targets";
 
 type Site = CollectionEntry<"site">["data"];
@@ -12,6 +13,9 @@ export type JsonLdNode = Record<string, unknown>;
 export function personNode(site: Site, person: Person, links: Link[]): JsonLdNode {
   const social = links.filter((link) => !link.url.startsWith("mailto:") && link.id !== "cv");
   const email = links.find((link) => link.url.startsWith("mailto:"))?.url;
+  // Only the current employer: schema.org has no dated past role on a Person without inventing a
+  // structure the data does not hold (#102).
+  const employer = currentRole(person)?.employer;
   return {
     "@type": "Person",
     "@id": `${site.url}/#person`,
@@ -26,6 +30,7 @@ export function personNode(site: Site, person: Person, links: Link[]): JsonLdNod
     knowsLanguage: person.languages.map((language) => language.name),
     knowsAbout: person.stack.flatMap((group) => group.items),
     alumniOf: { "@type": "EducationalOrganization", name: person.alumniOf },
+    ...(employer && { worksFor: { "@type": "Organization", name: employer } }),
   };
 }
 
