@@ -170,12 +170,12 @@ The site's signature `[ ]` must live only in the mark, never around a label, a t
 
 ## UI-16: A still light
 
-The two blurred discs at the top of every page, one blue and one teal, must not move, as the owner tried a drifting light and preferred the room quiet, and each is a radial gradient, never a `filter: blur()`, which WebKit skips at an iPhone's pixel ratio ([#76](https://github.com/martonpaulo/martonpaulo.github.io/issues/76)).
+The two blurred discs at the top of every page, one blue and one teal, must not move, as the owner tried a drifting light and preferred the room quiet, and each is a radial gradient, never a `filter: blur()`, which WebKit skips at an iPhone's pixel ratio ([#76](https://github.com/martonpaulo/martonpaulo.github.io/issues/76)); a fine monochrome grain at 3.5 % opacity lies over them, so an 8-bit panel shows no rings in their dark ramp ([#95](https://github.com/martonpaulo/martonpaulo.github.io/issues/95)).
 
 - status: implemented
 - guard: review
 - paths: `src/styles/base.scss`, `src/styles/tokens.scss`
-- decision: [#76](https://github.com/martonpaulo/martonpaulo.github.io/issues/76)
+- decision: [#95](https://github.com/martonpaulo/martonpaulo.github.io/issues/95)
 
 ## UI-17: Tiles shaped like App Store stories
 
