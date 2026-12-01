@@ -26,7 +26,7 @@ const description = aboutDescription(about.description, person);
   <Hero title={title} lede={lead} />
 
   <div class="about">
-    <section class="section centered-text" aria-label={about.biographyLabel}>
+    <section class="section" aria-label={about.biographyLabel}>
       {rest.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 
@@ -47,7 +47,7 @@ const description = aboutDescription(about.description, person);
       <DefinitionList rows={languageRows(person)} />
     </section>
 
-    <section class="section centered-text" aria-labelledby="interests-heading">
+    <section class="section" aria-labelledby="interests-heading">
       <SectionHeading id="interests-heading" title={about.interestsHeading} />
       {person.interests.map((paragraph) => <p>{paragraph}</p>)}
     </section>

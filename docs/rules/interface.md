@@ -31,6 +31,7 @@ How the site looks, moves and answers the hand. Moved from `docs/patterns.md` an
 - [UI-23: Copy in the first person, plain and short](#ui-23-copy-in-the-first-person-plain-and-short)
 - [UI-24: What is deliberately absent](#ui-24-what-is-deliberately-absent)
 - [UI-25: Checks every change passes](#ui-25-checks-every-change-passes)
+- [UI-26: Body paragraphs start at one edge](#ui-26-body-paragraphs-start-at-one-edge)
 
 ## UI-1: Accessibility is part of the markup
 
@@ -256,3 +257,12 @@ Every change must pass these checks, drawn from WCAG 2.2, Apple's Human Interfac
 - guard: review
 - paths: `src/**`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+
+## UI-26: Body paragraphs start at one edge
+
+A body paragraph, such as About's biography and interests or a project page's description, must be left-aligned so every line starts at one edge, while titles, hero summaries, section headings and the Contact section stay centred ([#85](https://github.com/martonpaulo/martonpaulo.github.io/issues/85)).
+
+- status: implemented
+- guard: test
+- paths: `src/pages/about.astro`, `src/pages/*slug*.astro`
+- decision: [#85](https://github.com/martonpaulo/martonpaulo.github.io/issues/85)
