@@ -6,7 +6,7 @@ import Hero from "../components/Hero.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Base from "../layouts/Base.astro";
-import { labelOf } from "../lib/copy";
+import { labelOf, sentenceCase } from "../lib/copy";
 import { projectsPath } from "../lib/projects";
 import { getCopy, getFeaturedProjects, getPerson, getSite } from "../lib/db";
 import { introWithYears } from "../lib/person";
@@ -15,7 +15,7 @@ const site = await getSite();
 const person = await getPerson();
 const { home } = await getCopy();
 const featured = await getFeaturedProjects();
-const eyebrow = labelOf([person.name, person.role]);
+const eyebrow = labelOf([person.name, sentenceCase(person.role)]);
 const { intro, marks } = introWithYears(person);
 ---
 

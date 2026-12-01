@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { aboutDescription, hyphenatedParts } from "../src/lib/copy.ts";
+import { aboutDescription, hyphenatedParts, sentenceCase } from "../src/lib/copy.ts";
 
 const BANNED_WORDS = [
   "unlock",
@@ -175,4 +175,11 @@ test("hyphenatedParts keeps each hyphenated word whole and the rest as it is", (
     ["e-ink", "command-line"],
   );
   assert.deepEqual(hyphenatedParts("no hyphen"), [{ text: "no hyphen", whole: false }]);
+});
+
+test("sentenceCase lowers a title-case role and keeps acronyms (#100)", () => {
+  assert.equal(
+    sentenceCase("Senior Full Stack Engineer and AI Developer"),
+    "senior full stack engineer and AI developer",
+  );
 });

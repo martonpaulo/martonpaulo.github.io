@@ -30,6 +30,18 @@ export function labelOf(items: readonly string[]): string {
   return items.join(LABEL_SEPARATOR);
 }
 
+/**
+ * A title-case phrase in sentence case (#100): "Senior Full Stack Engineer and AI Developer" becomes
+ * "senior full stack engineer and AI developer". A word written all in capitals, such as AI, keeps
+ * them, since it is an acronym, not a capitalised word.
+ */
+export function sentenceCase(phrase: string): string {
+  return phrase
+    .split(" ")
+    .map((word) => (word.length > 1 && word === word.toUpperCase() ? word : word.toLowerCase()))
+    .join(" ");
+}
+
 /** One run of a text: plain, or a phrase to highlight. */
 export interface Run {
   text: string;

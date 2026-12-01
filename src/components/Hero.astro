@@ -2,7 +2,6 @@
 import "./Hero.scss";
 
 import { markRuns } from "../lib/copy";
-import Eyebrow from "./Eyebrow.astro";
 
 /**
  * The opening of a page: an optional eyebrow, a big display heading and an
@@ -21,7 +20,7 @@ const runs = lede ? markRuns(lede, marks) : [];
 ---
 
 <header class="hero stack-center enter">
-  {eyebrow && <Eyebrow as="p">{eyebrow}</Eyebrow>}
+  {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
   <div class="hero__text">
     <h1 class="hero__title" set:html={title} />
     {

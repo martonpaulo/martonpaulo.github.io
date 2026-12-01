@@ -5,6 +5,15 @@
   padding-block: var(--space-5);
 }
 
+// The line above the home headline (#100): sentence case at the body's own tracking, since a long
+// line of tracked capitals reads slowly and wraps unevenly on a phone.
+.hero__eyebrow {
+  margin: 0;
+  font-size: var(--text-base);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
 .hero__title {
   width: 100%;
 }
