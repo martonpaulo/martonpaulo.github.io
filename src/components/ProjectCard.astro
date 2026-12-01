@@ -36,6 +36,9 @@ interface Props {
 }
 
 const { project, index, headingLevel: Heading = "h3" } = Astro.props;
+// A tile shows at most two kinds, so the label stays on one line and every title of a row starts at
+// one height; the Projects list shows all of them (#94).
+const TILE_KINDS = 2;
 const { kinds, nav } = await getCopy();
 const target = projectTarget(project);
 const tile = tileValue(project, index);
@@ -57,7 +60,7 @@ const siteId = `project-card-site-${project.slug}`;
   <div class="project-card__surface">
     <div class="project-card__info">
       <Eyebrow class="project-card__kind"
-        ><KindLabels labels={kindLabels(project, kinds)} /></Eyebrow
+        ><KindLabels labels={kindLabels(project, kinds).slice(0, TILE_KINDS)} /></Eyebrow
       >
       <Heading class="project-card__title"
         ><span id={titleId}>{project.name}</span>{
