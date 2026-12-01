@@ -5,7 +5,7 @@ import DefinitionList from "../components/DefinitionList.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Base from "../layouts/Base.astro";
-import { fill } from "../lib/copy";
+import { aboutDescription, fill } from "../lib/copy";
 import { getCopy, getPerson, getSite } from "../lib/db";
 import { bioParagraphs, languageRows, stackRows } from "../lib/person";
 import { profilePageNode } from "../lib/seo";
@@ -15,11 +15,7 @@ const site = await getSite();
 const { about } = await getCopy();
 const [lead, ...rest] = bioParagraphs(person);
 const title = fill(about.title, { givenName: person.givenName });
-const description = fill(about.description, {
-  name: person.name,
-  role: person.role.toLowerCase(),
-  location: person.location,
-});
+const description = aboutDescription(about.description, person);
 ---
 
 <Base

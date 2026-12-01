@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
+import { aboutDescription } from "../src/lib/copy.ts";
+
 const BANNED_WORDS = [
   "unlock",
   "vibrant",
@@ -69,4 +71,16 @@ test("no visible string in db/ breaks the copy rules", async () => {
       assert.equal(breach(text), null, `db/${name} ${path}: ${text}`);
     }
   }
+});
+
+test("the About description keeps the role's capitals", async () => {
+  const read = async (name) =>
+    JSON.parse(await readFile(new URL(`../db/${name}`, import.meta.url), "utf8"));
+  const [person, copy] = await Promise.all([read("person.json"), read("copy.json")]);
+  assert.ok(aboutDescription(copy.about.description, person).includes(person.role));
+  const role = { name: "Name", role: "AI Developer", location: "Place" };
+  assert.equal(
+    aboutDescription("{name}, {role} in {location}.", role),
+    "Name, AI Developer in Place.",
+  );
 });

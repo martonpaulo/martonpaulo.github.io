@@ -59,3 +59,14 @@ export function markRuns(text: string, marks: string[]): Run[] {
   if (from < text.length) runs.push({ text: text.slice(from), mark: false });
   return runs;
 }
+
+/**
+ * The About page's search description. The role is filled in as written, never lowercased, so
+ * "AI Developer" never reads "ai developer" (#62).
+ */
+export function aboutDescription(
+  template: string,
+  person: { name: string; role: string; location: string },
+): string {
+  return fill(template, { name: person.name, role: person.role, location: person.location });
+}

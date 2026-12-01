@@ -1,20 +1,20 @@
 {
   "name": "Marton Paulo",
   "givenName": "Marton",
-  "role": "Senior full-stack developer",
+  "role": "Senior Full Stack Engineer and AI Developer",
   "location": "Spain",
   "careerStart": "2019-11",
   "bio": [
-    "I'm a senior full-stack developer with {years} years of experience. I build web products with React, Next.js and TypeScript on the front end, and Node.js, Java and Spring Boot behind the API. The front end is where I add the most: the details that make a screen clear, fast and usable with a keyboard or a screen reader.",
-    "Today, AI coding agents write most of my code, and I direct them. I describe the change as a spec, the agent drafts it, and I review, test and ship it. I put as much care into the guardrails, the specs, tests and checks an agent cannot skip, as into the product itself. That is how one developer ships native apps for macOS and iOS in Swift, a typeface, browser tools and tablet plugins.",
-    "For a team, this means I can take a feature from a rough idea to a tested release, and leave behind a process other people can follow. My own projects show it: WindowHop and Meantime are native Mac apps with public releases and automatic updates, Ink Tools ships plugins and a Mac app for an e-ink tablet, and Moon Uniform is a typeface that cites a source for every sign.",
-    "I'm Brazilian and I live in Spain. I speak Portuguese, English, Spanish and Esperanto, so I can work with a team in Europe or the Americas in its own language. I have a degree in systems analysis and development and a specialisation in full-stack development from PUC Minas."
+    "I'm a senior full stack engineer and AI developer with {years} years of experience. My recent enterprise work covers the whole stack: services in Java 21 and Spring WebFlux, a React and TypeScript front end, .NET services, and the REST and Kafka integrations between them. I started on the front end, and I still care most about the details that make a screen clear, fast and usable with a keyboard or a screen reader.",
+    "The AI half of my work is the tooling that coding agents work in. On an enterprise team I built an agent toolkit on GitHub Copilot CLI: skills that take a ticket from its brief to a verification report, MCP links to the team's issue tracker, wiki and code host, and a local runner with the same checks as CI. At home I built Workbench, a set of Claude Code skills that plan, implement, review and release my projects, with several agents working in parallel and spec, test and review gates every change must pass.",
+    "For a team, this means I can take a feature from a rough idea to a tested release, across the front end, the API and the integrations, and leave behind a process that people and their agents can follow. My own projects show it: coding agents wrote most of their commits to my specs and tests. WindowHop and Meantime are native Mac apps with public releases and automatic updates, Ink Tools ships tablet plugins and a Mac app in TypeScript, Java, Swift and Python, and Tabelo keeps six text formats in sync in the browser.",
+    "I'm Brazilian and I live in Spain. I speak Portuguese, English, Spanish and Esperanto, so I can work with a team in Europe or the Americas in its own language. I have a technologist degree in systems analysis and development and a postgraduate specialisation in full stack development from PUC Minas."
   ],
   "now": [
-    "Building native macOS utilities in Swift and AppKit, each released with automatic updates: a window switcher, a calendar companion and a world clock.",
-    "Building browser tools in React and TypeScript that work offline with no server, such as a table editor and an SVG atlas.",
-    "Drawing and documenting Moon Uniform, an open typeface for the Moon tactile alphabet, with OpenType rules and a cited source for every sign.",
-    "Writing the workflows my coding agents follow: how they plan, test and review a change, and when they must stop and ask."
+    "Running several coding agents on one backlog at the same time, with checks that must pass before any change reaches the main branch.",
+    "Writing the skills my coding agents follow: how they plan, test and review a change, and when they must stop and ask.",
+    "Building native macOS utilities in Swift and AppKit with coding agents: a window switcher, a world clock and a calendar companion.",
+    "Building browser tools in React and TypeScript that work offline with no server, such as a table editor and an SVG atlas."
   ],
   "languages": [
     {
@@ -56,19 +56,40 @@
     },
     {
       "group": "Back-end",
-      "items": ["Node.js", "Express", "Java", "Spring Boot", "PostgreSQL", "MongoDB", "MySQL"]
+      "items": [
+        "Java",
+        "Spring WebFlux",
+        "Spring Boot",
+        "C#",
+        ".NET",
+        "Node.js",
+        "Express",
+        "Kafka",
+        "REST APIs",
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL"
+      ]
     },
     {
       "group": "Native",
       "items": ["Swift", "SwiftUI", "AppKit", "React Native", "Expo"]
     },
     {
-      "group": "AI",
-      "items": ["Claude Code", "Codex", "ChatGPT", "Gemini", "Agent Skills"]
+      "group": "AI agents",
+      "items": [
+        "Claude Code",
+        "GitHub Copilot CLI",
+        "Codex",
+        "Agent Skills",
+        "MCP",
+        "Multi-agent orchestration"
+      ]
     },
     {
       "group": "Practice",
       "items": [
+        "Spec-driven development",
         "Accessibility",
         "Testing (Jest, Cypress, Playwright, Storybook)",
         "GitHub Actions",
@@ -81,10 +102,10 @@
     "Anything uncommon enough to make me curious: an alphabet blind readers used before braille, a word with no translation, a town most people never hear about. The same curiosity starts most of my side projects.",
     "Tinkering with my tools: Hammerspoon and Raycast scripts that automate my Mac, a VS Code setup with more customisation than it needs, and an old Linux machine I keep running for fun."
   ],
-  "tagline": "From idea to shipped product",
-  "intro": "I'm a senior full-stack developer. I build web products with React, TypeScript and Node.js, and native apps for the Mac and iPhone in Swift. I work with AI coding agents, and I write the specs, tests and reviews that make their code safe to ship. Every project here is my own work, from the first plan to the last commit.",
+  "tagline": "Full stack products, built with AI agents",
+  "intro": "I'm a senior full stack engineer and AI developer. I build web products with React, TypeScript and Java, and native apps for the Mac and iPhone in Swift. I also build the tooling my coding agents work in: skills, MCP integrations, and the spec, test and review gates that make an agent's code safe to ship.",
   "introMarks": [
-    "I'm a senior full-stack developer",
-    "the specs, tests and reviews that make their code safe to ship"
+    "I'm a senior full stack engineer and AI developer",
+    "the spec, test and review gates that make an agent's code safe to ship"
   ]
 }

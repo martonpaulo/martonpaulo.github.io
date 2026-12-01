@@ -115,7 +115,7 @@ export const GET: APIRoute = async () => {
                   marginTop: 22,
                   maxWidth: 470,
                 }),
-                // The role wraps at the width below ("Senior full-stack / developer").
+                // The role wraps at the width below ("Senior Full Stack Engineer / and AI Developer").
                 text(person.role, {
                   fontSize: 36,
                   fontWeight: 500,

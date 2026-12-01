@@ -10,7 +10,7 @@
     "newTabSite": "(opens the project's own site in a new tab)"
   },
   "home": {
-    "greeting": "From idea<br />to shipped product",
+    "greeting": "Full stack products,<br />built with AI&nbsp;agents",
     "featuredHeading": "Selected work",
     "allWork": "All projects",
     "nowHeading": "Lately",
@@ -18,9 +18,9 @@
   },
   "projects": {
     "title": "Projects",
-    "lede": "Products I designed, built and still maintain, with a live version or the source code where it is public.",
+    "lede": "Products I designed, built and still maintain with AI coding agents, with a live version or the source code where it is public.",
     "note": "Ranked by real use, availability and recent work. Retired, older and study projects are under Earlier work.",
-    "description": "Software Marton Paulo designed, built and maintains: web, macOS and iOS apps, a browser extension, tablet plugins, a typeface and libraries, with live demos.",
+    "description": "Software Marton Paulo designed and built with AI coding agents: web, macOS and iOS apps, a browser extension, tablet plugins, a typeface and his agent skills.",
     "listHeading": "All projects",
     "filterLabel": "Filter by subject",
     "filterAll": "Everything",
@@ -52,7 +52,7 @@
   },
   "about": {
     "title": "About",
-    "description": "{name}, {role} in {location}: how he ships with AI coding agents, the stack he works with, his education and the languages he speaks.",
+    "description": "{name}, {role} in {location}: the agent tooling he builds, the stack he ships with and the languages he speaks.",
     "biographyLabel": "Biography",
     "nowHeading": "Lately",
     "stackHeading": "What I work with",
@@ -61,7 +61,7 @@
   },
   "contact": {
     "title": "Get in touch",
-    "lede": "To talk about a role or a project, email {givenName}: it is the fastest way to reach him. His work history is on LinkedIn, and his public code is on GitHub.",
+    "lede": "To talk about a project or a full stack or AI role, email {givenName}: it is the fastest way to reach him. His work history is on LinkedIn, and his public code is on GitHub.",
     "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
     "sourceLink": "Source on GitHub"
   },

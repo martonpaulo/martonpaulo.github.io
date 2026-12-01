@@ -16,8 +16,10 @@ him through the work and its results, and every claim points to something the re
 
 Decide, in a few minutes, whether Marton can do the work a team needs, and reach him. Today that
 reader copes with the GitHub profile, which shows every repository with equal weight, and with
-LinkedIn, which is generic by design. Neither shows what he ships or how he works with AI coding
-agents. The site shows both, with the products as proof.
+LinkedIn, which is generic by design. Neither shows his full stack work and his AI agent work
+together. The site presents him as a Senior Full Stack Engineer and AI Developer: every page, card
+and description shows both, the products he ships and the agent tooling he builds them with
+([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
 
 ## What it does
 
@@ -47,8 +49,10 @@ agents. The site shows both, with the products as proof.
 - **Show an availability badge or a CV download.** The copy argues for hiring through the work
   and its results; an "open to work" line or a CV file goes stale and adds no proof
   ([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
-- **Make a claim without a source.** Every claim in the copy is backed by a fact a reader can
-  check on the site or its links: a shipped product, a download count, a stack, a degree.
+- **Make a claim without a source.** Every claim in the copy is backed by shipped work a reader can
+  check on the site, its links or the work history on LinkedIn: a shipped product, a download
+  count, a stack, a degree. The AI claims rest on the agent tooling he built and uses, never on
+  a title he has not held or a feature he has not shipped.
 - **Serve as a playground for the stack.** Every dependency must earn its place through a visible
   benefit to the reader. The site is the product; the code is a quiet demonstration of care.
 
