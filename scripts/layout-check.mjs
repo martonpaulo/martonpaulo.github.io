@@ -175,22 +175,32 @@ try {
   }
 
   // A row's tagline sits the same distance under its name in every row, however many platform
-  // lines its meta has (#55).
+  // lines its meta has (#55). A row whose figures wrap under its name on a narrow window keeps its
+  // tagline under them, never over them (#83).
   for (const width of TAB_WIDTHS) {
     const page = await browser.newPage({ viewport: { width, height: TAB_HEIGHT } });
     await openBuilt(page, origin, "/projects/");
     const gaps = await page.locator(".project-row").evaluateAll((rows) =>
-      rows.map((row) => ({
-        name: row.querySelector(".project-row__title a").textContent.trim(),
-        gap:
-          row.querySelector(".project-row__tagline").getBoundingClientRect().top -
-          row.querySelector(".project-row__title").getBoundingClientRect().top,
-      })),
+      rows.map((row) => {
+        const box = (selector) => row.querySelector(selector)?.getBoundingClientRect();
+        const title = box(".project-row__title");
+        const tagline = box(".project-row__tagline");
+        const figures = box(".project-row__figures");
+        return {
+          name: row.querySelector(".project-row__title a").textContent.trim(),
+          gap: tagline.top - title.top,
+          wrapped: Boolean(figures && figures.top >= title.bottom),
+          over: figures ? figures.bottom - tagline.top : 0,
+        };
+      }),
     );
-    for (const { name, gap } of gaps) {
-      if (Math.abs(gap - gaps[0].gap) > TOLERANCE_TABS) {
+    const [first] = gaps.filter((row) => !row.wrapped);
+    for (const { name, gap, wrapped, over } of gaps) {
+      if (wrapped && over > TOLERANCE_TABS) {
+        failures.push(`${width}px: ${name}'s tagline overlaps its figures by ${over}px`);
+      } else if (!wrapped && Math.abs(gap - first.gap) > TOLERANCE_TABS) {
         failures.push(
-          `${width}px: ${name}'s tagline is ${gap}px under its name, not ${gaps[0].gap}px`,
+          `${width}px: ${name}'s tagline is ${gap}px under its name, not ${first.gap}px`,
         );
       }
     }
@@ -218,7 +228,8 @@ try {
   process.stdout.write(`phones: ${pages.length} pages at ${PHONE_WIDTHS.join(", ")}px\n`);
   await page.close();
 
-  // A row's meta column is centred against the whole row, whatever its number of lines (#66).
+  // A row's meta column is centred against the whole row, whatever its number of lines (#66),
+  // and its figures sit on the name's line (#83).
   const rowPage = await browser.newPage({ viewport: VIEWPORTS[0], reducedMotion: "reduce" });
   let rows = 0;
   for (const width of ROW_WIDTHS) {
@@ -234,16 +245,20 @@ try {
           const bottom = box.bottom - parseFloat(style.paddingBottom);
           const meta = row.querySelector(".project-row__meta").getBoundingClientRect();
           const off = (meta.top + meta.bottom) / 2 - (top + bottom) / 2;
-          if (Math.abs(off) > hairline) {
-            const name = row.querySelector(".project-row__title").innerText.split("\n")[0];
-            wrong.push(`${name} by ${off.toFixed(1)}px`);
-          }
+          const name = row.querySelector(".project-row__title").innerText.split("\n")[0];
+          if (Math.abs(off) > hairline)
+            wrong.push(`the meta of ${name} is off the row's centre by ${off.toFixed(1)}px`);
+          // A row's GitHub figures sit on its name's line, never in the meta column (#83).
+          const figures = row.querySelector(".project-row__figures")?.getBoundingClientRect();
+          const title = row.querySelector(".project-row__title").getBoundingClientRect();
+          const middle = figures && (figures.top + figures.bottom) / 2;
+          if (figures && (middle < title.top || middle > title.bottom))
+            wrong.push(`the figures of ${name} are off the name's line`);
         }
         return [document.querySelectorAll(".project-row").length, wrong];
       }, HAIRLINE);
       rows += offCentre[0];
-      for (const miss of offCentre[1])
-        failures.push(`${width}px: ${path}: the meta of ${miss} is off the row's centre`);
+      for (const miss of offCentre[1]) failures.push(`${width}px: ${path}: ${miss}`);
     }
   }
   if (rows === 0) failures.push("no project row found");

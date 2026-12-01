@@ -54,8 +54,23 @@
   display: contents;
 }
 
-.project-row__title {
+// The name and its figures share one line, which wraps under the name when it is too narrow (#83).
+.project-row__headline {
   grid-area: title;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+// The figures read as part of the name's line, quieter than the name. When they wrap under the
+// name, their bottom margin matches the tagline's rise, so the tagline never covers them.
+.project-row__figures {
+  margin: 0 0 0.375rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 // inline-flex rather than block: the target grows to the tappable minimum

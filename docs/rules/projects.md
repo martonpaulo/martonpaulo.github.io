@@ -88,7 +88,7 @@ Every current Project has a score from 0 to 100 (`projectScores()` in `src/lib/s
 
 ## PRJ-8: A row shows its figures from a threshold
 
-A row of the Projects list must show the recorded stars from 10 and downloads from 100, never forks, and the home cards show none (`src/lib/figures.ts`).
+A row of the Projects list must show the recorded stars from 10 and downloads from 100, never forks, on the name's line after the name, each with its unit word (`29 stars · 442 downloads`, [#83](https://github.com/martonpaulo/martonpaulo.github.io/issues/83)), and the home cards show none (`src/lib/figures.ts`).
 
 - status: implemented
 - guard: test

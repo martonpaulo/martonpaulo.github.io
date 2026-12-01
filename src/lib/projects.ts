@@ -97,7 +97,7 @@ export interface RowItem {
   retired: boolean;
 }
 
-/** One GitHub figure on a row: «★ 29» shown, «29 stars on GitHub» read (#71). */
+/** One GitHub figure on a row: «29 stars» shown, «29 stars on GitHub» read (#71, #83). */
 export interface RowFigure {
   text: string;
   label: string;

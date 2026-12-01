@@ -63,47 +63,57 @@ const { nav } = await getCopy();
     )
   }
   <div class="project-row__text">
-    <Heading class="project-row__title">
+    {/* The name, then its GitHub figures on the same line (#83). */}
+    <div class="project-row__headline">
+      <Heading class="project-row__title">
+        {
+          item.href ? (
+            <a href={item.href} {...linkAttributes}>
+              <span class="project-row__name">{item.name}</span>
+              {item.external && (
+                <>
+                  <span class="project-row__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                  <span class="visually-hidden">
+                    {item.external === "site" ? nav.newTabSite : nav.newTab}
+                  </span>
+                </>
+              )}
+            </a>
+          ) : (
+            <span class="project-row__unlinked">
+              <span class="project-row__name">{item.name}</span>
+            </span>
+          )
+        }
+      </Heading>
       {
-        item.href ? (
-          <a href={item.href} {...linkAttributes}>
-            <span class="project-row__name">{item.name}</span>
-            {item.external && (
+        item.figures.length > 0 && (
+          <p class="project-row__figures">
+            {/* Recorded GitHub figures past their threshold (#71), beside the name (#83). */}
+            {item.figures.map((figure, index) => (
               <>
-                <span class="project-row__arrow" aria-hidden="true">
-                  ↗
-                </span>
-                <span class="visually-hidden">
-                  {item.external === "site" ? nav.newTabSite : nav.newTab}
-                </span>
+                {index > 0 && <span aria-hidden="true"> · </span>}
+                {figure.text === figure.label ? (
+                  <span>{figure.text}</span>
+                ) : (
+                  <span>
+                    <span aria-hidden="true">{figure.text}</span>
+                    <span class="visually-hidden">{figure.label}</span>
+                  </span>
+                )}
               </>
-            )}
-          </a>
-        ) : (
-          <span class="project-row__unlinked">
-            <span class="project-row__name">{item.name}</span>
-          </span>
+            ))}
+          </p>
         )
       }
-    </Heading>
+    </div>
     <p class="project-row__tagline">{item.tagline}</p>
   </div>
   <ul class="project-row__meta" role="list">
     {/* Each platform the project runs on, then the year, one per line, no divider (#55). */}
     {item.kinds.map((kind) => <li>{kind}</li>)}
-    {
-      /* Recorded GitHub figures past their threshold (#71); a glyph is read as its words. */
-      item.figures.map((figure) =>
-        figure.text === figure.label ? (
-          <li>{figure.text}</li>
-        ) : (
-          <li>
-            <span aria-hidden="true">{figure.text}</span>
-            <span class="visually-hidden">{figure.label}</span>
-          </li>
-        ),
-      )
-    }
     <li>{item.when}</li>
   </ul>
 </article>

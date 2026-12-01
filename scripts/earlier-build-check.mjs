@@ -92,11 +92,16 @@ const inkAt = list.indexOf(`href="${projectTarget(ink).href}"`);
 const inkMeta = /<ul class="project-row__meta"[^>]*>(.*?)<\/ul>/s.exec(list.slice(inkAt))?.[1];
 const inkLines = (inkMeta ?? "").match(/<li>/g)?.length ?? 0;
 const inkKinds = ink.kinds.length;
+if (inkLines !== inkKinds + 1)
+  problems.push(`META ink-tools: ${inkLines} lines, not its ${inkKinds} platforms and the year`);
+// The figures sit on the name's line, joined by « · », never in the meta (#83).
+const inkRow = list.slice(inkAt, list.indexOf("</article>", inkAt));
+const inkLine =
+  /<div class="project-row__headline">(.*?)<\/h3>(.*?)<\/div>/s.exec(inkRow)?.[2] ?? "";
 const inkFigures = shownFigures(ink.metrics).length;
-if (inkLines !== inkKinds + inkFigures + 1)
-  problems.push(
-    `META ink-tools: ${inkLines} lines, not its ${inkKinds} platforms, ${inkFigures} figures and the year`,
-  );
+const inkShown = inkLine ? inkLine.split("·").length : 0;
+if (inkShown !== inkFigures)
+  problems.push(`FIGURES ink-tools: ${inkShown} on the name's line, not its ${inkFigures} figures`);
 
 const earlierNames = projects
   .filter((p) => p.status === "discontinued")

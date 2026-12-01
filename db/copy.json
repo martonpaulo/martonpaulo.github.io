@@ -27,7 +27,7 @@
     "subjectNote": "Only the {subject} projects, ranked by real use, availability and recent work.",
     "subjectDescription": "Marton Paulo's {subject} projects, ranked by real use, each with its platform, its stack and a live demo or source code where there is one.",
     "subjectListHeading": "All {subject} projects",
-    "stars": "★ {count}",
+    "stars": "{count} stars",
     "starsLabel": "{count} stars on GitHub",
     "downloads": "{count} downloads"
   },
