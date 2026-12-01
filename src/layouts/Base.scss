@@ -66,6 +66,21 @@
   }
 }
 
+// No padding at the end: the footer's own --space-6 is the one gap between the last block and the
+// contact section, the same gap as between sections (#99).
+// No padding at the end: the footer's own --space-6 is the one gap between the last block and the
+// contact section, the same gap as between sections (#99).
+// A fine monochrome grain over the light (#95): an 8-bit panel draws the dark ramp of each disc in
+// a few steps, seen as rings; a noise tile this faint breaks the steps without reading as texture.
+.page-glow__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: var(--grain-opacity);
+  background-image: var(--grain);
+  background-size: var(--grain-tile) var(--grain-tile);
+}
+
 .page-main {
-  padding-block: var(--space-4) var(--space-5);
+  padding-block: var(--space-4) 0;
 }
