@@ -165,6 +165,10 @@ const copy = defineCollection({
       lede: z.string(),
       colophon: z.string(),
       sourceLink: z.string(),
+      /** The footer's link to the prefilled bug form (#80). */
+      reportLink: z.string(),
+      /** The title the bug form opens with, the product's name first (workbench#2406). */
+      reportTitle: z.string(),
     }),
     /** The Earlier work tab: retired, old and study projects, dated by when they were built (#42). */
     earlier: z.object({

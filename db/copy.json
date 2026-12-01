@@ -63,7 +63,9 @@
     "title": "Get in touch",
     "lede": "Email me about a full stack or AI role, or about one of my projects. I'm based in Latin America and Spain and work with teams in the United States and Europe. My work history is on LinkedIn, and my public code is on GitHub.",
     "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
-    "sourceLink": "Source on GitHub"
+    "sourceLink": "Source on GitHub",
+    "reportLink": "Report a bug",
+    "reportTitle": "Portfolio: "
   },
   "earlier": {
     "tab": "Earlier work",

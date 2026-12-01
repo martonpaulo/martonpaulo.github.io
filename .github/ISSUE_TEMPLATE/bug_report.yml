@@ -35,7 +35,13 @@ body:
       required: true
 
   - type: input
-    id: browser
+    id: version
+    attributes:
+      label: Version
+      description: The app's or plugin's version and build, when it has one. The site has none, so leave it empty.
+
+  - type: input
+    id: system
     attributes:
       label: Browser, version and window width
       placeholder: Safari 26 on macOS 26, window about 390px wide

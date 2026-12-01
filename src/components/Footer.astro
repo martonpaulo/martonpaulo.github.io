@@ -3,7 +3,7 @@ import "./Footer.scss";
 
 import { fill } from "../lib/copy";
 import { getCopy, getLinks, getPerson, getSite } from "../lib/db";
-import { externalLinkAttributes, isEmailLink, isExternalLink } from "../lib/links";
+import { externalLinkAttributes, isEmailLink, isExternalLink, reportBugUrl } from "../lib/links";
 import Button from "./Button.astro";
 import SectionHeading from "./SectionHeading.astro";
 
@@ -50,6 +50,15 @@ const year = new Date().getFullYear();
       <li>
         <a class="footer__link" href={site.repository} {...externalLinkAttributes}>
           {contact.sourceLink}
+        </a>
+      </li>
+      <li>
+        <a
+          class="footer__link"
+          href={reportBugUrl(site.repository, contact.reportTitle)}
+          {...externalLinkAttributes}
+        >
+          {contact.reportLink}
         </a>
       </li>
     </ul>
