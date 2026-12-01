@@ -8,7 +8,7 @@
     "stack": ["React", "TypeScript", "Vite", "Tailwind CSS"],
     "tags": ["local-first", "tools", "pwa"],
     "links": {
-      "live": "https://tabelo.martonpaulo.com/",
+      "live": "https://table.martonpaulo.com/",
       "source": "https://github.com/martonpaulo/tabelo"
     },
     "status": "active",
