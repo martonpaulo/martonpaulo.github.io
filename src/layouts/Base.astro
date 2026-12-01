@@ -28,6 +28,8 @@ interface Props {
   /** Keeps the page out of search results. GitHub Pages serves /404.html with a
    * 200 when it is requested by name, so that page asks for noindex itself. */
   noindex?: boolean;
+  /** The page has a primary action of its own, so the Contact section's Email turns quiet (#88). */
+  ownPrimary?: boolean;
 }
 
 const site = await getSite();
@@ -42,6 +44,7 @@ const {
   ogImage = SHARE_IMAGE,
   jsonLd = [],
   noindex = false,
+  ownPrimary = false,
 } = Astro.props;
 
 const fullTitle = pageTitle(site, title);
@@ -101,6 +104,6 @@ const graph = jsonLdGraph([personNode(site, person, links), websiteNode(site), .
     <main id="main" class="page-main container">
       <slot />
     </main>
-    <Footer />
+    <Footer quietEmail={ownPrimary} />
   </body>
 </html>

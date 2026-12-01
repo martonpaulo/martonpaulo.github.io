@@ -8,12 +8,12 @@ import { getCopy } from "../lib/db";
 const { notFound } = await getCopy();
 ---
 
-<Base title={notFound.documentTitle} description={notFound.description} noindex>
+<Base title={notFound.documentTitle} description={notFound.description} noindex ownPrimary>
   <Hero title={notFound.title} lede={notFound.lede}>
     <div class="actions">
+      {/* One primary action per view; Contact follows below, so no button leads to it (#88). */}
       <Button href="/" variant="primary">{notFound.home}</Button>
       <Button href={projectsPath}>{notFound.work}</Button>
-      <Button href="#contact">{notFound.contact}</Button>
     </div>
   </Hero>
 </Base>

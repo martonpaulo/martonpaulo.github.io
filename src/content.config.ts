@@ -183,7 +183,6 @@ const copy = defineCollection({
       description: z.string(),
       home: z.string(),
       work: z.string(),
-      contact: z.string(),
     }),
     kinds: z.object({
       web: kindLabel,

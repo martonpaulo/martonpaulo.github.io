@@ -8,6 +8,12 @@ import Button from "./Button.astro";
 import SectionHeading from "./SectionHeading.astro";
 
 /** The contact block every page ends with, plus the colophon. */
+interface Props {
+  /** Email turns quiet on a page whose own primary action is already on screen (#88). */
+  quietEmail?: boolean;
+}
+
+const { quietEmail = false } = Astro.props;
 const site = await getSite();
 const person = await getPerson();
 const links = await getLinks();
@@ -28,7 +34,7 @@ const year = new Date().getFullYear();
           <li>
             <Button
               href={link.url}
-              variant={isEmailLink(link) ? "primary" : "quiet"}
+              variant={isEmailLink(link) && !quietEmail ? "primary" : "quiet"}
               external={isExternalLink(link)}
             >
               {link.label}

@@ -257,6 +257,14 @@ for (const project of projects.filter(hasPage)) {
 }
 
 for (const line of problems) say(line);
+// One primary action per view (#88): the 404 page's is Home, so Contact's Email is quiet there,
+// and stays the one primary action of the home page's Contact section.
+const primariesIn = (html) => html.match(/class="button button--primary"/g)?.length ?? 0;
+const notFound = readFileSync(join(dist, "404.html"), "utf8");
+if (primariesIn(notFound) !== 1)
+  problems.push(`PRIMARY /404.html: ${primariesIn(notFound)} primary buttons, not 1`);
+if (primariesIn(page("/")) < 1) problems.push("PRIMARY /: no primary button");
+
 if (problems.length) process.exit(1);
 say(
   `earlier build check OK (${unlisted.length} unlisted pages, ${described} descriptions, ${policed} pages with policies, ${shared} project share images)`,
