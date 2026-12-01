@@ -7,6 +7,7 @@
 - [Rule](#rule)
 - [Reference](#reference)
 - [Decision](#decision)
+- [Research](#research)
 - [Undeclared](#undeclared)
 
 ## Rule
@@ -24,6 +25,10 @@
 ## Decision
 
 - [Decisions](decisions.md)
+
+## Research
+
+- [Visual proposals, 2026-12-01](proposals/2026-12-01-visual-proposals.md)
 
 ## Undeclared
 
