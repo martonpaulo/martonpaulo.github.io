@@ -4,7 +4,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import earlier from "./db/earlier.json" with { type: "json" };
 import projects from "./db/projects.json" with { type: "json" };
 import site from "./db/site.json" with { type: "json" };
-import { projectKinds } from "./src/lib/kinds";
+import { projectKinds, retiredKinds } from "./src/lib/kinds";
 import {
   mergedInto,
   mergedSubjects,
@@ -25,7 +25,7 @@ const projectRedirects = Object.fromEntries(
 // The tabs were platforms until the owner grouped them by subject (#43); a platform's old tab
 // leads to the whole list, where every project names its platforms.
 const kindRedirects = Object.fromEntries(
-  projectKinds.flatMap((kind) => [
+  [...projectKinds, ...retiredKinds].flatMap((kind) => [
     [`/projects/kind/${kind}/`, "/projects/"],
     [`/work/kind/${kind}/`, "/projects/"],
   ]),

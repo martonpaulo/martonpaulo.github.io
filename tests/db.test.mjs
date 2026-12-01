@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { projectKinds } from "../src/lib/kinds.ts";
+import { projectKinds, retiredKinds } from "../src/lib/kinds.ts";
 import { projectSubjects } from "../src/lib/subjects.ts";
 import { hasPage } from "../src/lib/targets.ts";
 import { HOME_COUNT, homeProjects } from "../src/lib/status.ts";
@@ -101,6 +101,19 @@ test("every kind is a platform a current project has, with a label", () => {
     );
   }
   assert.deepEqual(Object.keys(copy.kinds).sort(), [...projectKinds].sort());
+});
+
+// rule: PRJ-9
+test("a retired kind is no current kind and no project uses it (#82)", () => {
+  for (const kind of retiredKinds) {
+    assert.ok(!projectKinds.includes(kind), `${kind} is retired and still a kind`);
+    for (const project of projects) {
+      assert.ok(
+        !project.kinds.includes(kind),
+        `${project.slug} still has the retired kind ${kind}`,
+      );
+    }
+  }
 });
 
 // The tabs are subjects (#43): every current project has exactly one, a retired one has none, and

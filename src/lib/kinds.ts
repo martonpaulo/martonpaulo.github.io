@@ -12,7 +12,12 @@ export const projectKinds = [
   "typeface",
   "library",
   "extension",
-  "supernote-plugin",
-  "supernote-app",
+  "supernote",
   "cli",
 ] as const;
+
+/**
+ * Kinds the site no longer has: Ink Tools' plugins and apps showed as two Supernote kinds until
+ * one «Supernote» kind replaced them (#82). Their old tab addresses still redirect.
+ */
+export const retiredKinds = ["supernote-plugin", "supernote-app"] as const;

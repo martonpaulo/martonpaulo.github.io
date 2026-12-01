@@ -192,8 +192,7 @@ const copy = defineCollection({
       typeface: kindLabel,
       library: kindLabel,
       extension: kindLabel,
-      "supernote-plugin": kindLabel,
-      "supernote-app": kindLabel,
+      supernote: kindLabel,
       cli: kindLabel,
     } satisfies Record<(typeof projectKinds)[number], typeof kindLabel>),
     /** Each subject's tab label, and its name inside a sentence when that is not the label lowercased. */

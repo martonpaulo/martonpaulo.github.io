@@ -97,7 +97,7 @@ A row of the Projects list must show the recorded stars from 10 and downloads fr
 
 ## PRJ-9: A Kind is a platform
 
-A Kind must be a platform, listed in `projectKinds` in `src/lib/kinds.ts` (web, macOS, iOS, typeface, library, browser extension, Supernote plugin, Supernote app, command-line tool), and a game or an experiment takes the platform it runs on; a kind is a tag on a project's card and row, and `tests/db.test.mjs` fails on a kind no current project has.
+A Kind must be a platform, listed in `projectKinds` in `src/lib/kinds.ts` (web, macOS, iOS, typeface, library, browser extension, Supernote, command-line tool; one Supernote kind covers Ink Tools' plugins and apps, [#82](https://github.com/martonpaulo/martonpaulo.github.io/issues/82)), and a game or an experiment takes the platform it runs on; a kind is a tag on a project's card and row, and `tests/db.test.mjs` fails on a kind no current project has.
 
 - status: implemented
 - guard: test

@@ -106,15 +106,9 @@
       "one": "Browser extension",
       "many": "Browser extensions"
     },
-    "supernote-plugin": {
-      "one": "Supernote plugin",
-      "many": "Supernote plugins",
-      "sentence": "Supernote plugins"
-    },
-    "supernote-app": {
-      "one": "Supernote app",
-      "many": "Supernote apps",
-      "sentence": "Supernote apps"
+    "supernote": {
+      "one": "Supernote",
+      "many": "Supernote tools"
     },
     "cli": {
       "one": "Command-line tool",

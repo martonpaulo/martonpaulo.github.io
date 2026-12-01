@@ -14,8 +14,8 @@ import { readProjects, writeProjects } from "./lib/projects-file.mjs";
 const RAW = "https://raw.githubusercontent.com/";
 /** How a tool's own kind reads as one of the site's kinds (src/content.config.ts, projectKinds). */
 const SITE_KIND = {
-  plugin: "supernote-plugin",
-  app: "supernote-app",
+  plugin: "supernote",
+  app: "supernote",
   "Mac app": "macos",
   CLI: "cli",
 };
