@@ -44,18 +44,11 @@ body {
   color: var(--highlight-ink);
 }
 
-// A phrase highlighted as if selected (#56): the selection's colours, carried across a line break, square on every line:
-// no radius is written, since tokens.scss owns every radius and a mark's default is none (#60).
+// A phrase marked in the muted lede is set in the heading's white, with no background (#90): the
+// emphasis stays, and the headline remains the only loud thing on the screen.
 mark {
-  padding-inline: 0.15em;
-  background: var(--highlight);
-  color: var(--highlight-ink);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-mark::selection {
-  background: var(--highlight-selected);
+  background: none;
+  color: var(--mark-ink);
 }
 
 @media (forced-colors: active) {

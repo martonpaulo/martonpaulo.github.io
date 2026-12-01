@@ -27,13 +27,9 @@ test("the home intro holds both highlighted phrases", () => {
   assert.equal(runs.map((run) => run.text).join(""), person.intro);
 });
 
-test("the highlight is square on every wrapped line (#60)", async () => {
+test("a marked phrase is brighter ink with no background (#90)", async () => {
   const css = await readFile(new URL("../src/styles/base.scss", import.meta.url), "utf8");
   const rule = css.match(/\nmark \{([^}]*)\}/)?.[1] ?? "";
-  assert.doesNotMatch(
-    rule,
-    /border-radius/,
-    "a radius comes from tokens.scss, and the mark takes none",
-  );
-  assert.match(rule, /box-decoration-break:\s*clone;/);
+  assert.match(rule, /background:\s*none;/);
+  assert.match(rule, /color:\s*var\(--mark-ink\);/);
 });
