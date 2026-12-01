@@ -61,7 +61,7 @@
   },
   "contact": {
     "title": "Get in touch",
-    "lede": "Email me about a full stack or AI role, or about one of these projects. I'm based in Latin America and Spain and work with teams in the United States and Europe. Email is the fastest way to reach me. My work history is on LinkedIn, and my public code is on GitHub.",
+    "lede": "Email me about a full stack or AI role, or about one of my projects. I'm based in Latin America and Spain and work with teams in the United States and Europe. My work history is on LinkedIn, and my public code is on GitHub.",
     "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
     "sourceLink": "Source on GitHub"
   },
@@ -78,8 +78,7 @@
     "lede": "The page you wanted moved, or never existed. Try the home page or the projects, or get in touch and tell me what you were looking for.",
     "description": "This page does not exist on martonpaulo.com.",
     "home": "Home",
-    "work": "Projects",
-    "contact": "Get in touch"
+    "work": "Projects"
   },
   "kinds": {
     "web": {

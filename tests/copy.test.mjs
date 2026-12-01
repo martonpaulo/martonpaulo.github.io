@@ -156,3 +156,11 @@ test(
     }
   },
 );
+
+// The Contact section is on every page, most of which list no project, and says email once (#86).
+test("the Contact text names email once and points at no list it may not have", async () => {
+  const copy = JSON.parse(await readFile(new URL("../db/copy.json", import.meta.url), "utf8"));
+  const lede = copy.contact.lede;
+  assert.equal(lede.match(/\bemail\b/gi)?.length, 1, lede);
+  assert.doesNotMatch(lede, /these projects/i);
+});
