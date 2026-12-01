@@ -36,7 +36,8 @@
   font-size: var(--text-2xl);
 }
 
-.hero__lede--page {
+// Two classes, so it outranks .lede whichever order a page's stylesheets load in.
+.hero--page .hero-summary {
   font-size: var(--text-md);
 }
 

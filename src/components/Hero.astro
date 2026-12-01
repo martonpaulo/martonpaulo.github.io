@@ -27,7 +27,7 @@ const runs = lede ? markRuns(lede, marks) : [];
     <h1 class="hero__title" set:html={title} />
     {
       lede && (
-        <p class:list={["lede hero-summary", !home && "hero__lede--page"]}>
+        <p class="lede hero-summary">
           {runs.map((run) => (run.mark ? <mark>{run.text}</mark> : run.text))}
         </p>
       )
