@@ -10,7 +10,7 @@
     "newTabSite": "(opens the project's own site in a new tab)"
   },
   "home": {
-    "greeting": "Full stack products,<br />built with AI&nbsp;agents",
+    "greeting": "I ship full&nbsp;stack products with AI&nbsp;agents",
     "featuredHeading": "Selected work",
     "allWork": "All projects",
     "nowHeading": "Lately",
@@ -18,14 +18,14 @@
   },
   "projects": {
     "title": "Projects",
-    "lede": "Products I designed, built and still maintain with AI coding agents, with a live version or the source code where it is public.",
+    "lede": "Apps and tools I build and maintain, a few of them not published yet. Each published one links to a live version, or to its source code when the code is public.",
     "note": "Ranked by real use, availability and recent work. Retired, older and study projects are under Earlier work.",
-    "description": "Software Marton Paulo designed and built with AI coding agents: web, macOS and iOS apps, a browser extension, tablet plugins, a typeface and his agent skills.",
+    "description": "Web, macOS and iOS apps by Marton Paulo, plus a browser extension, e-ink tablet plugins, a typeface and the skills his coding agents follow.",
     "listHeading": "All projects",
     "filterLabel": "Filter by subject",
     "filterAll": "Everything",
     "subjectNote": "Only the {subject} projects, ranked by real use, availability and recent work.",
-    "subjectDescription": "Marton Paulo's {subject} projects, ranked by real use: what each one does, the platform it runs on, the stack behind it, live demos and source code.",
+    "subjectDescription": "Marton Paulo's {subject} projects, ranked by real use, each with its platform, its stack and a live demo or source code where there is one.",
     "subjectListHeading": "All {subject} projects",
     "stars": "★ {count}",
     "starsLabel": "{count} stars on GitHub",
@@ -52,7 +52,7 @@
   },
   "about": {
     "title": "About",
-    "description": "{name}, {role} in {location}: the agent tooling he builds, the stack he ships with and the languages he speaks.",
+    "description": "{name} is a {role} in {location}. This page covers his stack, the agent tooling he builds and the languages he speaks.",
     "biographyLabel": "Biography",
     "nowHeading": "Lately",
     "stackHeading": "What I work with",
@@ -61,7 +61,7 @@
   },
   "contact": {
     "title": "Get in touch",
-    "lede": "To talk about a project or a full stack or AI role, email {givenName}: it is the fastest way to reach him. His work history is on LinkedIn, and his public code is on GitHub.",
+    "lede": "Email me about a full stack or AI role, or about one of these projects. Email is the fastest way to reach me. My work history is on LinkedIn, and my public code is on GitHub.",
     "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
     "sourceLink": "Source on GitHub"
   },

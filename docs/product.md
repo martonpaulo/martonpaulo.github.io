@@ -17,8 +17,9 @@ him through the work and its results, and every claim points to something the re
 Decide, in a few minutes, whether Marton can do the work a team needs, and reach him. Today that
 reader copes with the GitHub profile, which shows every repository with equal weight, and with
 LinkedIn, which is generic by design. Neither shows his full stack work and his AI agent work
-together. The site presents him as a Senior Full Stack Engineer and AI Developer: every page, card
-and description shows both, the products he ships and the agent tooling he builds them with
+together. The site presents him as a Senior Full Stack Engineer and AI Developer. Each project
+says what it does and one engineering fact a reader can check; AI appears where it is the subject
+(the About page, the Workbench project, the home intro once), never as a tag on every project
 ([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
 
 ## What it does
