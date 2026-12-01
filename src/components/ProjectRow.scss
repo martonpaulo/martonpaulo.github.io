@@ -126,6 +126,20 @@
   }
 }
 
+// An Earlier work entry with no real app icon (#98): its initial on one plain tile, the same for
+// every such entry, so the real icons stand out as the products.
+.project-row__letter {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
 // The icon is the pointer's target for the same destination as the name.
 .project-row__icon-link {
   grid-area: icon;

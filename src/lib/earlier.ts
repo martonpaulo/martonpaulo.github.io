@@ -39,6 +39,7 @@ export function earlierRow(
     external: href === null ? false : "archive",
     tagline,
     icon: projectIcon(project?.slug ?? entry.slug),
+    ...(project ? {} : { letter: name.charAt(0).toUpperCase() }),
     kinds: kinds.map((kind) => labels[kind].one),
     figures: [],
     when: periodLabel(entry.period),

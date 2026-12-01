@@ -36,30 +36,38 @@ const { nav } = await getCopy();
         aria-hidden="true"
         {...linkAttributes}
       >
-        <Image
-          class="project-row__icon"
-          src={item.icon}
-          alt=""
-          width={ROW_ICON_SIZE}
-          height={ROW_ICON_SIZE}
-          densities={[1, 2]}
-          loading="lazy"
-          decoding="async"
-        />
+        {item.letter ? (
+          <span class="project-row__icon project-row__letter">{item.letter}</span>
+        ) : (
+          <Image
+            class="project-row__icon"
+            src={item.icon}
+            alt=""
+            width={ROW_ICON_SIZE}
+            height={ROW_ICON_SIZE}
+            densities={[1, 2]}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </a>
     ) : (
       /* An Earlier work entry with no published page and no public repository links nowhere (#75). */
       <span class="project-row__icon-link">
-        <Image
-          class="project-row__icon"
-          src={item.icon}
-          alt=""
-          width={ROW_ICON_SIZE}
-          height={ROW_ICON_SIZE}
-          densities={[1, 2]}
-          loading="lazy"
-          decoding="async"
-        />
+        {item.letter ? (
+          <span class="project-row__icon project-row__letter">{item.letter}</span>
+        ) : (
+          <Image
+            class="project-row__icon"
+            src={item.icon}
+            alt=""
+            width={ROW_ICON_SIZE}
+            height={ROW_ICON_SIZE}
+            densities={[1, 2]}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </span>
     )
   }

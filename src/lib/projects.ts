@@ -87,6 +87,12 @@ export interface RowItem {
   external: false | "site" | "archive";
   tagline: string;
   icon: ImageMetadata;
+  /**
+   * The initial an Earlier work entry shows in place of an icon when it is no product of
+   * db/projects.json, so has no real app icon: one plain tile for all of them, so the real
+   * icons stand out (#98).
+   */
+  letter?: string;
   /** Each kind: the platform it runs on, a tag (#43). */
   kinds: string[];
   /** Recorded GitHub figures worth showing (#71): what a row shows, and the words a reader hears. */
