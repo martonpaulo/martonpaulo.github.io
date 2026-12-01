@@ -80,20 +80,24 @@ for (const [path, target] of oldSubjects) {
   if (inSitemap(path)) problems.push(`IN SITEMAP ${path}`);
 }
 
-// A row's meta is a list: one platform per item, then the year, with no divider (#55).
+// A row's kinds are one line of words joined by commas, never « · » (#61, #97).
 for (const path of ["/projects/", "/projects/earlier/"]) {
-  for (const [, meta] of page(path).matchAll(/<ul class="project-row__meta"[^>]*>(.*?)<\/ul>/g)) {
-    if (meta.includes("·")) problems.push(`DIVIDER ${path}: a row's meta has a « · »`);
+  for (const [, kinds] of page(path).matchAll(/<p class="project-row__kinds"[^>]*>(.*?)<\/p>/g)) {
+    if (kinds.includes("·")) problems.push(`DIVIDER ${path}: a row's kinds hold a « · »`);
   }
 }
 const ink = projects.find((p) => p.slug === "ink-tools");
 const list = page("/projects/");
 const inkAt = list.indexOf(`href="${projectTarget(ink).href}"`);
-const inkMeta = /<ul class="project-row__meta"[^>]*>(.*?)<\/ul>/s.exec(list.slice(inkAt))?.[1];
-const inkLines = (inkMeta ?? "").match(/<li>/g)?.length ?? 0;
-const inkKinds = ink.kinds.length;
-if (inkLines !== inkKinds + 1)
-  problems.push(`META ink-tools: ${inkLines} lines, not its ${inkKinds} platforms and the year`);
+// Every platform on the kinds line, and only the year in the meta (#97).
+const inkKindsLine =
+  /<p class="project-row__kinds"[^>]*>(.*?)<\/p>/s.exec(list.slice(inkAt))?.[1] ?? "";
+const inkKinds = inkKindsLine.split(", ").length;
+if (inkKinds !== ink.kinds.length)
+  problems.push(`KINDS ink-tools: ${inkKinds} kinds shown, not its ${ink.kinds.length}`);
+const inkMeta = /<p class="project-row__meta"[^>]*>(.*?)<\/p>/s.exec(list.slice(inkAt))?.[1] ?? "";
+if (!/^\d{4}(–\d{4})?$/.test(inkMeta.trim()))
+  problems.push(`META ink-tools: «${inkMeta}» is not a year`);
 // The figures sit on the name's line, joined by « · », never in the meta (#83).
 const inkRow = list.slice(inkAt, list.indexOf("</article>", inkAt));
 const inkLine =

@@ -3,13 +3,14 @@ import "./ProjectRow.scss";
 
 import { Image } from "astro:assets";
 
+import { labelOf } from "../lib/copy";
 import { getCopy } from "../lib/db";
 import { ROW_ICON_SIZE } from "../lib/images";
 import { externalLinkAttributes } from "../lib/links";
 import type { RowItem } from "../lib/projects";
 import WholeWords from "./WholeWords.astro";
 
-/** A project as one line in a list: its icon, name, what it does, kind and year or period. */
+/** A project as one line in a list: its icon, name, what it does, its kinds and its year or period. */
 interface Props {
   item: RowItem;
   headingLevel?: "h2" | "h3";
@@ -119,10 +120,9 @@ const { nav } = await getCopy();
       }
     </div>
     <p class="project-row__tagline"><WholeWords text={item.tagline} /></p>
+    {/* Every platform the project runs on, on one quiet line under the tagline (#97). */}
+    <p class="project-row__kinds"><WholeWords text={labelOf(item.kinds)} /></p>
   </div>
-  <ul class="project-row__meta" role="list">
-    {/* Each platform the project runs on, then the year, one per line, no divider (#55). */}
-    {item.kinds.map((kind) => <li>{kind}</li>)}
-    <li>{item.when}</li>
-  </ul>
+  {/* Only the year, on the name's line, so every row is as tall as its text (#97). */}
+  <p class="project-row__meta">{item.when}</p>
 </article>

@@ -7,7 +7,7 @@
 // - the underline of a hovered link reaches its external-link arrow (↗), which is never
 //   underlined (#67): the arrow's box is drawn with the arrow's own ink hidden, once as it is and
 //   once with every underline turned off, and the two must match;
-// - a project row's platform-and-year column is not centred in the row at 1024 or 1280 px (#66);
+// - a project row's year is not centred on its name's line at 1024 or 1280 px (#97);
 // - a home card's picture does not start the same distance under its text as every other card's,
 //   does not reach the card's bottom, or pushes its text past the padding, at 390, 1024, 1280 or
 //   1920 px (#64).
@@ -78,11 +78,11 @@ async function sameInk(first, second) {
   return a.every((value, index) => Math.abs(value - b[index]) <= DITHER);
 }
 
-/** The widths where a row's meta sits beside the name, centred in the row (#66). */
+/** The widths where a row's year sits beside the name, centred on its line (#97). */
 const ROW_WIDTHS = [1024, 1280];
 /** A current list and the Earlier work list, whose rows are quieter but laid out alike. */
 const ROW_PAGES = ["/projects/", LONG_PAGE];
-/** One hairline, in CSS pixels: how far the meta's centre may sit from the row's. */
+/** One hairline, in CSS pixels: how far the year's centre may sit from the name line's. */
 const HAIRLINE = 1;
 
 /** The widths at which every home card places its picture by one rule (#64). */
@@ -238,7 +238,7 @@ try {
   process.stdout.write(`phones: ${pages.length} pages at ${PHONE_WIDTHS.join(", ")}px\n`);
   await page.close();
 
-  // A row's meta column is centred against the whole row, whatever its number of lines (#66),
+  // A row's year is centred on its name's line (#97),
   // and its figures sit on the name's line (#83).
   const rowPage = await browser.newPage({ viewport: VIEWPORTS[0], reducedMotion: "reduce" });
   let rows = 0;
@@ -249,15 +249,13 @@ try {
       const offCentre = await rowPage.evaluate((hairline) => {
         const wrong = [];
         for (const row of document.querySelectorAll(".project-row")) {
-          const box = row.getBoundingClientRect();
-          const style = getComputedStyle(row);
-          const top = box.top + parseFloat(style.paddingTop);
-          const bottom = box.bottom - parseFloat(style.paddingBottom);
+          // The year is centred on the name's line (#97).
+          const line = row.querySelector(".project-row__headline").getBoundingClientRect();
           const meta = row.querySelector(".project-row__meta").getBoundingClientRect();
-          const off = (meta.top + meta.bottom) / 2 - (top + bottom) / 2;
+          const off = (meta.top + meta.bottom) / 2 - (line.top + line.bottom) / 2;
           const name = row.querySelector(".project-row__title").innerText.split("\n")[0];
           if (Math.abs(off) > hairline)
-            wrong.push(`the meta of ${name} is off the row's centre by ${off.toFixed(1)}px`);
+            wrong.push(`the year of ${name} is off the name's line by ${off.toFixed(1)}px`);
           // A row's GitHub figures sit on its name's line, never in the meta column (#83).
           const figures = row.querySelector(".project-row__figures")?.getBoundingClientRect();
           const title = row.querySelector(".project-row__title").getBoundingClientRect();

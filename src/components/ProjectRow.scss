@@ -1,9 +1,9 @@
 @use "../styles/breakpoints" as bp;
 @use "../styles/states";
 
-// On a phone: the icon, then the name, the line under it and the kind and year, one under the
-// other, so a long name or two kinds never squeeze each other. From tablets up the kind and
-// year sit on the name's line. Every line of a row starts at the same edge, beside the icon.
+// On a phone: the icon, then the name, the tagline, the kinds and the year, one under the other.
+// From tablets up the year sits at the right of the name's line, and the kinds stay under the
+// tagline (#97). Every line of a row starts at the same edge, beside the icon.
 .project-row {
   // The icon column keeps the icon's size whatever the text beside it needs. The one owner of
   // the icon's size: ROW_ICON_SIZE in src/lib/images.ts follows it (tests/rows.test.mjs, #66).
@@ -14,6 +14,7 @@
   grid-template-areas:
     "icon title"
     ". tagline"
+    ". kinds"
     ". meta";
   column-gap: var(--space-3);
   align-items: start;
@@ -24,21 +25,17 @@
 @include bp.up("tablet") {
   .project-row {
     grid-template-columns: var(--project-row-icon) minmax(0, 1fr) auto;
-    // A meta taller than the name and tagline grows the second row only, so the tagline stays
-    // right under the name (#55).
-    grid-template-rows: auto 1fr;
     grid-template-areas:
       "icon title meta"
-      ". tagline meta";
+      ". tagline ."
+      ". kinds .";
     column-gap: var(--space-4);
   }
 
-  // The meta column is centred against the whole row, name and tagline, however many lines it
-  // has (#66). A meta taller than them makes the row as tall as the meta; the name and tagline
-  // stay together at the top of their column.
-  .project-row__meta {
-    align-self: center;
-    justify-items: end;
+  // The year is centred on the name's line (#97), whose box is one touch target tall, whatever
+  // the icon beside it makes the grid row. Two classes, to outrank the plain margin set below.
+  .project-row .project-row__meta {
+    margin-top: calc((var(--touch-target) - var(--text-sm) * var(--leading-snug)) / 2);
   }
 }
 
@@ -102,28 +99,24 @@
   color: var(--text-muted);
 }
 
-// One platform per line, then the year on the last, with no divider (#55). On a phone the lines
-// stack under the tagline; from tablets up they sit right-aligned beside the name and tagline,
-// centred against them (#66), so the name and tagline never move for them.
+// The kinds and the year: quiet 14 px lines, the kinds under the tagline, the year on its own
+// (#97).
+.project-row__kinds,
 .project-row__meta {
-  grid-area: meta;
-  display: grid;
-  align-content: start;
   margin: 0;
-  padding: 0;
-  list-style: none;
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
   color: var(--text-muted);
+}
 
-  > li {
-    white-space: nowrap;
-  }
+.project-row__kinds {
+  grid-area: kinds;
+  margin-top: var(--space-1);
+}
 
-  // The year stands a little apart from the platform lines above it (#65).
-  > li:last-child:not(:first-child) {
-    margin-top: var(--space-1);
-  }
+.project-row__meta {
+  grid-area: meta;
+  white-space: nowrap;
 }
 
 // An Earlier work entry with no real app icon (#98): its initial on one plain tile, the same for
