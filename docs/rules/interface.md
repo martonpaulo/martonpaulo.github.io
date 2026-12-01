@@ -161,7 +161,7 @@ The accent, `#7fd0e6`, must be spent only on what can be acted on or what names 
 
 ## UI-15: The bracket lives only in the mark
 
-The site's signature `[ ]` must live only in the mark, never around a label, a title or a bullet, which the owner tried and which read as decoration; a label is plain uppercase words, several items in one label are separated by a comma (`LABEL_SEPARATOR` in `src/lib/copy.ts`), never by a middle dot, and lists use a small accent dot.
+The site's signature `[ ]` must live only in the mark, never around a label, a title or a bullet, which the owner tried and which read as decoration; a label is plain words, in uppercase but for the home eyebrow above the headline, which is sentence case ([#100](https://github.com/martonpaulo/martonpaulo.github.io/issues/100)), several items in one label are separated by a comma (`LABEL_SEPARATOR` in `src/lib/copy.ts`), never by a middle dot, and lists use a small accent dot.
 
 - status: implemented
 - guard: test
@@ -215,7 +215,7 @@ Navigation must be a floating pill of three destinations and the mark, transluce
 
 ## UI-21: Earlier work rows are quieter
 
-A row of Earlier work must be quieter than the current list, with no badge, since the grouping says it: the name in `--text-muted` and the icon faded to `--retired-opacity`, with full colour back while the row is pointed at or holds focus, each staying a link like any other row, with its icon, its kind and the years it was worked on, linking to its frozen build in the archive ([#42](https://github.com/martonpaulo/martonpaulo.github.io/issues/42), replacing the badge of [#26](https://github.com/martonpaulo/martonpaulo.github.io/issues/26)).
+A row of Earlier work must be quieter than the current list, with no badge, since the grouping says it: the name in `--text-muted` and the icon faded to `--retired-opacity`, with full colour back while the row is pointed at or holds focus, each staying a link like any other row, with its icon (an entry that is no product of `db/projects.json` shows its initial on one plain tile, [#98](https://github.com/martonpaulo/martonpaulo.github.io/issues/98)), its kinds and the years it was worked on, linking to its frozen build in the archive ([#42](https://github.com/martonpaulo/martonpaulo.github.io/issues/42), replacing the badge of [#26](https://github.com/martonpaulo/martonpaulo.github.io/issues/26)).
 
 - status: implemented
 - guard: review

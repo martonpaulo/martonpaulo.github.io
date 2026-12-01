@@ -124,7 +124,7 @@ A Project with `kindsFrom` names a file of its repository listing its tools (Ink
 
 ## PRJ-12: Every row has an icon
 
-Every current Project and every Earlier work entry must have its icon, `src/assets/share/<slug>.png`, 208 px, and `tests/earlier.test.mjs` fails on a missing one; a product's own icon comes from its repository, and `node scripts/icons.mjs <archive/site>` draws the rest from each archived folder's favicon, filling the square: a favicon that is already a tile becomes the whole icon, a mark on a transparent ground fills most of it on a ground of its own colour, and a bitmap under 64 px keeps the initial on a tile in the products' style.
+Every current Project and every Earlier work entry must have its icon, `src/assets/share/<slug>.png`, 208 px, and `tests/earlier.test.mjs` fails on a missing one; a product's own icon comes from its repository, and `node scripts/icons.mjs <archive/site>` draws the rest from each archived folder's favicon, filling the square: a favicon that is already a tile becomes the whole icon, a mark on a transparent ground fills most of it on a ground of its own colour, and a bitmap under 64 px keeps the initial on a tile in the products' style; the list shows these drawn icons only for Projects, and every other Earlier work entry shows its initial on one plain tile ([#98](https://github.com/martonpaulo/martonpaulo.github.io/issues/98)).
 
 - status: implemented
 - guard: test

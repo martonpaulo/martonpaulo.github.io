@@ -54,7 +54,7 @@ const { nav } = await getCopy();
       </a>
     ) : (
       /* An Earlier work entry with no published page and no public repository links nowhere (#75). */
-      <span class="project-row__icon-link">
+      <span class="project-row__icon-link" aria-hidden="true">
         {item.letter ? (
           <span class="project-row__icon project-row__letter">{item.letter}</span>
         ) : (

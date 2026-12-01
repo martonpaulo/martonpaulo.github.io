@@ -250,7 +250,7 @@ try {
         const wrong = [];
         for (const row of document.querySelectorAll(".project-row")) {
           // The year is centred on the name's line (#97).
-          const line = row.querySelector(".project-row__headline").getBoundingClientRect();
+          const line = row.querySelector(".project-row__title").getBoundingClientRect();
           const meta = row.querySelector(".project-row__meta").getBoundingClientRect();
           const off = (meta.top + meta.bottom) / 2 - (line.top + line.bottom) / 2;
           const name = row.querySelector(".project-row__title").innerText.split("\n")[0];
