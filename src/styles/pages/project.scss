@@ -76,6 +76,8 @@
   --project-sibling-icon: 3rem;
 
   display: flex;
+  // On a narrow phone Older drops under Newer rather than widening the page.
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-3);
   margin-top: var(--space-6);
