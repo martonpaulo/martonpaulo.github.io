@@ -13,19 +13,21 @@ interface Props {
   lede?: string | undefined;
   /** Phrases of the lede shown highlighted, as if selected (#56). */
   marks?: string[] | undefined;
+  /** The home page's opening at the largest size; every other page's title is a step smaller (#96). */
+  home?: boolean;
 }
 
-const { title, eyebrow, lede, marks = [] } = Astro.props;
+const { title, eyebrow, lede, marks = [], home = false } = Astro.props;
 const runs = lede ? markRuns(lede, marks) : [];
 ---
 
-<header class="hero stack-center enter">
+<header class:list={["hero stack-center enter", !home && "hero--page"]}>
   {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
   <div class="hero__text">
     <h1 class="hero__title" set:html={title} />
     {
       lede && (
-        <p class="lede hero-summary">
+        <p class:list={["lede hero-summary", !home && "hero__lede--page"]}>
           {runs.map((run) => (run.mark ? <mark>{run.text}</mark> : run.text))}
         </p>
       )

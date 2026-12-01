@@ -24,6 +24,22 @@
   }
 }
 
+// Every page but home (#96): the title at the h2 step, the subtitle at body size and less room
+// above, so the page's own content starts inside the first screen.
+@include bp.up("tablet") {
+  .hero--page {
+    padding-block: var(--space-5);
+  }
+}
+
+.hero--page .hero__title {
+  font-size: var(--text-2xl);
+}
+
+.hero__lede--page {
+  font-size: var(--text-md);
+}
+
 .hero__text {
   display: grid;
   width: 100%;
