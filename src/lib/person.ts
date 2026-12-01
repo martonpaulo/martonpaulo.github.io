@@ -39,3 +39,12 @@ export function languageRows(person: Person) {
       .join(LABEL_SEPARATOR),
   }));
 }
+
+/** The home intro and its highlighted phrases with `{years}` filled in, as the bio fills it (#62). */
+export function introWithYears(person: Person, today = new Date()) {
+  const years = yearsWorked(person, today);
+  return {
+    intro: fill(person.intro, { years }),
+    marks: person.introMarks.map((mark) => fill(mark, { years })),
+  };
+}

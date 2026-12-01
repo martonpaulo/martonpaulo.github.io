@@ -10,22 +10,22 @@
     "newTabSite": "(opens the project's own site in a new tab)"
   },
   "home": {
-    "greeting": "Software<br />made with care",
-    "featuredHeading": "Things I've made",
+    "greeting": "I build full&nbsp;stack products with AI&nbsp;agents",
+    "featuredHeading": "Selected work",
     "allWork": "All projects",
     "nowHeading": "Lately",
-    "moreAbout": "More about me"
+    "moreAbout": "How I work"
   },
   "projects": {
     "title": "Projects",
-    "lede": "Everything I build and look after today.",
+    "lede": "Apps and tools I build and maintain, a few of them not published yet. Each published one links to a live version, or to its source code when the code is public.",
     "note": "Ranked by real use, availability and recent work. Retired, older and study projects are under Earlier work.",
-    "description": "Everything Marton Paulo has built: web, macOS and iOS apps, a browser extension, tablet plugins, a typeface and libraries, with live demos and source code.",
+    "description": "Web, macOS and iOS apps by Marton Paulo, plus a browser extension, e-ink tablet plugins, a typeface and the skills his coding agents follow.",
     "listHeading": "All projects",
     "filterLabel": "Filter by subject",
     "filterAll": "Everything",
     "subjectNote": "Only the {subject} projects, ranked by real use, availability and recent work.",
-    "subjectDescription": "Marton Paulo's {subject} projects, ranked by real use: what each one does, the platform it runs on, the stack behind it, live demos and source code.",
+    "subjectDescription": "Marton Paulo's {subject} projects, ranked by real use, each with its platform, its stack and a live demo or source code where there is one.",
     "subjectListHeading": "All {subject} projects",
     "stars": "★ {count}",
     "starsLabel": "{count} stars on GitHub",
@@ -52,7 +52,7 @@
   },
   "about": {
     "title": "About",
-    "description": "{name}, {role} in {location}: what he builds, the stack he works with, the languages he speaks and life off the keyboard.",
+    "description": "{name} is a {role} based in {location}. He works with teams in Latin America and Spain, in Java, React and Swift.",
     "biographyLabel": "Biography",
     "nowHeading": "Lately",
     "stackHeading": "What I work with",
@@ -61,7 +61,7 @@
   },
   "contact": {
     "title": "Get in touch",
-    "lede": "Email is the fastest way to reach {givenName}. LinkedIn works too, and all the code is on GitHub.",
+    "lede": "Email me about a full stack or AI role, or about one of these projects. I'm based in Spain and work with teams in Latin America and Spain. Email is the fastest way to reach me. My work history is on LinkedIn, and my public code is on GitHub.",
     "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
     "sourceLink": "Source on GitHub"
   },

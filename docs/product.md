@@ -7,15 +7,20 @@ how to reach him, published at <https://martonpaulo.com>.
 
 ## Who it is for
 
-Someone who met one of Marton's tools, his GitHub or his LinkedIn and wants to see what else he
-has made and who is behind it. Not a hiring funnel: the site shows the work and offers a way to
-say hi, and it never pitches Marton as available.
+A hiring manager, a recruiter or a team lead who reached the site from LinkedIn, GitHub or one of
+Marton's tools, and who must decide whether to contact him. Every page makes the case for hiring
+him through the work and its results, and every claim points to something the reader can check
+([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
 
 ## The job
 
-See Marton's work as he would show it, without digging through LinkedIn's clutter or GitHub's raw
-repository list. Today that reader copes with the GitHub profile, which shows every
-repository with equal weight, and with LinkedIn, which is generic by design. Neither is curated.
+Decide, in a few minutes, whether Marton can do the work a team needs, and reach him. Today that
+reader copes with the GitHub profile, which shows every repository with equal weight, and with
+LinkedIn, which is generic by design. Neither shows his full stack work and his AI agent work
+together. The site presents him as a Senior Full Stack Engineer and AI Developer. Each project
+says what it does and one engineering fact a reader can check; AI appears where it is the subject
+(the About page, the Workbench project, the home intro once), never as a tag on every project
+([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
 
 ## What it does
 
@@ -42,8 +47,13 @@ repository with equal weight, and with LinkedIn, which is generic by design. Nei
 - **Collect feedback or run forms.** There is no server to receive them. Email is the channel.
 - **Set cookies or show a cookie banner.** The site sets none. Analytics, if added later, must be
   cookieless so this stays true.
-- **Read as a job application.** No availability line, no CV download, no "open to work". If
-  someone wants to hire Marton, the projects make the case and the email is right there.
+- **Show an availability badge or a CV download.** The copy argues for hiring through the work
+  and its results; an "open to work" line or a CV file goes stale and adds no proof
+  ([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
+- **Make a claim without a source.** Every claim in the copy is backed by shipped work a reader can
+  check on the site, its links or the work history on LinkedIn: a shipped product, a download
+  count, a stack, a degree. The AI claims rest on the agent tooling he built and uses, never on
+  a title he has not held or a feature he has not shipped.
 - **Serve as a playground for the stack.** Every dependency must earn its place through a visible
   benefit to the reader. The site is the product; the code is a quiet demonstration of care.
 

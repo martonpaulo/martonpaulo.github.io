@@ -1,20 +1,20 @@
 {
   "name": "Marton Paulo",
   "givenName": "Marton",
-  "role": "Senior full-stack developer and vibe coder",
+  "role": "Senior Full Stack Engineer and AI Developer",
   "location": "Spain",
   "careerStart": "2019-11",
   "bio": [
-    "I'm a senior full-stack developer and a vibe coder with {years} years of experience. I build web products with React, Next.js and TypeScript on the front and Node.js, Java and Spring Boot behind the API, and I never stopped caring most about the front end: the part of the work where a screen stops being a plan and starts feeling right.",
-    "These days most of my code is written by AI agents that I direct. I describe the change, they draft it, and I review, test and ship it. The craft didn't disappear, it moved: I spend as much care on the guardrails, the specs, tests and checks an agent can't talk its way past, as on the product itself. It's how one person ends up shipping native apps for macOS and iOS in Swift, a typeface and a handful of browser tools.",
-    "What I make on my own starts from something missing. A window switcher because Command-Tab switches apps. A table editor that never sends your table anywhere. A font for an alphabet that blind readers used before braille. Each one does one thing, keeps your data with you, and is free.",
-    "I'm Brazilian and I live in Spain. I speak Portuguese, English, Spanish and Esperanto. I have a degree in systems analysis and development and a specialisation in full-stack development from PUC Minas."
+    "I'm a senior full stack engineer and AI developer, and I have been writing software for {years} years. In my recent enterprise work I built Java 21 services on Spring WebFlux and .NET, the React and TypeScript screens that use them, and the REST and Kafka integrations between them. I started as a front-end developer. Keyboard access and screen reader labels are still the first things I check on a screen.",
+    "On that team I also built an agent toolkit on GitHub Copilot CLI. Its skills take a ticket from the brief to a verification report. MCP servers connect the agent to the team's issue tracker, wiki and code host, and a local runner repeats the CI checks on my machine. At home I wrote Workbench, a set of Claude Code skills that plan, implement, review and release my own projects. Several agents can work on one backlog at once, and no change reaches the main branch until its project's tests pass. On these projects I write each issue and its acceptance criteria, and the agents write most of the code against them.",
+    "WindowHop and Meantime are Mac apps with public releases and automatic updates through Sparkle. Ink Tools adds plugins to an e-ink tablet and opens its notebook files on the Mac. Tabelo converts one table between six text formats in the browser.",
+    "I'm Brazilian and I live in Spain. I work with teams in Latin America and Spain, in Portuguese, English or Spanish, and I also speak Esperanto. I have a technologist degree in systems analysis and development, and a postgraduate specialisation in full stack development from PUC Minas."
   ],
   "now": [
-    "Building native macOS utilities in Swift, all living in the menu bar: a window switcher, a calendar companion and a world clock.",
-    "Making browser tools that keep your data on your machine, like a table editor and an SVG atlas.",
-    "Drawing and documenting Moon Uniform, an open typeface for the Moon tactile alphabet.",
-    "Writing the workflows my coding agents follow: how they plan, test, review and ask before anything they can't undo."
+    "Running several coding agents on one backlog at once, each on its own branch.",
+    "Writing the skills those agents follow, including when they have to stop and ask me.",
+    "Building Mac menu bar apps in Swift, such as a world clock with a meeting-time slider and a calendar companion that never shows an event's name.",
+    "Building browser tools in React and TypeScript that run offline, such as a table editor and a world map you can colour in."
   ],
   "languages": [
     {
@@ -56,19 +56,40 @@
     },
     {
       "group": "Back-end",
-      "items": ["Node.js", "Express", "Java", "Spring Boot", "PostgreSQL", "MongoDB", "MySQL"]
+      "items": [
+        "Java",
+        "Spring WebFlux",
+        "Spring Boot",
+        "C#",
+        ".NET",
+        "Node.js",
+        "Express",
+        "Kafka",
+        "REST APIs",
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL"
+      ]
     },
     {
       "group": "Native",
       "items": ["Swift", "SwiftUI", "AppKit", "React Native", "Expo"]
     },
     {
-      "group": "AI",
-      "items": ["Claude Code", "Codex", "ChatGPT", "Gemini", "Agent Skills"]
+      "group": "AI agents",
+      "items": [
+        "Claude Code",
+        "GitHub Copilot CLI",
+        "Codex",
+        "Agent Skills",
+        "MCP",
+        "Multi-agent orchestration"
+      ]
     },
     {
       "group": "Practice",
       "items": [
+        "Spec-driven development",
         "Accessibility",
         "Testing (Jest, Cypress, Playwright, Storybook)",
         "GitHub Actions",
@@ -77,14 +98,14 @@
     }
   ],
   "interests": [
-    "Languages and the cultures that come with them. Besides the four I speak, I've studied Chinese, French, Russian and Brazilian Sign Language (Libras). Talking to people in their own language is the whole point.",
-    "Anything uncommon enough to make me curious: an alphabet blind readers used before braille, a word with no translation, a town most people never hear about. If it's rare, I want to know how it works.",
-    "Tinkering with my tools: Hammerspoon and Raycast scripts that automate my Mac, a VS Code setup with more customisation than it needs, and an old Linux machine I keep running for fun."
+    "Languages and the cultures that come with them. Besides the four I speak, I've studied Chinese, French, Russian and Brazilian Sign Language (Libras). I like to talk to people in their own language.",
+    "Uncommon things. Moon Uniform started with Moon type, a raised alphabet published in 1845 for people who lose their sight later in life. Linguae started with a list of languages most people have never heard of.",
+    "My own tools. Hammerspoon and Raycast scripts run most of my Mac, and an old Linux machine stays on for no good reason."
   ],
-  "tagline": "Software made with care",
-  "intro": "I'm a senior full-stack developer and a vibe coder: I build web products with React and TypeScript, and native apps for the Mac and iPhone in Swift, mostly by directing AI coding agents. The tools I make on my own are free and local-first: your data stays on your machine.",
+  "tagline": "I build full stack products with AI agents",
+  "intro": "I have been writing software for {years} years. Most of my work is web products in React, TypeScript and Java, plus native apps for the Mac and iPhone in Swift. I also build tooling for coding agents: the skills they follow and the tests a change must pass before it reaches the main branch.",
   "introMarks": [
-    "I'm a senior full-stack developer and a vibe coder",
-    "your data stays on your machine"
+    "I have been writing software for {years} years",
+    "the skills they follow and the tests a change must pass before it reaches the main branch"
   ]
 }

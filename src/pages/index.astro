@@ -9,16 +9,18 @@ import Base from "../layouts/Base.astro";
 import { labelOf } from "../lib/copy";
 import { projectsPath } from "../lib/projects";
 import { getCopy, getFeaturedProjects, getPerson, getSite } from "../lib/db";
+import { introWithYears } from "../lib/person";
 
 const site = await getSite();
 const person = await getPerson();
 const { home } = await getCopy();
 const featured = await getFeaturedProjects();
 const eyebrow = labelOf([person.name, person.role]);
+const { intro, marks } = introWithYears(person);
 ---
 
 <Base description={site.description}>
-  <Hero eyebrow={eyebrow} title={home.greeting} lede={person.intro} marks={person.introMarks} />
+  <Hero eyebrow={eyebrow} title={home.greeting} lede={intro} marks={marks} />
 
   <section class="section" aria-labelledby="featured-heading">
     <h2 id="featured-heading" class="visually-hidden">{home.featuredHeading}</h2>

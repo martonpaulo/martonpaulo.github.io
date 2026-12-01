@@ -83,7 +83,7 @@
   {
     "slug": "coffee-delivery",
     "name": "Coffee Delivery",
-    "tagline": "An online coffee shop: browse, customise and order.",
+    "tagline": "An online coffee shop where you pick coffees, customise the order and check out.",
     "kinds": ["web"],
     "source": "https://github.com/martonpaulo/coffee-delivery",
     "period": {
