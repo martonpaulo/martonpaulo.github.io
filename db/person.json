@@ -103,7 +103,7 @@
     "My own tools. Hammerspoon and Raycast scripts run most of my Mac, and an old Linux machine stays on for no good reason."
   ],
   "tagline": "I build full stack products with AI agents",
-  "intro": "I have been writing software for {years} years. Most of my work is web products in React, TypeScript and Java, plus native apps for the Mac and iPhone in Swift. I also build tooling for coding agents: the skills they follow and the tests a change must pass before it reaches the main branch.",
+  "intro": "I have been writing software for {years} years. In my recent enterprise work I built Java services on Spring WebFlux and .NET, and the React and TypeScript screens that use them. I also build Mac and iPhone apps in Swift, and tooling for coding agents: the skills they follow and the tests a change must pass before it reaches the main branch.",
   "introMarks": [
     "I have been writing software for {years} years",
     "the skills they follow and the tests a change must pass before it reaches the main branch"
