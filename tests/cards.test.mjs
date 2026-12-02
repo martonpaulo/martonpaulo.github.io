@@ -12,19 +12,10 @@ const cardsDir = new URL("../src/assets/cards/", import.meta.url);
 const hasCard = (slug) => existsSync(new URL(`${slug}.jpg`, cardsDir));
 const current = projects.filter((project) => project.status !== "discontinued");
 
-// shortcut: the cards the Mac Task of #63 still draws and renders; each one leaves this list in
-// the commit that adds its file, and the list is empty when #63 closes.
-const OWED = ["batuque", "dele-diario", "leve", "panoram", "trickle-tabs", "workbench"];
-
 // rule: PRJ-1
-test("every current project has its card, but those still owed", () => {
+test("every current project has its card", () => {
   const missing = current.map((project) => project.slug).filter((slug) => !hasCard(slug));
-  assert.deepEqual(missing.sort(), [...OWED].sort());
-});
-
-test("an owed card is a current project's", () => {
-  const slugs = new Set(current.map((project) => project.slug));
-  for (const slug of OWED) assert.ok(slugs.has(slug), `${slug} is owed a card but is not current`);
+  assert.deepEqual(missing, [], `no card in src/assets/cards/ for ${missing.join(", ")}`);
 });
 
 test("every card file is named by a project's slug", () => {
