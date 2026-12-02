@@ -7,7 +7,9 @@
 // - a page can scroll sideways;
 // - the ambient light is not painted on both sides of the navigation on the home page, on a phone
 //   at a pixel ratio of 3 and a desktop at 2: WebKit skipped it on the phone while the light was a
-//   `filter: blur()`.
+//   `filter: blur()`;
+// - a project's image does not load: a card's artwork on the home page, a row's icon on the project
+//   list (#81).
 //
 //   node scripts/engines-check.mjs dist [chromium|webkit|firefox]
 //
@@ -19,10 +21,9 @@
 // keeps the bar's place, its overlap and the page's width the same in every engine.
 //
 // It drives Playwright's own build of each engine (`pnpm exec playwright-core install chromium
-// webkit firefox`), headless, against a local server of the build; nothing reaches the screen.
-// shortcut: WebKit applies the page's `upgrade-insecure-requests` to the local http server, so its
-// images do not load here; the frame checks hold since every image carries its size. Serve the build
-// over https before adding a check that looks at an image in WebKit.
+// webkit firefox`), headless; each request to an https origin is answered from the build inside the
+// browser (routeDist), so the page's `upgrade-insecure-requests` holds as it does live and WebKit
+// loads its images. Nothing reaches the screen or the network.
 // The functions passed to evaluate() run in the page, where these are its globals.
 /* global document, getComputedStyle, window, innerHeight, requestAnimationFrame */
 import { existsSync } from "node:fs";
@@ -30,9 +31,9 @@ import { join } from "node:path";
 
 import sharp from "sharp";
 
-import { ENGINES, launchEngine, openBuilt } from "./lib/browser.mjs";
+import { ENGINES, launchEngine, openBuilt, scrollToMiddle } from "./lib/browser.mjs";
 import { exitOnFailures } from "./lib/failures.mjs";
-import { serveDist } from "./lib/serve-dist.mjs";
+import { routeDist } from "./lib/serve-dist.mjs";
 
 const [dist, only] = process.argv.slice(2);
 if (!dist || !existsSync(join(dist, "index.html")) || (only && !(only in ENGINES))) {
@@ -53,6 +54,13 @@ const SIZES = [
 ];
 /** The home page, the project list, the about page and one project page. */
 const PAGES = ["/", "/projects/", "/about/", "/workbench/"];
+/**
+ * The project images each page shows, which must load (#81); lazy past the first ones, so each is
+ * scrolled to before it is read.
+ */
+const PROJECT_IMAGES = { "/": ".project-card__art img", "/projects/": "img.project-row__icon" };
+/** How long one card image may take to load from the build, in milliseconds. */
+const IMAGE_WAIT = 10_000;
 /** Where a page is scrolled to, as a share of how far it can scroll. */
 const SCROLLS = { top: 0, middle: 0.5, bottom: 1 };
 /** What the navigation must leave visible when the page is at its top. */
@@ -136,11 +144,36 @@ function frameFailures(where, place, m) {
   return failures;
 }
 
+/** One sentence per project image on the page that did not load, or one when there is none. */
+async function imageFailures(page, where, selector) {
+  const images = page.locator(selector);
+  const count = await images.count();
+  if (count === 0) return [`${where}: no project image (${selector})`];
+  const failures = [];
+  for (let index = 0; index < count; index += 1) {
+    const image = images.nth(index);
+    await scrollToMiddle(image);
+    const { width, src } = await image.evaluate(
+      (element, wait) =>
+        new Promise((done) => {
+          const read = () => done({ width: element.naturalWidth, src: element.currentSrc });
+          if (element.complete) return read();
+          element.addEventListener("load", read, { once: true });
+          element.addEventListener("error", read, { once: true });
+          setTimeout(read, wait);
+        }),
+      IMAGE_WAIT,
+    );
+    if (!(width > 0)) failures.push(`${where}: project image ${index + 1} did not load (${src})`);
+  }
+  return failures;
+}
+
 /**
  * How far the light moves the colour beside the navigation at the top of the home page from the
  * page colour, on the strongest channel: one value for the left disc's side, one for the right.
  */
-async function lightBand(browser, origin, size) {
+async function lightBand(browser, size) {
   const { width, height, deviceScaleFactor } = size;
   const context = await browser.newContext({
     viewport: { width, height },
@@ -148,7 +181,7 @@ async function lightBand(browser, origin, size) {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
-  await openBuilt(page, origin, "/");
+  await openBuilt(page, await routeDist(context, dist), "/");
   await settle(page);
   const { background, nav } = await page.evaluate((rgb) => {
     const rect = document.querySelector(".nav").getBoundingClientRect();
@@ -176,51 +209,49 @@ async function lightBand(browser, origin, size) {
   return moved;
 }
 
-const { origin, close } = await serveDist(dist);
 const failures = [];
-try {
-  for (const engine of only ? [only] : Object.keys(ENGINES)) {
-    const browser = await launchEngine(engine);
-    try {
-      for (const size of SIZES) {
-        const context = await browser.newContext({ viewport: size, reducedMotion: "reduce" });
-        const page = await context.newPage();
-        for (const path of PAGES) {
-          await openBuilt(page, origin, path);
-          await page.evaluate(() => document.fonts.ready.then(() => true));
-          const where = `${engine} ${size.width}x${size.height} ${path}`;
-          for (const [place, share] of Object.entries(SCROLLS))
-            failures.push(...frameFailures(where, place, await measure(page, share)));
-          // A page that can be scrolled sideways moves when asked to.
-          await page.evaluate(() =>
-            window.scrollTo({ left: document.documentElement.scrollWidth, behavior: "instant" }),
-          );
-          if ((await page.evaluate(() => window.scrollX)) !== 0)
-            failures.push(`${where}: the page scrolls sideways`);
-        }
-        await context.close();
+for (const engine of only ? [only] : Object.keys(ENGINES)) {
+  const browser = await launchEngine(engine);
+  try {
+    for (const size of SIZES) {
+      const context = await browser.newContext({ viewport: size, reducedMotion: "reduce" });
+      const origin = await routeDist(context, dist);
+      const page = await context.newPage();
+      for (const path of PAGES) {
+        await openBuilt(page, origin, path);
+        await page.evaluate(() => document.fonts.ready.then(() => true));
+        const where = `${engine} ${size.width}x${size.height} ${path}`;
+        for (const [place, share] of Object.entries(SCROLLS))
+          failures.push(...frameFailures(where, place, await measure(page, share)));
+        // A page that can be scrolled sideways moves when asked to.
+        await page.evaluate(() =>
+          window.scrollTo({ left: document.documentElement.scrollWidth, behavior: "instant" }),
+        );
+        if ((await page.evaluate(() => window.scrollX)) !== 0)
+          failures.push(`${where}: the page scrolls sideways`);
+        if (PROJECT_IMAGES[path])
+          failures.push(...(await imageFailures(page, where, PROJECT_IMAGES[path])));
       }
-      const light = [];
-      for (const size of LIGHT_SIZES) {
-        const moved = (await lightBand(browser, origin, size)).map(Math.round);
-        const where = `${size.width}px at ${size.deviceScaleFactor}x`;
-        light.push(`${where} ${moved.join("/")}`);
-        moved.forEach((value, index) => {
-          if (value < LIGHT_MIN)
-            failures.push(
-              `${engine} ${where}: no light ${["left", "right"][index]} of the navigation on / (${value})`,
-            );
-        });
-      }
-      process.stdout.write(
-        `${engine}: ${SIZES.length} sizes, ${PAGES.length} pages; light ${light.join(", ")}\n`,
-      );
-    } finally {
-      await browser.close();
+      await context.close();
     }
+    const light = [];
+    for (const size of LIGHT_SIZES) {
+      const moved = (await lightBand(browser, size)).map(Math.round);
+      const where = `${size.width}px at ${size.deviceScaleFactor}x`;
+      light.push(`${where} ${moved.join("/")}`);
+      moved.forEach((value, index) => {
+        if (value < LIGHT_MIN)
+          failures.push(
+            `${engine} ${where}: no light ${["left", "right"][index]} of the navigation on / (${value})`,
+          );
+      });
+    }
+    process.stdout.write(
+      `${engine}: ${SIZES.length} sizes, ${PAGES.length} pages, project images on ${Object.keys(PROJECT_IMAGES).join(" ")}; light ${light.join(", ")}\n`,
+    );
+  } finally {
+    await browser.close();
   }
-} finally {
-  close();
 }
 
 exitOnFailures(failures);
