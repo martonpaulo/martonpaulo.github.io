@@ -79,6 +79,41 @@
     "description": "Earlier work by Marton Paulo: retired products, older projects and course exercises, each dated by when it was built.",
     "listHeading": "All earlier work"
   },
+  "privacy": {
+    "title": "Privacy policy",
+    "documentTitle": "{name} privacy policy",
+    "description": "How {name} uses Google user data: what it reads, where it is kept, who receives it and how to remove its access.",
+    "updated": "Last updated: {date}.",
+    "projectLink": "Privacy policy",
+    "scopesLabel": "Permissions:",
+    "headings": {
+      "whatItDoes": "What it does",
+      "data": "Data it reads",
+      "storage": "Where it is kept",
+      "sharing": "Sharing",
+      "removal": "How to remove it",
+      "limitedUse": "Limited Use",
+      "website": "This website",
+      "contact": "Contact",
+      "changes": "Changes"
+    },
+    "revokeLink": {
+      "label": "Third-party connections of your Google Account",
+      "url": "https://myaccount.google.com/connections"
+    },
+    "limitedUse": {
+      "before": "{name}'s use and transfer of information received from Google APIs to any other app will adhere to the ",
+      "link": "Google API Services User Data Policy",
+      "url": "https://developers.google.com/terms/api-services-user-data-policy",
+      "after": ", including the Limited Use requirements."
+    },
+    "website": [
+      "This page is part of martonpaulo.com, a static site hosted by GitHub Pages. The site sets no cookies, runs no analytics and has no forms. GitHub may keep technical logs of each visit, such as the IP address, under its own privacy statement."
+    ],
+    "contact": "Questions about this policy, or a request to delete data:",
+    "changes": "When {name}'s use of Google data changes, this page changes first, with a new date at the top.",
+    "historyLink": "Every change to this page, in the site's public repository"
+  },
   "notFound": {
     "title": "Nothing here",
     "documentTitle": "Page not found",

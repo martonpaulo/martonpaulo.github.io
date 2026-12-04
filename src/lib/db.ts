@@ -61,3 +61,14 @@ export async function getEarlier() {
 export function byYear(projects: Project[]): Project[] {
   return [...projects].sort((a, b) => b.year - a.year || a.order - b.order);
 }
+
+/** The privacy policies of the projects' Google OAuth apps (#113), in the order written in db/privacy.json. */
+export async function getPrivacy() {
+  const entries = await getCollection("privacy");
+  return entries.map((entry) => entry.data).sort((a, b) => a.order - b.order);
+}
+
+/** The privacy policy of one project, or undefined when it has none. */
+export async function getPrivacyOf(slug: string) {
+  return (await getPrivacy()).find((policy) => policy.project === slug);
+}

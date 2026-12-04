@@ -1,0 +1,91 @@
+[
+  {
+    "project": "panoram",
+    "updated": "2026-12-04",
+    "why": "Panoram signs in to my Google account to show my Gmail threads as chats, keep my Google Contacts in step with the app and save photos to my Google Photos library.",
+    "whatItDoes": [
+      "Panoram is a personal macOS app that shows chats from many services and email in one window. It has one user, its owner, Marton Paulo. It is not published.",
+      "It uses Google data for three things: it shows the owner's Gmail threads as chats and sends the replies he writes, it keeps his Google Contacts in step with the app, and it saves a photo or video to his Google Photos library when he asks."
+    ],
+    "services": [
+      {
+        "name": "Gmail",
+        "scopes": [
+          "https://www.googleapis.com/auth/gmail.modify",
+          "https://www.googleapis.com/auth/gmail.send"
+        ],
+        "use": "Reads email threads, marks them read, moves them between labels and spam, and sends the replies and new emails the owner writes. A server the owner runs also sends him an email from his own address when an alert cannot reach him in the app."
+      },
+      {
+        "name": "Google Calendar, Google Tasks and Google Drive",
+        "scopes": [
+          "https://www.googleapis.com/auth/calendar.readonly",
+          "https://www.googleapis.com/auth/tasks",
+          "https://www.googleapis.com/auth/drive.file"
+        ],
+        "use": "The Gmail sign-in also asks for these, for features that are now retired. No part of Panoram reads the calendar or tasks today, and it creates no Drive files. With drive.file, Panoram could only see files it created itself."
+      },
+      {
+        "name": "Google Contacts",
+        "scopes": ["https://www.googleapis.com/auth/contacts", "email"],
+        "use": "Reads the owner's contacts and contact groups, and saves the changes he makes to a contact in the app. The email address of the signed-in account confirms that it is the owner's account."
+      },
+      {
+        "name": "Google Photos",
+        "scopes": ["https://www.googleapis.com/auth/photoslibrary.appendonly", "email"],
+        "use": "Adds a photo or video the owner chooses to his library. This permission cannot read, list or delete anything in the library. The email address confirms the account, as above."
+      }
+    ],
+    "storage": [
+      "Gmail: the sign-in is kept in Google Cloud Secret Manager and, encrypted, in the database of the email bridge, a program on a server the owner runs in Google Cloud, in the Madrid region. The bridge turns each email thread into a chat. The owner's Mac keeps the chats in Panoram's encrypted message store.",
+      "Contacts and Photos: the sign-in is kept in the macOS Keychain, where only Panoram can read it. Contacts are kept in Panoram's encrypted store on the Mac. Photos are sent to Google Photos; Panoram keeps no copy for this.",
+      "All of this stays until the owner deletes it or removes Panoram's access. Server logs are deleted after 30 days."
+    ],
+    "sharing": [
+      "Panoram does not sell Google user data, does not use it for advertising and does not use it to train AI models.",
+      "It goes only where the features above need it. Email chats travel through a Matrix server run by Beeper, the service Panoram uses to connect chat networks; Beeper's own privacy policy applies to what it carries. When the owner asks Claude, the AI assistant inside Panoram, a question and chooses to share messages with it, those messages, an email included, go to Anthropic through its API."
+    ],
+    "removal": [
+      "Remove Panoram's access at any time on the Third-party connections page of the Google Account. Panoram then stops reading and sending.",
+      "To delete the data Panoram keeps, write to the address under Contact. The owner deletes it within 30 days."
+    ],
+    "website": []
+  },
+  {
+    "project": "workbench",
+    "updated": "2026-12-04",
+    "why": "Workbench's agents read my own Search Console data and work with files in my Google Drive, through my Google account.",
+    "whatItDoes": [
+      "Workbench is the set of Claude Code skills the owner, Marton Paulo, uses to plan, build and release his projects. Its AI agents run on his Mac, under his own accounts. It has one user, its owner. The code is private.",
+      "Two of its tasks use Google data: checking how the owner's sites appear in Google Search, and copying and organising files in his Google Drive when he asks."
+    ],
+    "services": [
+      {
+        "name": "Google Search Console",
+        "scopes": ["https://www.googleapis.com/auth/webmasters.readonly"],
+        "use": "Reads search performance, sitemaps and index status of the owner's own site, martonpaulo.com. The agents act as a service account of Workbench's Google Cloud project, which the owner added to the site with restricted access. They reach it through his own Google Cloud login, with no key file."
+      },
+      {
+        "name": "Google Drive",
+        "scopes": ["https://www.googleapis.com/auth/drive"],
+        "use": "Lists, copies, moves and organises files in the owner's Drive when he asks, through rclone, an open-source file transfer tool. rclone is set to Google's full Drive scope, so it can see every file in that Drive; the agents use it only for the files of the task at hand."
+      }
+    ],
+    "storage": [
+      "Search Console: each access token lasts one hour and is never saved.",
+      "Google Drive: rclone keeps its sign-in in its settings file on the owner's Mac, whose disk is encrypted with FileVault. Files stay in Drive; a copy the owner asks for is saved on his Mac.",
+      "Reports made from Search Console data are kept in the owner's project folders and in his private GitHub repositories, until he deletes them."
+    ],
+    "sharing": [
+      "Workbench does not sell Google user data, does not use it for advertising and does not use it to train AI models.",
+      "The AI coding assistant that runs Workbench, Claude Code by Anthropic, reads the results to do the task the owner asked for. Reports go to his private GitHub repositories. No one else receives the data."
+    ],
+    "removal": [
+      "Remove rclone's access to Drive at any time on the Third-party connections page of the Google Account, or delete the rclone remote on the Mac.",
+      "Remove the service account from the site in Search Console, under Settings, Users and permissions. Its access then ends at once."
+    ],
+    "website": [
+      "Workbench's agents also check how fast the owner's public pages load with PageSpeed Insights and the Chrome UX Report. These calls use API keys and read public data about web pages, not anyone's Google account."
+    ]
+  }
+]

@@ -230,3 +230,16 @@ test("no project page takes a path the site or a public repository already answe
     assert.ok(!taken.has(project.slug), `/${project.slug}/ is already answered`);
   }
 });
+
+// A privacy policy lives at /<project>/privacy/, beside its project's own page (#113), so the
+// project must exist and have that page, or the policy would sit under a path that leads nowhere.
+test("every privacy policy belongs to a project with its own page", async () => {
+  const policies = await read("privacy");
+  const slugs = policies.map((policy) => policy.project);
+  assert.equal(new Set(slugs).size, slugs.length, `duplicate policies in ${slugs.join(", ")}`);
+  for (const slug of slugs) {
+    const project = projects.find((candidate) => candidate.slug === slug);
+    assert.ok(project, `db/privacy.json names ${slug}, which is not a project`);
+    assert.ok(hasPage(project), `${slug} has a privacy policy but no page of its own`);
+  }
+});

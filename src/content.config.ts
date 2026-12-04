@@ -205,6 +205,38 @@ const copy = defineCollection({
       description: z.string(),
       listHeading: z.string(),
     }),
+    /** The privacy policy pages (#113); `{name}` is the project's name, `{date}` the last update. */
+    privacy: z.object({
+      title: z.string(),
+      documentTitle: z.string(),
+      description: z.string(),
+      updated: z.string(),
+      projectLink: z.string(),
+      scopesLabel: z.string(),
+      headings: z.object({
+        whatItDoes: z.string(),
+        data: z.string(),
+        storage: z.string(),
+        sharing: z.string(),
+        removal: z.string(),
+        limitedUse: z.string(),
+        website: z.string(),
+        contact: z.string(),
+        changes: z.string(),
+      }),
+      revokeLink: z.object({ label: z.string(), url: z.url() }),
+      /** Google's suggested Limited Use sentence, cut around the policy's link. */
+      limitedUse: z.object({
+        before: z.string(),
+        link: z.string(),
+        url: z.url(),
+        after: z.string(),
+      }),
+      website: z.array(z.string()).min(1),
+      contact: z.string(),
+      changes: z.string(),
+      historyLink: z.string(),
+    }),
     notFound: z.object({
       title: z.string(),
       /** The tab and search title; the visible heading above keeps its own voice. */
@@ -358,4 +390,30 @@ const earlier = defineCollection({
     ),
 });
 
-export const collections = { site, person, links, copy, projects, earlier };
+/**
+ * The privacy policy of a project's Google OAuth app, at /<project>/privacy/ (#113): what it reads,
+ * with the exact scopes, where it is kept, who receives it and how to remove it. The headings, the
+ * Limited Use sentence, the website, contact and changes text are shared, in `copy.privacy`.
+ */
+const privacy = defineCollection({
+  loader: listFromDb("privacy", "project"),
+  schema: z.object({
+    /** The slug of a project with a page of its own (tests/db.test.mjs). */
+    project: z.string(),
+    order: z.number().int(),
+    updated: z.iso.date(),
+    /** One sentence on the project page: why the app asks for Google data. */
+    why: z.string(),
+    whatItDoes: z.array(z.string()).min(1),
+    services: z
+      .array(z.object({ name: z.string(), scopes: z.array(z.string()).min(1), use: z.string() }))
+      .min(1),
+    storage: z.array(z.string()).min(1),
+    sharing: z.array(z.string()).min(1),
+    removal: z.array(z.string()).min(1),
+    /** Paragraphs added to the shared website text, such as API keys on public data. */
+    website: z.array(z.string()),
+  }),
+});
+
+export const collections = { site, person, links, copy, projects, earlier, privacy };

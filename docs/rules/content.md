@@ -14,7 +14,7 @@ Where the site's words and data live, and how they are checked. Moved from `docs
 
 ## CNT-1: The db folder is the only content
 
-Every word a visitor reads, interface copy included, must come from `db/`: `site.json`, `person.json`, `links.json`, `projects.json`, and `copy.json` with every label, heading and template string, its placeholders such as `{givenName}` filled by `fill()` in `src/lib/copy.ts`; a string typed into a component is a defect, and the one exception is `astro.config.ts`, which imports `db/projects.json` and `db/site.json` directly because the config runs before collections exist.
+Every word a visitor reads, interface copy included, must come from `db/`: `site.json`, `person.json`, `links.json`, `projects.json`, `privacy.json` (the privacy policies of the projects' Google OAuth apps, [#113](https://github.com/martonpaulo/martonpaulo.github.io/issues/113)), and `copy.json` with every label, heading and template string, its placeholders such as `{givenName}` filled by `fill()` in `src/lib/copy.ts`; a string typed into a component is a defect, and the one exception is `astro.config.ts`, which imports `db/projects.json` and `db/site.json` directly because the config runs before collections exist.
 
 - status: implemented
 - guard: review

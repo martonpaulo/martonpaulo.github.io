@@ -1,0 +1,103 @@
+---
+import "../../styles/pages/privacy.scss";
+
+import Hero from "../../components/Hero.astro";
+import Base from "../../layouts/Base.astro";
+import { fill } from "../../lib/copy";
+import { getCopy, getLinks, getPrivacy, getProjects, getSite } from "../../lib/db";
+import { fullDate, privacyHistory } from "../../lib/privacy";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return (await getPrivacy()).map((policy) => {
+    const project = projects.find((candidate) => candidate.slug === policy.project);
+    if (!project) throw new Error(`db/privacy.json: no project ${policy.project}`);
+    return { params: { slug: project.slug }, props: { policy, name: project.name } };
+  });
+}
+
+const { policy, name } = Astro.props;
+const site = await getSite();
+const copy = (await getCopy()).privacy;
+const email = (await getLinks()).find((link) => link.id === "email");
+if (!email) throw new Error("db/links.json: no email link");
+const headings = copy.headings;
+const website = [...copy.website, ...policy.website];
+---
+
+<Base title={fill(copy.documentTitle, { name })} description={fill(copy.description, { name })}>
+  <Hero
+    eyebrow={name}
+    title={copy.title}
+    lede={fill(copy.updated, { date: fullDate(policy.updated, site.locale) })}
+  />
+
+  <div class="privacy measure">
+    <section class="privacy__section" aria-labelledby="what-it-does">
+      <h2 id="what-it-does" class="privacy__heading">{headings.whatItDoes}</h2>
+      {policy.whatItDoes.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    <section class="privacy__section" aria-labelledby="data">
+      <h2 id="data" class="privacy__heading">{headings.data}</h2>
+      {
+        policy.services.map((service) => (
+          <div class="privacy__service">
+            <h3 class="privacy__service-name">{service.name}</h3>
+            <p>{service.use}</p>
+            <p class="privacy__scopes">
+              <span class="muted">{copy.scopesLabel}</span>{" "}
+              {service.scopes.map((scope, index) => (
+                <>
+                  {index > 0 && ", "}
+                  <code>{scope}</code>
+                </>
+              ))}
+            </p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="privacy__section" aria-labelledby="storage">
+      <h2 id="storage" class="privacy__heading">{headings.storage}</h2>
+      {policy.storage.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    <section class="privacy__section" aria-labelledby="sharing">
+      <h2 id="sharing" class="privacy__heading">{headings.sharing}</h2>
+      {policy.sharing.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    <section class="privacy__section" aria-labelledby="removal">
+      <h2 id="removal" class="privacy__heading">{headings.removal}</h2>
+      {policy.removal.map((paragraph) => <p>{paragraph}</p>)}
+      <p><a href={copy.revokeLink.url}>{copy.revokeLink.label}</a></p>
+    </section>
+
+    <section class="privacy__section" aria-labelledby="limited-use">
+      <h2 id="limited-use" class="privacy__heading">{headings.limitedUse}</h2>
+      <p>
+        {fill(copy.limitedUse.before, { name })}<a href={copy.limitedUse.url}
+          >{copy.limitedUse.link}</a
+        >{copy.limitedUse.after}
+      </p>
+    </section>
+
+    <section class="privacy__section" aria-labelledby="website">
+      <h2 id="website" class="privacy__heading">{headings.website}</h2>
+      {website.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    <section class="privacy__section" aria-labelledby="contact">
+      <h2 id="contact" class="privacy__heading">{headings.contact}</h2>
+      <p>{copy.contact} <a href={email.url}>{email.handle}</a></p>
+    </section>
+
+    <section class="privacy__section" aria-labelledby="changes">
+      <h2 id="changes" class="privacy__heading">{headings.changes}</h2>
+      <p>{fill(copy.changes, { name })}</p>
+      <p><a href={privacyHistory(site.repository)}>{copy.historyLink}</a></p>
+    </section>
+  </div>
+</Base>

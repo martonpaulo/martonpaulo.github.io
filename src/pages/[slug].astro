@@ -8,7 +8,8 @@ import DefinitionList from "../components/DefinitionList.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import KindLabels from "../components/KindLabels.astro";
 import Base from "../layouts/Base.astro";
-import { byYear, getCopy, getProjects, getSite } from "../lib/db";
+import { byYear, getCopy, getPrivacyOf, getProjects, getSite } from "../lib/db";
+import { privacyPath } from "../lib/privacy";
 import {
   heroImageSizes,
   heroImageWidths,
@@ -46,6 +47,9 @@ export async function getStaticPaths() {
 const { project, newer, older } = Astro.props;
 const site = await getSite();
 const copy = (await getCopy()).project;
+const privacyCopy = (await getCopy()).privacy;
+// A project whose app signs in to Google says why, and links its privacy policy (#113).
+const privacy = await getPrivacyOf(project.slug);
 const labels = kindLabels(project, (await getCopy()).kinds);
 const links = projectLinks(project, copy);
 const description = projectDescription(project, copy, site.name);
@@ -130,7 +134,16 @@ const art = project.image ?? { src: projectIcon(project.slug), alt: "", fit: "co
     }
 
     <div class="project__body">
-      <p class="measure">{project.description}</p>
+      <div>
+        <p class="measure">{project.description}</p>
+        {
+          privacy && (
+            <p class="measure">
+              {privacy.why} <a href={privacyPath(project)}>{privacyCopy.projectLink}</a>
+            </p>
+          )
+        }
+      </div>
       <DefinitionList rows={projectMetaRows(project, copy)} />
     </div>
   </article>
