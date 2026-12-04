@@ -527,7 +527,7 @@
     "slug": "panoram",
     "name": "Panoram",
     "tagline": "Chats, email threads and to-do lists from many services in one native macOS window.",
-    "description": "A native macOS app that shows WhatsApp, Telegram, Instagram, LinkedIn, Microsoft Teams and other chats beside Gmail threads and Todoist lists. A Matrix service on the Mac reads each network and keeps the messages in an encrypted local store. Support for more providers and hosts is planned.",
+    "description": "A native macOS app that shows WhatsApp, Telegram, Instagram, LinkedIn and other chats beside Gmail threads and Todoist lists. A Matrix service on the Mac reads each network and keeps the messages in an encrypted local store. Support for more providers and hosts is planned.",
     "year": 2026,
     "stack": ["Swift", "Go", "Matrix"],
     "tags": ["macos", "messaging", "local-first"],
