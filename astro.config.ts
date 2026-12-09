@@ -47,6 +47,8 @@ const RENAMED: Record<string, string> = {
   "country-badge-generator": "country-badge",
   "todo-print-editor": "todo-print",
   "atlas-tint": "atlastint",
+  // The page took the product identifier (martonpaulo/workbench#2721, owner, 2026-12-09).
+  "dele-diario": "delediario",
 };
 const targetOf = (slug: string) => {
   const project = projects.find((candidate) => candidate.slug === (RENAMED[slug] ?? slug));
@@ -74,6 +76,7 @@ export default defineConfig({
     "/p/country-badge-generator/": "/p/country-badge/",
     "/p/todo-print-editor/": "/p/todo-print/",
     "/p/atlas-tint/": "/p/atlastint/",
+    "/dele-diario/": "/delediario/",
     ...projectRedirects,
     ...kindRedirects,
     ...subjectRedirects,

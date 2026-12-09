@@ -37,7 +37,7 @@ const OWNER_CURRENT = [
   "atlastint",
   "batuque",
   "country-badge",
-  "dele-diario",
+  "delediario",
   "ink-tools",
   "leve",
   "lights",
