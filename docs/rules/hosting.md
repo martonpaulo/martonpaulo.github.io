@@ -16,6 +16,7 @@ How the site reaches visitors, and the GitHub settings that look wrong but are s
 - [HST-9: Dependabot proposes updates](#hst-9-dependabot-proposes-updates)
 - [HST-10: Main has no branch protection](#hst-10-main-has-no-branch-protection)
 - [HST-11: Every crawler may read the site](#hst-11-every-crawler-may-read-the-site)
+- [HST-12: security.txt names where to report a problem](#hst-12-securitytxt-names-where-to-report-a-problem)
 
 ## HST-1: GitHub Pages serves the canonical URL
 
@@ -115,3 +116,12 @@ The repository `homepage` is `https://martonpaulo.com` while the Pages API's `ht
 - guard: test
 - paths: `public/robots.txt`, `tests/robots.test.mjs`
 - decision: [#105](https://github.com/martonpaulo/martonpaulo.github.io/issues/105)
+
+## HST-12: security.txt names where to report a problem
+
+`/.well-known/security.txt` must be generated at build by `src/pages/.well-known/security.txt.ts` from `src/lib/security.ts`, with the public contact address of `db/links.json`, `docs/security.md` as its policy and an `Expires` 180 days after the build, which the weekly Deploy keeps under RFC 9116's one year; Deploy uploads it with `include-hidden-files`, since the Pages artifact leaves dot folders out by default.
+
+- status: implemented
+- guard: test
+- paths: `src/lib/security.ts`, `src/pages/.well-known/security.txt.ts`, `tests/security-txt.test.mjs`, `.github/workflows/deploy.yml`
+- decision: [#119](https://github.com/martonpaulo/martonpaulo.github.io/issues/119)
