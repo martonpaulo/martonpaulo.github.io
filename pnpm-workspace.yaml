@@ -8,3 +8,8 @@ allowBuilds:
 # below 0.8.2; drop this entry once it ships the range itself.
 overrides:
   fflate: ^0.8.2
+  # svgo 4.1 and its css-select 6 still ask for css-what 7, which has a
+  # Dependabot advisory fixed in 8.1.0. css-select 7 already uses css-what 8.
+  # Drop both lines once svgo asks for css-what 8 itself.
+  css-select: ^7.0.0
+  css-what: ^8.1.0
