@@ -25,11 +25,11 @@ How the Projects, their cards, artwork, icons, order and Earlier work are kept. 
 
 ## PRJ-1: Every current project has its own card
 
-Every current project must have its own card, drawn in its own repository: the product's `design/social-card/social-card.html` is rendered to a 1200x630 JPEG and copied to `src/assets/cards/<slug>.jpg`, named by its slug, a project page passes it as `ogImage` (`projectShareImage()` in `src/lib/images.ts`), and every other page, and a project page whose product has no card yet, shares `SHARE_IMAGE` (`/og/site.png`); `tests/cards.test.mjs` fails when a current project has none, and `pnpm build-check` reads each project page's `og:image` and `twitter:image` (owner decision, 2026-11-26, replacing «no per-page cards» of 2026-09-11 for project pages).
+Every current project must have its own card, drawn in its own repository: the product's `design/social-card/social-card.html` is rendered to a 1200x630 JPEG and copied to `src/assets/cards/<slug>.jpg`, named by its slug, a project page passes it as `ogImage` (`projectShareImage()` in `src/lib/images.ts`), and every other page, and a project page whose product has no card yet, shares `SHARE_IMAGE` (`/og/site.png`); `tests/cards.test.mjs` fails when a current project has none, and `pnpm build-check` reads each project page's `og:image` and `twitter:image` (owner decision, 2026-11-26, replacing «no per-page cards» of 2026-09-11 for project pages). The card a project page shows links to its full-size file, with no script (`tests/pages.test.mjs`, [#122](https://github.com/martonpaulo/martonpaulo.github.io/issues/122)).
 
 - status: partial
 - guard: test
-- paths: `src/assets/cards/**`, `src/lib/images.ts`, `tests/cards.test.mjs`, `scripts/earlier-build-check.mjs`
+- paths: `src/assets/cards/**`, `src/lib/images.ts`, `tests/cards.test.mjs`, `tests/pages.test.mjs`, `scripts/earlier-build-check.mjs`
 - decision: [#63](https://github.com/martonpaulo/martonpaulo.github.io/issues/63)
 
 ## PRJ-2: The site's share image is generated

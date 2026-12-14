@@ -54,6 +54,21 @@
     width: 100%;
     height: auto;
   }
+
+  // The card links to its full-size file (#122); the figure clips the link's own ring, so the
+  // figure draws it.
+  &:has(.project__card-link:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.project__card-link {
+  display: block;
+
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 // The description, then its facts; side by side from 64 rem (#91).

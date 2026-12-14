@@ -162,10 +162,14 @@ def path_regex(pattern: str) -> re.Pattern[str]:
     return re.compile(out)
 
 
-def tracked_names(root: Path) -> list[str]:
-    """Every path Git tracks under root, or every file when root is not a work tree."""
+def tracked_names(root: Path, untracked: bool = True) -> list[str]:
+    """Every path Git tracks under root and, unless a `--staged` check reads only what a commit holds, every
+    untracked file it does not ignore, so a new page counts before it is staged (#2828); every file when root
+    is not a work tree."""
+    others = ["--others", "--exclude-standard"] if untracked else []
     try:
-        listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=False)
+        listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", *others],
+                                capture_output=True, check=False)
     except OSError:
         listed = None
     if listed is not None and listed.returncode == 0:
@@ -361,10 +365,10 @@ def parse_vocabulary(text: str) -> tuple[list[Term], list[str]]:
     return terms, problems
 
 
-def load(root: Path) -> Repository:
+def load(root: Path, untracked: bool = True) -> Repository:
     if not (root / RULES_DIR).is_dir():
         raise UsageError(f"no {RULES_DIR}/ under {root}")
-    repository = Repository(root, tracked_names(root))
+    repository = Repository(root, tracked_names(root, untracked))
     vocabulary = read(root / VOCABULARY)
     if vocabulary is not None:
         repository.terms, repository.problems = parse_vocabulary(vocabulary)
@@ -619,7 +623,7 @@ def check_staged(root: Path) -> list[str]:
 
 
 def run_check(root: Path, staged: bool, issue_texts: list[str]) -> int:
-    repository = load(root)
+    repository = load(root, untracked=not staged)
     problems = [
         *repository.problems,
         *check_rules(repository),

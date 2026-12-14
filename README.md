@@ -104,12 +104,16 @@ TypeScript stays on major 6 until `astro check` supports 7.
 | `pnpm build`    | The whole site, sitemap, redirects and share images into `dist/`                                                         |
 | `pnpm validate` | All of the above, in that order                                                                                          |
 
-`Validate` runs the cheap checks — `check`, `lint`, `test` — on every push and pull request,
-because linting and formatting read files the site never serves. `Deploy` waits for `Validate` to
-succeed on `main` and never repeats those checks; it builds, uploads the Pages artifact and
-deploys, on every successful run. A monthly scheduled run goes straight to `Deploy`, because two
-facts on the site age without a commit: the years worked in the bio, counted from `careerStart` in
-`db/person.json`, and the year in the footer.
+Two workflows run on GitHub:
+
+- **Validate** runs the cheap checks (check, lint and test) on every push and pull request,
+  because linting and formatting read files the site never serves.
+- **Deploy** waits for Validate to succeed on `main` and never repeats those checks; it builds,
+  uploads the Pages artifact and deploys, on every successful run.
+
+A monthly scheduled run goes straight to Deploy, because two facts on the site age without a
+commit: the years worked in the bio, counted from `careerStart` in `db/person.json`, and the year
+in the footer.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the rest: how to report a bug, and the branch and commit
 conventions.
@@ -133,8 +137,7 @@ origin, and makes no request to a third party from the visitor's browser.
 - The custom domain is registered at Hostinger and its DNS is served by Cloudflare, both managed
   outside this repository. The record is DNS-only, so GitHub Pages serves the site with its own
   certificate. GitHub Pages sends no custom header: the content security and referrer policies are
-  `meta` tags, and HSTS, `X-Content-Type-Options` and `X-Frame-Options` are not sent
-  (`docs/rules/hosting.md`).
+  `meta` tags, and the HSTS, content-type and frame headers are not sent (`docs/rules/hosting.md`).
 
 <br />
 

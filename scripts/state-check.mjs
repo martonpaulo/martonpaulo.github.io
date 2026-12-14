@@ -66,6 +66,8 @@ const FAMILIES = [
   { name: "icon-button", selector: ".nav__home", label: "svg", min: AA_ICON, current: true },
   { name: "card", selector: ".project-card", label: ".project-card__title" },
   { name: "image-link", selector: ".project-row__icon-link", label: "none", focusable: false },
+  // A project page's card opens its full-size file (#122): a picture, no label of its own.
+  { name: "card-link", selector: ".project__card-link", label: "none" },
   { name: "text-link", selector: "a[href]" },
 ];
 /** How much of a control's markup a failure quotes. */

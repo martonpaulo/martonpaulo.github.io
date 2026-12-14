@@ -21,6 +21,7 @@
 ## Reference
 
 - [Design](design-system.md)
+- [Storage](storage.md)
 
 ## Decision
 

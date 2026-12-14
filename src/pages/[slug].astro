@@ -107,14 +107,17 @@ const art = project.image ?? { src: projectIcon(project.slug), alt: "", fit: "co
     {
       card ? (
         <figure class="project__card">
-          <Image
-            src={card}
-            alt={project.cardAlt ?? project.tagline}
-            widths={heroImageWidths}
-            sizes={heroImageSizes}
-            quality={imageQuality}
-            loading="eager"
-          />
+          {/* The card opens at full size, with no script (#122). */}
+          <a href={card.src} class="project__card-link">
+            <Image
+              src={card}
+              alt={project.cardAlt ?? project.tagline}
+              widths={heroImageWidths}
+              sizes={heroImageSizes}
+              quality={imageQuality}
+              loading="eager"
+            />
+          </a>
         </figure>
       ) : (
         <figure

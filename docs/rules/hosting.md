@@ -14,7 +14,7 @@ How the site reaches visitors, and the GitHub settings that look wrong but are s
 - [HST-7: Scan audits the lockfile weekly](#hst-7-scan-audits-the-lockfile-weekly)
 - [HST-8: The homepage value is settled](#hst-8-the-homepage-value-is-settled)
 - [HST-9: Dependabot proposes updates](#hst-9-dependabot-proposes-updates)
-- [HST-10: Main has no branch protection](#hst-10-main-has-no-branch-protection)
+- [HST-10: Main has one ruleset that blocks deletion and force pushes](#hst-10-main-has-one-ruleset-that-blocks-deletion-and-force-pushes)
 - [HST-11: Every crawler may read the site](#hst-11-every-crawler-may-read-the-site)
 - [HST-12: security.txt names where to report a problem](#hst-12-securitytxt-names-where-to-report-a-problem)
 
@@ -99,14 +99,14 @@ The repository `homepage` is `https://martonpaulo.com` while the Pages API's `ht
 - paths: `.github/dependabot.yml`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
 
-## HST-10: Main has no branch protection
+## HST-10: Main has one ruleset that blocks deletion and force pushes
 
-`main` must have no branch protection and no ruleset: the branch policy commits and pushes directly to `main`, and a required status check would refuse every such push, so `pnpm validate` runs before each push and `Validate` runs again on `main`, while secret scanning and push protection are enabled (read back 2026-11-26).
+`main` must have exactly one ruleset, `protect-default-branch`, which blocks deleting the branch and force pushes and nothing else: the branch policy commits and pushes directly to `main`, and a required status check or pull request rule would refuse every such push, so `pnpm validate` runs before each push and `Validate` runs again on `main`, while secret scanning and push protection are enabled (read back 2026-12-14, [#122](https://github.com/martonpaulo/martonpaulo.github.io/issues/122)).
 
 - status: implemented
 - guard: review
 - paths: `.github/workflows/validate.yml`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- decision: [#122](https://github.com/martonpaulo/martonpaulo.github.io/issues/122)
 
 ## HST-11: Every crawler may read the site
 
