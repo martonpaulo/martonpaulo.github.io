@@ -46,29 +46,20 @@
    width the page gives it. */
 .project__card {
   margin: 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
 
   img {
     display: block;
     width: 100%;
     height: auto;
   }
-
-  // The card links to its full-size file (#122); the figure clips the link's own ring, so the
-  // figure draws it.
-  &:has(.project__card-link:focus-visible) {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-  }
 }
 
+// The card links to its full-size file (#122). The link clips the picture to the radius, so its
+// own focus ring, drawn outside it, stays whole.
 .project__card-link {
   display: block;
-
-  &:focus-visible {
-    outline: none;
-  }
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 // The description, then its facts; side by side from 64 rem (#91).
