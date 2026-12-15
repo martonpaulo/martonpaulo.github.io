@@ -1,6 +1,8 @@
 // The GitHub figures a project row shows beside its kinds and year (#71). No runtime imports, so
 // `node --test` loads this file directly.
 
+// Owner of both thresholds below: Workbench's `bench-project-standards`,
+// `references/landing-pages.md`, section "Counts written at deploy time". Change them there first.
 /** A project shows its star count from this many recorded stars (owner decision, #71). */
 export const STARS_SHOWN_FROM = 10;
 /** A project shows its download count from this many recorded downloads (owner decision, #71). */
