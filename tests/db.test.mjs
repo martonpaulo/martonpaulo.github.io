@@ -41,6 +41,7 @@ const OWNER_CURRENT = [
   "ink-tools",
   "leve",
   "lights",
+  "macdatepicker",
   "meantime",
   "moon-uniform",
   "panoram",

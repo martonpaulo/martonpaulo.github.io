@@ -574,5 +574,42 @@
       "recentCommits": 3016,
       "at": "2026-11-26"
     }
+  },
+  {
+    "slug": "macdatepicker",
+    "name": "MacDatePicker",
+    "tagline": "A drop-in date picker for macOS with the month grid of the iOS calendar.",
+    "description": "The same parameters and behaviour as the native date picker of macOS, with a larger month grid in the look of the iOS calendar. It works in SwiftUI and AppKit, has no dependencies, and takes every word from the user's locale and calendar.",
+    "year": 2026,
+    "stack": ["Swift", "SwiftUI", "AppKit"],
+    "tags": ["developer-tools", "swift-package"],
+    "links": {
+      "source": "https://github.com/martonpaulo/MacDatePicker",
+      "package": "https://swiftpackageindex.com/martonpaulo/MacDatePicker"
+    },
+    "status": "active",
+    "tile": "sky",
+    "image": {
+      "src": "../src/assets/projects/macdatepicker.png",
+      "alt": "The native graphical date picker of macOS with its small month, beside MacDatePicker showing the same date in a larger month grid with the selected day in a filled circle",
+      "fit": "object"
+    },
+    "kinds": ["library"],
+    "subject": "productivity",
+    "cardAlt": "The native macOS date picker and MacDatePicker side by side, showing the same month of December 2026.",
+    "gradient": "linear-gradient(135deg,#162540 0%,#355e96 100%)",
+    "ink": "light",
+    "repo": "martonpaulo/MacDatePicker",
+    "metrics": {
+      "stars": 0,
+      "forks": 0,
+      "downloads": 0,
+      "release": false,
+      "public": true,
+      "closedIssues": 111,
+      "commits": 491,
+      "recentCommits": 491,
+      "at": "2026-12-15"
+    }
   }
 ]
