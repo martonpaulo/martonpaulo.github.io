@@ -18,7 +18,8 @@
 //
 // When neither source can be read (a cloud session whose access reaches neither the private
 // repository nor martonpaulo.com), the check says so and exits 0, since the environment, not the
-// change, is at fault (#72). With CI set, that case fails: CI and the Mac always run it in full.
+// change, is at fault (#72). On GitHub Actions (GITHUB_ACTIONS set) that case fails: CI and the
+// Mac always run it in full. Plain CI is not enough, as a cloud gate sets it too (#118).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -119,7 +120,7 @@ async function source() {
 const { folders, present, unread, problems } = await source();
 if (!folders && present.size === 0 && unread.size === earlier.length) {
   for (const line of problems.sort()) say(line);
-  if (process.env.CI) {
+  if (process.env.GITHUB_ACTIONS) {
     console.error(
       "cannot read either source here: neither the archive repository nor the live site",
     );

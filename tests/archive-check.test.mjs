@@ -187,7 +187,7 @@ const refusedClone = {
 
 test("neither source readable: skipped outside CI, told apart from an empty archive", async () => {
   const env = { ...unreachable, ...refusedClone };
-  delete env.CI;
+  delete env.GITHUB_ACTIONS;
   const result = await runLive(() => 403, { args: [], env });
   assert.equal(result.status, 0, result.stdout);
   assert.match(result.stdout, /archive check SKIPPED: cannot read either source/);
@@ -195,9 +195,18 @@ test("neither source readable: skipped outside CI, told apart from an empty arch
 });
 
 test("neither source readable: fails in CI", async () => {
-  const env = { ...unreachable, ...refusedClone, CI: "true" };
+  const env = { ...unreachable, ...refusedClone, GITHUB_ACTIONS: "true" };
   const result = await runLive(() => 403, { args: [], env });
   assert.equal(result.status, 1);
+});
+
+// A cloud gate sets CI=true but is not GitHub Actions, and reaches neither source (#118).
+test("neither source readable: skipped in a cloud gate that sets CI", async () => {
+  const env = { ...unreachable, ...refusedClone, CI: "true" };
+  delete env.GITHUB_ACTIONS;
+  const result = await runLive(() => 403, { args: [], env });
+  assert.equal(result.status, 0, result.stdout);
+  assert.match(result.stdout, /archive check SKIPPED/);
 });
 
 // Off the proxy no Cloudflare rule redirects a missing folder, so a redirect is no longer the
