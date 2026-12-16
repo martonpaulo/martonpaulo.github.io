@@ -615,7 +615,7 @@
   {
     "slug": "croqui",
     "name": "Croqui",
-    "tagline": "A design partner inside Claude Code, for people who design and people who code.",
+    "tagline": "A design partner inside Claude, for people who design and people who code.",
     "description": "Say what you need in plain words. Croqui interviews you, compares options, makes a prototype you can click, reviews screens, draws in several illustration styles and learns your taste in a notebook that belongs to you. It is a free plugin made of short guides, and Claude opens only the ones a request needs.",
     "year": 2026,
     "stack": ["Claude Code", "JavaScript"],
@@ -633,7 +633,7 @@
     },
     "kinds": ["library"],
     "subject": "design",
-    "cardAlt": "The words Free for Claude Code, Croqui, A design partner inside Claude Code, beside three options for a screen, with the best one marked, and a robot with a notebook.",
+    "cardAlt": "The words Free for Claude, Croqui, A design partner inside Claude, beside three options for a screen, with the best one marked, and a robot with a notebook.",
     "gradient": "linear-gradient(135deg,#a82a2c 0%,#c23a35 42%,#dd5a48 72%,#f58a6c 100%)",
     "ink": "light",
     "repo": "martonpaulo/croqui",
