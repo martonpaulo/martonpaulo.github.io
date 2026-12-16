@@ -76,11 +76,22 @@ $live: ':not([aria-current], [aria-disabled="true"], :disabled)';
   }
 }
 
-/// The ↗ after an external link: its own box, which the link's underline never reaches (#67).
-/// An inline-block is an atomic inline, so a decoration its parent draws stops at its edge.
+/// The symbol after an external link, a box with an arrow leaving it, as the shared site library
+/// draws it, in the padding of an inline box the link's underline never reaches (#67). A zero-width
+/// joiner keeps it with the label's last word, so it never wraps alone.
+$external-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9'/%3E%3C/svg%3E");
+
 @mixin external-arrow {
-  display: inline-block;
-  text-decoration: none;
+  flex: none;
+  padding-inline-start: 0.85em;
+  background: currentColor;
+  mask: $external-arrow right center / 0.85em no-repeat;
+  // Not none: forced colours would keep the author's colour on the system's background.
+  forced-color-adjust: preserve-parent-color;
+
+  &::before {
+    content: "\200d";
+  }
 }
 
 /// A card: under the pointer its shadow deepens, and it presses back; it does not grow (#51).

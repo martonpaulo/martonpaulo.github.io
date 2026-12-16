@@ -82,14 +82,10 @@ const linkAttributes = item.external
         {
           item.href ? (
             <a href={item.href} {...linkAttributes}>
-              <span class="project-row__name">{item.name}</span>
-              {item.external && (
-                <>
-                  <span class="project-row__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </>
-              )}
+              <span class="project-row__name">
+                {item.name}
+                {item.external && <span class="project-row__arrow" aria-hidden="true" />}
+              </span>
             </a>
           ) : (
             <span class="project-row__unlinked">

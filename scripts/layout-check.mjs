@@ -4,7 +4,7 @@
 //   the long one shows a scrollbar and the page's width changes with it;
 // - the tab row's or the list's top differs between the Projects tabs at 390, 768, 1024, 1280 or
 //   1920 px, which happens when one tab's text above them wraps to more lines than another's (#54);
-// - the underline of a hovered link reaches its external-link arrow (↗), which is never
+// - the underline of a hovered link reaches its external-link symbol, which is never
 //   underlined (#67): the arrow's box is drawn with the arrow's own ink hidden, once as it is and
 //   once with every underline turned off, and the two must match;
 // - a project row's year is not centred on its name's line at 1024 or 1280 px (#97);
@@ -60,8 +60,8 @@ const TOLERANCE = 0.5;
 
 /** The pages with external links whose arrow must never be underlined (#67). */
 const ARROW_PAGES = ["/", "/projects/"];
-/** The arrow after an external link's name: a hidden glyph inside the link. */
-const ARROW = 'a [aria-hidden="true"]';
+/** The symbol after an external link's name: a hidden, drawn box inside the link. */
+const ARROW = 'a [class$="__arrow"]';
 /** Pixels below the arrow's box that an underline offset can reach. */
 const UNDERLINE_REACH = 6;
 /**
@@ -328,7 +328,7 @@ try {
   let arrows = 0;
   for (const path of ARROW_PAGES) {
     await openBuilt(arrowPage, origin, path);
-    const marks = arrowPage.locator(ARROW, { hasText: "↗" });
+    const marks = arrowPage.locator(ARROW);
     for (let index = 0; index < (await marks.count()); index += 1) {
       const arrow = marks.nth(index);
       const link = arrow.locator("xpath=ancestor::a[1]");

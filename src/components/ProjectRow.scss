@@ -87,7 +87,7 @@
   font-size: var(--text-sm);
 }
 
-// Only the name is underlined: the link is a flex box, whose underline would reach the arrow (#67).
+// The name is underlined, never the symbol, which sits in its own box's padding after the last word (#67).
 .project-row__title a:hover .project-row__name {
   text-decoration: underline;
 }
