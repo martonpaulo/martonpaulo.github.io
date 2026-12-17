@@ -34,6 +34,7 @@
 - [Visual proposals, 2026-12-01](proposals/2026-12-01-visual-proposals.md)
 - [Portfolio references: baseline, Mobbin, sixteen portfolios and proposals](research/2026-12-01-portfolio-references.md)
 - [Recruiters, search and AI agents: how martonpaulo.com is found and judged](research/2026-12-01-recruiters-search-agents.md)
+- [What the redesign measured and found](research/2026-12-17-redesign-findings.md)
 
 ## Undeclared
 
