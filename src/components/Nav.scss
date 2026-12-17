@@ -47,8 +47,10 @@
     display: none;
   }
 
-  // Four words and the mark fit a 320 px screen, the narrowest this page supports.
+  // Four words and the mark fit a 320 px screen, the narrowest this page supports, and the 305 px
+  // that is left of it when a window shows a 15 px scrollbar (#130).
   .nav-link {
+    padding: 0 clamp(0.125rem, 1.2vw, 0.875rem);
     font-size: clamp(0.875rem, 4.2vw, var(--text-base));
   }
 }
