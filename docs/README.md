@@ -21,6 +21,7 @@
 ## Reference
 
 - [Design](design-system.md)
+- [The redesign of December 2026](design/redesign.md)
 - [Storage](storage.md)
 
 ## Decision

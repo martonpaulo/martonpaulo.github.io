@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="design/social-card/social-card.jpg" width="100%" alt="Marton Paulo, senior full-stack developer and vibe coder: the share card, with every product's icon on a wall in perspective">
+<img src="design/social-card/social-card.jpg" width="100%" alt="The share image of martonpaulo.com: I build the whole product, his name and role, and the window switcher of WindowHop">
 
 # Portfolio
 
@@ -18,9 +18,9 @@ comes from **a few JSON files in `db/`**, validated against a schema at build ti
 project is editing data rather than writing markup.
 
 It is built with [Astro](https://astro.build) and published to GitHub Pages when a build input
-changes on `main`. There is **no backend, no database and no cookie**; it ships **no client-side
-JavaScript**: pages change through the browser's own view transitions. Share
-images are rendered once per build with satori and resvg.
+changes on `main`. There is **no backend, no database and no cookie**. Every word is in the HTML;
+the only scripts are the **small versions of the products** a visitor can try, each loaded on its own
+page. The share image is rendered once per build with satori and resvg.
 
 ---
 
@@ -47,17 +47,17 @@ TypeScript stays on major 6 until `astro check` supports 7.
 
 ## 🛠 Commands
 
-| Command             | What it does                                                                                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm validate`     | Runs the full gate before a commit: `check`, `lint`, `test`, the archive and kinds checks, `build`, then the build, text-width, layout and state checks over `dist/`. |
-| `pnpm dev`          | Starts the Astro dev server at `http://localhost:4321`.                                                                                                               |
-| `pnpm build`        | Builds the whole site, sitemap, redirects and share images into `dist/`.                                                                                              |
-| `pnpm preview`      | Serves the built `dist/` locally.                                                                                                                                     |
-| `pnpm check`        | Checks types, and every file in `db/` against its schema.                                                                                                             |
-| `pnpm lint`         | Runs ESLint, then Prettier in check mode.                                                                                                                             |
-| `pnpm format`       | Rewrites every file with Prettier.                                                                                                                                    |
-| `pnpm test`         | Runs Node's test runner over `tests/`, covering invariants the schema cannot express.                                                                                 |
-| `pnpm share-ground` | Re-renders the share image's ground after a product or icon changes.                                                                                                  |
+| Command         | What it does                                                                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm validate` | Runs the full gate before a commit: `check`, `lint`, `test`, the archive and kinds checks, `build`, then the build, text-width, layout, small-version and state checks over `dist/`. |
+| `pnpm dev`      | Starts the Astro dev server at `http://localhost:4321`.                                                                                                                              |
+| `pnpm build`    | Builds the whole site, sitemap, redirects and share images into `dist/`.                                                                                                             |
+| `pnpm preview`  | Serves the built `dist/` locally.                                                                                                                                                    |
+| `pnpm check`    | Checks types, and every file in `db/` against its schema.                                                                                                                            |
+| `pnpm lint`     | Runs ESLint, then Prettier in check mode.                                                                                                                                            |
+| `pnpm format`   | Rewrites every file with Prettier.                                                                                                                                                   |
+| `pnpm test`     | Runs Node's test runner over `tests/`, covering invariants the schema cannot express.                                                                                                |
+| `pnpm card-art` | Draws the projects' pictures again from their social cards.                                                                                                                          |
 
 ---
 
@@ -65,15 +65,16 @@ TypeScript stays on major 6 until `astro check` supports 7.
 
 ## I want to…
 
-| I want to…                                 | Do this                                                                                                                                                                                                  |
-| :----------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add or edit a project, the bio, a link     | Edit `db/projects.json`, `db/person.json` or `db/links.json`; labels live in `db/copy.json`. The shape is enforced by `src/content.config.ts`; a wrong value fails the build.                            |
-| Put a project on the home page             | The home page shows the six current projects with the highest score (`docs/rules/projects.md`, PRJ-7). Refresh its figures with `GH_TOKEN=… node scripts/metrics.mjs`; each of the six needs an `image`. |
-| Change the order of projects within a year | Reorder them in `db/projects.json`; the site keeps the file's order.                                                                                                                                     |
-| Give a project a short link                | Every project with a `live` URL already answers at `/p/<slug>/`.                                                                                                                                         |
-| Change a colour, font or spacing           | Read `docs/design-system.md`, then change the token in `src/styles/tokens.scss`.                                                                                                                         |
-| Run everything CI runs                     | `pnpm validate`                                                                                                                                                                                          |
-| Check the share images                     | `pnpm build`, then look in `dist/og/`.                                                                                                                                                                   |
+| I want to…                             | Do this                                                                                                                                                                                           |
+| :------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Add or edit a project, the bio, a link | Edit `db/projects.json`, `db/person.json` or `db/links.json`; labels live in `db/copy.json`. The shape is enforced by `src/content.config.ts`; a wrong value fails the build.                     |
+| Put a project on the home page         | Name its slug in `home.cards` or `home.more` of `db/copy.json`.                                                                                                                                   |
+| Add a project                          | Add it to `db/projects.json` with its `page`, its picture in `src/assets/art/`, its card in `src/assets/cards/`, and its small version in `src/demos/` with a check in `scripts/demos-check.mjs`. |
+| Count the numbers again                | `GH_TOKEN=… node scripts/metrics.mjs` writes `db/figures.json` and each project's `metrics`.                                                                                                      |
+| Give a project a short link            | Every project with a `live` URL already answers at `/p/<slug>/`.                                                                                                                                  |
+| Change a colour, font or spacing       | Read `docs/design-system.md`, then change the token in `src/styles/tokens.scss`.                                                                                                                  |
+| Run everything CI runs                 | `pnpm validate`                                                                                                                                                                                   |
+| Check the share images                 | `pnpm build`, then look in `dist/og/`.                                                                                                                                                            |
 
 <br />
 
@@ -87,22 +88,23 @@ TypeScript stays on major 6 until `astro check` supports 7.
 | `src/layouts/Base.astro`   | The `<head>`: title, description, canonical, Open Graph, JSON-LD, fonts                                                                     |
 | `src/components/`          | One `.astro` (markup) beside one `.scss` (style) per component                                                                              |
 | `src/styles/`              | Tokens, element defaults, utilities, motion, the breakpoint mixin, page styles                                                              |
-| `src/pages/`               | index, projects, a page per project and per kind, about, 404                                                                                |
+| `src/demos/`               | The small version of each product: markup, style, script                                                                                    |
+| `src/pages/`               | index, projects, ai, about, a page per project, 404                                                                                         |
 | `src/pages/og/site.png.ts` | The one share image, rendered with satori and resvg                                                                                         |
-| `src/assets/`              | Project artwork and the share image's ground                                                                                                |
+| `src/assets/`              | Each project's picture, share card and icon                                                                                                 |
 | `docs/`                    | `rules/` (the rules the code follows), `product.md` (what the site is for and will never do) and `design-system.md` (what each token means) |
 
 <br />
 
 ## Validation
 
-| Command         | Checks                                                                                                                   |
-| :-------------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `pnpm check`    | Types, and every file in `db/` against its schema                                                                        |
-| `pnpm lint`     | ESLint and Prettier                                                                                                      |
-| `pnpm test`     | Invariants the schema cannot express: unique slugs, a link per project, the owner's current list and the home page's six |
-| `pnpm build`    | The whole site, sitemap, redirects and share images into `dist/`                                                         |
-| `pnpm validate` | All of the above, in that order                                                                                          |
+| Command         | Checks                                                                                                            |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------- |
+| `pnpm check`    | Types, and every file in `db/` against its schema                                                                 |
+| `pnpm lint`     | ESLint and Prettier                                                                                               |
+| `pnpm test`     | Invariants the schema cannot express: unique slugs, a page per project, the owner's current list, readable colors |
+| `pnpm build`    | The whole site, sitemap, redirects and share images into `dist/`                                                  |
+| `pnpm validate` | All of the above, in that order                                                                                   |
 
 Two workflows run on GitHub:
 
@@ -122,7 +124,7 @@ conventions.
 
 ## Security and privacy
 
-The site is static HTML and CSS. It sets no cookies, runs no analytics, loads fonts from its own
+The site is static HTML and CSS with a few small scripts of its own. It sets no cookies, runs no analytics, loads fonts from its own
 origin, and makes no request to a third party from the visitor's browser.
 
 ---
@@ -133,7 +135,7 @@ origin, and makes no request to a third party from the visitor's browser.
 
 - Content is one JSON file by design. See `docs/product.md` for what the site will never do and
   why: no CMS, no translations, no blog, no forms.
-- Share images render once at build time in the site's dark colour scheme.
+- The share image renders once at build time.
 - The custom domain is registered at Hostinger and its DNS is served by Cloudflare, both managed
   outside this repository. The record is DNS-only, so GitHub Pages serves the site with its own
   certificate. GitHub Pages sends no custom header: the content security and referrer policies are
@@ -145,8 +147,5 @@ origin, and makes no request to a third party from the visitor's browser.
 
 [MIT](LICENSE) © 2026 Marton Paulo.
 
-Type set in [Gabarito](https://github.com/naipefoundry/gabarito) and
-[Figtree](https://github.com/erikdkennedy/figtree), both under the SIL Open Font License and loaded
-through Fontsource.
-
-The visual direction is indebted to [Seán Halpin](https://www.seanhalpin.xyz).
+Type set in Funnel Display and Funnel Sans, both under the SIL Open Font License and loaded
+through Fontsource. The other credits are in [NOTICE.md](NOTICE.md).

@@ -17,22 +17,24 @@ him through the work and its results, and every claim points to something the re
 Decide, in a few minutes, whether Marton can do the work a team needs, and reach him. Today that
 reader copes with the GitHub profile, which shows every repository with equal weight, and with
 LinkedIn, which is generic by design. Neither shows his full stack work and his AI agent work
-together. The site presents him as a Senior Full Stack Engineer and AI Developer. Each project
-says what it does and one engineering fact a reader can check; AI appears where it is the subject
-(the About page, the Workbench project, the home intro once), never as a tag on every project
-([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
+together. The site presents him as a Senior Full Stack Engineer and AI Developer: products first,
+then AI. AI appears where it is the subject (its own page, the Workbench and Croqui projects, one
+section of the home page), never as a tag on every project ([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62), [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)).
 
 ## What it does
 
-- Presents a curated list of projects, each with what it is, what it was built with, when, and
-  where to try it or read the code.
+- Asks the visitor what they need and answers with a product that works in the page.
+- Gives each project a page with a small version to try, the problem, what was built, what was
+  decided, and where the full version and the code are.
+- Shows how he works with AI agents, with the ideas a team will ask about.
 - Tells who Marton is in his own voice: bio, a short dated work history (title, employer and years
-  of each role, newest first, [#102](https://github.com/martonpaulo/martonpaulo.github.io/issues/102)), current focus, stack, languages spoken, and interests.
+  of each role, newest first, [#102](https://github.com/martonpaulo/martonpaulo.github.io/issues/102)), stack, languages with their certificates, education and recognition.
+- Says what a contract needs: from when, in which hours, from where and in which form.
 - Makes contact one action away: email, LinkedIn and GitHub from every page.
 - Is found by search engines and previews well when shared: canonical URLs, titles, descriptions,
   Open Graph and Twitter cards, sitemap, robots, and structured data for a person.
-- Loads instantly on any connection and reads well on any screen, from a phone to an ultrawide
-  monitor.
+- Loads fast on any connection and reads well on any screen, from a phone to an ultrawide monitor,
+  with every word, link and number on the page before a script runs.
 - Keeps every word of content in a handful of JSON files under `db/`, so an update is one edit and one push.
 
 ## What it will never do
@@ -48,9 +50,10 @@ says what it does and one engineering fact a reader can check; AI appears where 
 - **Collect feedback or run forms.** There is no server to receive them. Email is the channel.
 - **Set cookies or show a cookie banner.** The site sets none. Analytics, if added later, must be
   cookieless so this stays true.
-- **Show an availability badge or a CV download.** The copy argues for hiring through the work
-  and its results; an "open to work" line or a CV file goes stale and adds no proof
-  ([#62](https://github.com/martonpaulo/martonpaulo.github.io/issues/62)).
+- **Type a number by hand.** A number is counted by a script, with the day it was counted, or comes
+  from a named employer; a typed one goes stale and adds no proof.
+- **Name a client under agreement.** A client's name, figures, systems and code stay out; its industry
+  and the work done are enough.
 - **Make a claim without a source.** Every claim in the copy is backed by shipped work a reader can
   check on the site, its links, the work history on About or LinkedIn: a shipped product, a download
   count, a stack, a degree. The AI claims rest on the agent tooling he built and uses, never on
@@ -81,7 +84,7 @@ says what it does and one engineering fact a reader can check; AI appears where 
 
 ## Accepted evidence gaps
 
-- Accessibility: the markup and the `tests/` invariants are the evidence. The site runs no browser
-  automation, so no automated accessibility audit gates a change; Lighthouse is run by hand on the
-  home page and a project page, as "How you know it worked" says (recorded 2026-11-26, during the
-  baseline alignment of [#21](https://github.com/martonpaulo/martonpaulo.github.io/issues/21)).
+- Accessibility: the markup, the `tests/` invariants and `pnpm state-check`, which measures every
+  control's contrast and focus ring, are the evidence. No automated accessibility audit gates a
+  change; Lighthouse is run by hand on the home page and a project page, as "How you know it worked"
+  says (recorded 2026-11-26, during the baseline alignment of [#21](https://github.com/martonpaulo/martonpaulo.github.io/issues/21)).
