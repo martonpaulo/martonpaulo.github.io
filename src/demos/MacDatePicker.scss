@@ -32,8 +32,10 @@
   text-align: center;
 }
 
+// The script draws both calendars, so each keeps the height of its six weeks from the start.
 .picker--system {
   width: calc(137 * var(--point));
+  min-height: calc(154 * var(--point));
   padding: calc(3 * var(--point));
   border: var(--hairline) solid #d8d8dc;
   font-size: calc(11 * var(--point));
@@ -58,7 +60,7 @@
   }
 
   .is-today {
-    color: #0062d6;
+    color: #0055b8;
   }
 }
 
@@ -66,6 +68,7 @@
   --state-hover-fill: #f0f0f3;
 
   width: calc(234 * var(--point));
+  min-height: calc(269 * var(--point));
   padding: calc(12 * var(--point));
   border: 0.09375rem solid #dedee3;
   border-radius: calc(14 * var(--point));

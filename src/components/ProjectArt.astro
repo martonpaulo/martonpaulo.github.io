@@ -14,11 +14,14 @@ interface Props {
 
 const { slug, size, alt = "", eager = false } = Astro.props;
 const art = projectArt(slug);
+// With its proportion in the style, a picture limited in height takes its room before it loads.
+const style = `--art-ratio: ${art.width} / ${art.height}`;
 ---
 
 <Image
   src={art}
   alt={alt}
+  style={style}
   widths={artWidths.filter((width) => width <= art.width)}
   sizes={artSizes[size]}
   quality={imageQuality}

@@ -5,6 +5,8 @@
 // - a page's title does not start at the one left edge every page shares (#124);
 // - a page is wider than its window, from the narrowest phone to a small desktop (#43);
 // - a project's picture leaves its box: a tile on the home page, a cell of the Projects table (#124);
+// - a page moves while it loads: its pictures and scripts are held back, and what they bring must
+//   find its room already kept (#124);
 // - the underline of a hovered link reaches its external-link symbol, which is never
 //   underlined (#67): the arrow's box is drawn with the arrow's own ink hidden, once as it is and
 //   once with every underline turned off, and the two must match.
@@ -14,7 +16,7 @@
 // It drives Chrome through playwright-core (scripts/lib/browser.mjs picks the installed one), headless,
 // in a fresh profile, against a local server of the build; nothing reaches the screen.
 // The functions passed to evaluate() run in the page, where these are its globals.
-/* global document, innerHeight */
+/* global document, innerHeight, window */
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
@@ -46,6 +48,11 @@ const SHORT_PAGE = "/404.html";
 const LONG_PAGE = "/projects/earlier/";
 /** Layout positions are whole or half pixels; anything above this is a real move. */
 const TOLERANCE = 0.5;
+
+/** How long each picture and script is held back, so what moves when it comes does move. */
+const HOLD_MS = 300;
+/** What a page may move while it loads (cumulative layout shift): half of what Google calls good. */
+const MAX_SHIFT = 0.05;
 
 /** The pages with external links whose arrow must never be underlined (#67). */
 const ARROW_PAGES = ["/", "/projects/meantime/", LONG_PAGE];
@@ -167,6 +174,35 @@ try {
     `pages: ${pages.length} at ${PAGE_WIDTHS.join(", ")}px, ${pictures} pictures in their boxes\n`,
   );
   await page.close();
+
+  // Nothing moves when a picture or a script arrives late.
+  for (const viewport of [VIEWPORTS[0], VIEWPORTS[2]]) {
+    const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+    await context.route(/\/_astro\/.*\.(js|webp|png|svg)$/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, HOLD_MS));
+      await route.continue();
+    });
+    await context.addInitScript(() => {
+      window.moved = [];
+      new PerformanceObserver((list) => {
+        for (const { value, sources } of list.getEntries())
+          window.moved.push({ value, what: sources.map(({ node }) => node?.className).join(", ") });
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    for (const path of pages) {
+      const late = await context.newPage();
+      await late.goto(`${origin}${path}`, { waitUntil: "networkidle" });
+      const moved = await late.evaluate(() => window.moved);
+      const total = moved.reduce((sum, { value }) => sum + value, 0);
+      if (total > MAX_SHIFT)
+        failures.push(
+          `${viewport.name}: ${path} moves by ${total.toFixed(3)} while it loads (${moved.map(({ what }) => what).join("; ")})`,
+        );
+      await late.close();
+    }
+    await context.close();
+  }
+  process.stdout.write(`loading: ${pages.length} pages keep their place\n`);
 
   // An external link's arrow is never underlined, at rest or under the pointer (#67).
   const arrowPage = await browser.newPage({ viewport: VIEWPORTS[0], reducedMotion: "reduce" });

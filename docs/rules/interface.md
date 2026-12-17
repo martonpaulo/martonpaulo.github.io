@@ -230,7 +230,7 @@ Each project must bring its own two colors in `db/projects.json`, a deep one and
 
 ## UI-28: Every page loads whole and fast
 
-Every page must keep Lighthouse at 100 in performance, accessibility, best practices and SEO, with no layout shift, as every image has intrinsic dimensions and a small version keeps the room its changes need.
+Every page must keep Lighthouse at 100 in performance, accessibility, best practices and SEO, and nothing on it moves while it loads: a picture and a small version keep their room before they arrive, which `pnpm layout-check` measures with every picture and script held back.
 
 - status: implemented
 - guard: review
