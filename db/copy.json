@@ -92,6 +92,7 @@
     },
     "teamsFigure": "5M+",
     "cards": ["windowhop", "ink-tools", "meantime"],
+    "downloads": "People have downloaded my apps and packages {downloads} times.",
     "packages": "I also make parts for other developers. MacDatePicker, a date picker for Mac apps, is listed on the Swift Package Index.",
     "packagesLink": "See it on the Swift Package Index",
     "agentsLink": "See how the agents work",

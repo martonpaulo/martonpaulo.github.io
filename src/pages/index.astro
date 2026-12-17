@@ -60,9 +60,15 @@ const counted = {
 };
 const ids = Object.keys(counted) as (keyof typeof counted)[];
 const date = fullDate(figures.at, site.locale);
-const claim = (id: keyof typeof counted) => {
+const claim = (id: keyof typeof counted, more: string[] = []) => {
   const { heading, text, source } = claims[id];
-  return { id, figure: counted[id], heading, text, source: source && fill(source, { date }) };
+  return {
+    id,
+    figure: counted[id],
+    heading,
+    text: [...text, ...more],
+    source: source && fill(source, { date }),
+  };
 };
 /** The AI page has them all. */
 const HOME_RULES = 4;
@@ -101,7 +107,10 @@ const HOME_RULES = 4;
     <NamedList items={person.names} look="ruled" />
   </section>
 
-  <Claim {...claim("projects")} top>
+  <Claim
+    {...claim("projects", [fill(home.downloads, { downloads: countText(figures.downloads) })])}
+    top
+  >
     <ProjectTiles projects={cards} look="cards" />
     <div class="packages">
       <p class="lede">{home.packages}</p>

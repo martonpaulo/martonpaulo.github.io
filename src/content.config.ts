@@ -108,7 +108,7 @@ const person = defineCollection({
 });
 
 /**
- * The whole GitHub account in four numbers, written by scripts/metrics.mjs and never by hand (#124).
+ * The whole GitHub account in five numbers, written by scripts/metrics.mjs and never by hand (#124).
  * The pages show `projects` rounded down to the ten (src/lib/figures.ts).
  */
 const figures = defineCollection({
@@ -117,6 +117,7 @@ const figures = defineCollection({
     at: z.iso.date(),
     projects: z.number().int().positive(),
     closedIssues: z.number().int().positive(),
+    downloads: z.number().int().positive(),
     skills: z.number().int().positive(),
   }),
 });
@@ -159,6 +160,8 @@ const copy = defineCollection({
       teamsFigure: z.string(),
       /** The slugs of the three app cards. */
       cards: z.array(z.string()).length(3),
+      /** One sentence under the projects claim: the downloads of all projects, `{downloads}` filled (#125). */
+      downloads: z.string(),
       packages: z.string(),
       packagesLink: z.string(),
       agentsLink: z.string(),

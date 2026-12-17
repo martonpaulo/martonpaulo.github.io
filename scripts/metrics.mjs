@@ -5,7 +5,7 @@
 //   GH_TOKEN=<token> node scripts/metrics.mjs
 //
 // It also records the whole site's figures in db/figures.json (#124): the projects he maintains, the
-// issues closed in all of them, and the skills of Workbench, with the day they were counted. Only
+// issues closed in all of them, the downloads of every project, and the skills of Workbench, with the day they were counted. Only
 // the totals are written, so no private repository is named.
 //
 // A token lets private repositories count; without one they cannot be read, and the script stops
@@ -102,7 +102,9 @@ for (const project of projects.filter((p) => p.status !== "discontinued")) {
 }
 // A folder is a skill; a linked one belongs to another repository and is not counted.
 const skills = (await (await get(SKILLS)).json()).filter(({ type }) => type === "dir").length;
-const figures = { at, ...(await maintained()), skills };
+// The downloads of every project counted above, so the home page and the project pages agree (#125).
+const downloads = projects.reduce((sum, project) => sum + (project.metrics?.downloads ?? 0), 0);
+const figures = { at, ...(await maintained()), downloads, skills };
 say(`all projects: ${JSON.stringify(figures)}`);
 await writeProjects(projects);
 await writeFile(FIGURES, `${JSON.stringify(figures, null, 2)}\n`);

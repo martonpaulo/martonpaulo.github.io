@@ -80,7 +80,7 @@ A Project whose repository is private has no `source` link and a `note`, and its
 
 ## PRJ-7: Numbers are counted
 
-A number the site shows must come from a count, never from a text typed by hand: `GH_TOKEN=… node scripts/metrics.mjs` writes each project's `metrics` in `db/projects.json` and the totals of the account in `db/figures.json` with the day they were read, the build reads only those files, the number of projects is rounded down to the ten (`roundedCount()` in `src/lib/figures.ts`, so 29 reads 20+), the years of work are counted from `careerStart`, closed issues order the Projects table, and the one number that comes from an employer is `teamsFigure` in `db/copy.json`, named with its source.
+A number the site shows must come from a count, never from a text typed by hand: `GH_TOKEN=… node scripts/metrics.mjs` writes each project's `metrics` in `db/projects.json` and the totals of the account in `db/figures.json` (its `downloads` is the sum of the projects', shown on the home page, [#125](https://github.com/martonpaulo/martonpaulo.github.io/issues/125)) with the day they were read, the build reads only those files, the number of projects is rounded down to the ten (`roundedCount()` in `src/lib/figures.ts`, so 29 reads 20+), the years of work are counted from `careerStart`, closed issues order the Projects table, and the one number that comes from an employer is `teamsFigure` in `db/copy.json`, named with its source.
 
 - status: implemented
 - guard: test

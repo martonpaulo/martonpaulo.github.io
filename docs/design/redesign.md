@@ -29,7 +29,7 @@ small version from Hands on is the proof beside each.
 
 ## Considered and left out
 
-- Downloads on the home page: a small number beside Wiley's five million reads as small. They stay on
-  the pages of the projects.
+- Downloads on the home page: a small number beside Wiley's five million reads as small. The owner
+  later chose to show the sum of all downloads there anyway ([#125](https://github.com/martonpaulo/martonpaulo.github.io/issues/125)), as one sentence under the projects claim.
 - Bars that compare projects: the projects do not compete.
 - Earlier work in the menu: old exercises say little about a senior engineer, so one quiet link leads there.
