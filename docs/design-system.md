@@ -78,6 +78,7 @@ and can be inspected in the browser. Their meaning:
 | `--accent`                                                    | A figure, a quote or a small heading: green, or the project's deep color inside its section |
 | `--deep`, `--pale`                                            | The two colors of the project in view (rule: UI-27)                                         |
 | `--highlight*`, `--focus`                                     | Selected text, and the keyboard ring                                                        |
+| `--contribution-0` … `--contribution-4`                       | A day of the contribution calendar: none, then GitHub's four levels, light to the accent    |
 | `--logo-*`                                                    | The mark's three layers and its spark (rule: UI-19)                                         |
 | `--font-display`, `--font-body`, `--weight-*`                 | Funnel Display and Funnel Sans, loaded by `astro.config.ts`, and the four weights           |
 | `--text-sm` … `--text-2xl`                                    | The sizes of running text and headings, fluid from `--text-md` up                           |

@@ -1,0 +1,134 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+// The calendar as GitHub draws it: a column a week, a row a weekday, the weekday names on the left
+// and the month names on top. Every square takes the room the column gives it, so the whole year
+// fits the page from a phone up and nothing scrolls sideways.
+.contributions {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--border);
+}
+
+.contributions__chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem var(--space-1);
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.contributions__months,
+.contributions__days {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  gap: clamp(0.0625rem, 0.3vw, 0.1875rem);
+}
+
+.contributions__months {
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+.contributions__weekdays,
+.contributions__days {
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+
+// Its names take no height of their own, so the rows stay as tall as the squares beside them.
+.contributions__weekdays {
+  display: grid;
+  gap: clamp(0.0625rem, 0.3vw, 0.1875rem);
+  height: 0;
+  min-height: 100%;
+
+  > li {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.contributions__days {
+  grid-auto-flow: column;
+}
+
+.contributions__day {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--radius-cell);
+  background: var(--contribution-0);
+}
+
+@for $level from 1 through 4 {
+  .contributions__day--#{$level} {
+    background: var(--contribution-#{$level});
+  }
+}
+
+.contributions__scale {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+
+  .contributions__day {
+    width: 0.75rem;
+  }
+}
+
+.contributions__subheading {
+  margin-top: var(--space-3);
+}
+
+.contributions__organizations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.contributions__organization {
+  @include states.named-link(".contributions__login");
+
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: 0.75rem;
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+
+  img {
+    border-radius: var(--radius-cell);
+  }
+}
+
+.contributions__arrow {
+  @include states.external-arrow;
+}
+
+// On a phone a row is a few pixels tall and a month a few squares wide, too small for their names:
+// the weekdays go, and every other month is named.
+@include bp.below("tablet") {
+  .contributions__chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contributions__months {
+    grid-column: 1;
+  }
+
+  .contributions__months > :nth-child(even) {
+    visibility: hidden;
+  }
+
+  .contributions__weekdays {
+    display: none;
+  }
+}

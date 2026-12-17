@@ -1,0 +1,91 @@
+---
+import "./Contributions.scss";
+
+import { Image } from "astro:assets";
+
+import { fill } from "../lib/copy";
+import { contributionWeeks, LEVELS, weekdayNames } from "../lib/contributions";
+import { fullDate } from "../lib/dates";
+import { getCopy, getFigures, getSite } from "../lib/db";
+import { countText } from "../lib/figures";
+import { organizationPicture } from "../lib/images";
+import { externalLinkAttributes, NEW_TAB_NOTE_ID } from "../lib/links";
+
+/**
+ * The GitHub contribution calendar of the last months, as scripts/metrics.mjs counted it: one
+ * square a day, darker for a busier day, and the organizations contributed to in those months.
+ */
+
+/** The picture beside an organization's name, in CSS px; the file is twice this size. */
+const AVATAR = 24;
+
+const site = await getSite();
+const { at, contributions } = await getFigures();
+const { contributions: words } = (await getCopy()).home;
+const { blanks, days, weeks, months } = contributionWeeks(
+  contributions.from,
+  contributions.counts,
+  contributions.levels,
+  site.locale,
+);
+const organizations = contributions.organizations.map((login) => ({
+  login,
+  picture: organizationPicture(login),
+}));
+const heading = fill(words.heading, {
+  count: countText(contributions.total),
+  months: String(contributions.months),
+});
+---
+
+<div class="contributions">
+  <h3>{heading}</h3>
+  <p class="note">{fill(words.source, { date: fullDate(at, site.locale) })}</p>
+  <div class="contributions__chart" style={`--weeks: ${weeks}`} aria-hidden="true">
+    <ol class="contributions__months">
+      {months.map(({ name, column }) => <li style={`grid-column: ${column}`}>{name}</li>)}
+    </ol>
+    <ol class="contributions__weekdays">
+      {weekdayNames(site.locale).map((name) => <li>{name}</li>)}
+    </ol>
+    <ol class="contributions__days">
+      {Array.from({ length: blanks }, () => <li />)}
+      {
+        days.map(({ date, count, level }) => (
+          <li
+            class={`contributions__day contributions__day--${level}`}
+            title={fill(words.day, { count: countText(count), date: fullDate(date, site.locale) })}
+          />
+        ))
+      }
+    </ol>
+  </div>
+  <p class="contributions__scale note" aria-hidden="true">
+    {words.less}
+    {LEVELS.map((level) => <span class={`contributions__day contributions__day--${level}`} />)}
+    {words.more}
+  </p>
+  {
+    organizations.length > 0 && (
+      <>
+        <h4 class="contributions__subheading">{words.organizations}</h4>
+        <ul class="contributions__organizations" role="list">
+          {organizations.map(({ login, picture }) => (
+            <li>
+              <a
+                class="contributions__organization"
+                href={`https://github.com/${login}`}
+                aria-describedby={NEW_TAB_NOTE_ID}
+                {...externalLinkAttributes}
+              >
+                <Image src={picture} alt="" width={AVATAR} height={AVATAR} densities={[1, 2]} />
+                <span class="contributions__login">@{login}</span>
+                <span class="contributions__arrow" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</div>

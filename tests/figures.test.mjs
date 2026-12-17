@@ -35,11 +35,12 @@ test("a count is grouped as American English writes it", () => {
 // rule: PRJ-7
 test("no text writes by hand a number the site counts", async () => {
   const figures = JSON.parse(await read("db/figures.json"));
-  const counted = [figures.closedIssues, figures.skills, figures.projects].flatMap((count) => [
-    String(count),
-    countText(count),
-    roundedCount(count),
-  ]);
+  const counted = [
+    figures.closedIssues,
+    figures.skills,
+    figures.projects,
+    figures.contributions.total,
+  ].flatMap((count) => [String(count), countText(count), roundedCount(count)]);
   for (const name of ["copy", "person", "projects", "demos"]) {
     const data = JSON.parse(await read(`db/${name}.json`));
     const walk = (value, path) => {

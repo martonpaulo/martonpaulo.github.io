@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { file } from "astro/loaders";
 import { z } from "astro/zod";
 
+import { TOP_LEVEL } from "./lib/contributions";
 import { descriptionLength } from "./lib/descriptions";
 import { projectKinds } from "./lib/kinds";
 
@@ -108,8 +109,9 @@ const person = defineCollection({
 });
 
 /**
- * The whole GitHub account in four numbers, written by scripts/metrics.mjs and never by hand (#124).
- * The pages show `projects` rounded down to the ten (src/lib/figures.ts).
+ * The whole GitHub account in four numbers and its contribution calendar, written by
+ * scripts/metrics.mjs and never by hand (#124). The pages show `projects` rounded down to the ten
+ * (src/lib/figures.ts).
  */
 const figures = defineCollection({
   loader: objectFromDb("figures"),
@@ -118,6 +120,20 @@ const figures = defineCollection({
     projects: z.number().int().positive(),
     closedIssues: z.number().int().positive(),
     skills: z.number().int().positive(),
+    /** The calendar of the last `months` months: one count and one GitHub level (0 to TOP_LEVEL) per day from `from`. */
+    contributions: z
+      .object({
+        months: z.number().int().positive(),
+        from: z.iso.date(),
+        total: z.number().int().nonnegative(),
+        counts: z.array(z.number().int().nonnegative()).min(1),
+        levels: z.array(z.number().int().min(0).max(TOP_LEVEL)).min(1),
+        /** GitHub logins, most contributions first; each picture is src/assets/organizations/<login>.png. */
+        organizations: z.array(z.string().regex(/^[\w-]+$/)),
+      })
+      .refine(({ counts, levels }) => counts.length === levels.length, {
+        message: "counts and levels must have one entry per day",
+      }),
   }),
 });
 
@@ -161,6 +177,8 @@ const copy = defineCollection({
       cards: z.array(z.string()).length(3),
       packages: z.string(),
       packagesLink: z.string(),
+      /** The contribution calendar under the projects; `heading` fills {count} and {months}. */
+      contributions: texts("heading", "source", "day", "less", "more", "organizations"),
       agentsLink: z.string(),
       stackLabel: z.string(),
       moreHeading: z.string(),

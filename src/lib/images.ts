@@ -63,3 +63,17 @@ export function projectShareImage(slug: string): ShareImage | undefined {
   const card = cards[`../assets/cards/${slug}.jpg`]?.default;
   return card && { path: card.src, type: "image/jpeg" };
 }
+
+// The picture of each organization he contributed to (src/assets/organizations/<login>.png), saved
+// by scripts/metrics.mjs beside the contribution calendar it counts.
+const organizations = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/organizations/*.png",
+  { eager: true },
+);
+
+/** An organization's picture; a missing file fails the build. */
+export function organizationPicture(login: string): ImageMetadata {
+  const picture = organizations[`../assets/organizations/${login}.png`]?.default;
+  if (!picture) throw new Error(`src/assets/organizations/${login}.png is missing: run metrics`);
+  return picture;
+}

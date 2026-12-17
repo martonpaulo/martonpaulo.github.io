@@ -3,6 +3,7 @@ import "../styles/pages/home.scss";
 
 import Button from "../components/Button.astro";
 import Claim from "../components/Claim.astro";
+import Contributions from "../components/Contributions.astro";
 import FactList from "../components/FactList.astro";
 import Languages from "../components/Languages.astro";
 import NamedList from "../components/NamedList.astro";
@@ -107,6 +108,7 @@ const HOME_RULES = 4;
       <p class="lede">{home.packages}</p>
       <TextLink href={macdatepicker.links.package!} external>{home.packagesLink}</TextLink>
     </div>
+    <Contributions slot="after" />
   </Claim>
 
   <Claim {...claim("agents")} ground="deep" style={projectColors(workbench)}>

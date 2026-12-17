@@ -28,6 +28,12 @@
   --pale: var(--mint-soft);
   --highlight: var(--mint);
   --highlight-ink: var(--ink);
+  /* The contribution calendar: a day with none, then GitHub's four levels, light to the accent. */
+  --contribution-0: rgb(15 33 26 / 7%);
+  --contribution-1: #a6e4bd;
+  --contribution-2: #5cbf8a;
+  --contribution-3: #23915c;
+  --contribution-4: var(--green);
 
   /* The mark (#110): the stack's three layers, interface on top, and the spark landing on it.
      public/favicon.svg holds its own colors as literals, being a file served on its own. */
@@ -75,6 +81,8 @@
   /* Shape */
   --hairline: 0.0625rem;
   --rule: 0.125rem;
+  // A square of the contribution calendar and an organization's picture, whatever their size.
+  --radius-cell: 20%;
   --radius-sm: 0.625rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.125rem;
