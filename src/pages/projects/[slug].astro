@@ -1,0 +1,14 @@
+---
+import ProjectPage from "../../components/ProjectPage.astro";
+import { getCurrentProjects } from "../../lib/db";
+import { atRoot } from "../../lib/targets";
+
+// The page of each project with a site of its own: GitHub answers /<slug>/ itself for those
+// (src/lib/targets.ts, #124).
+export async function getStaticPaths() {
+  const projects = await getCurrentProjects();
+  return projects.filter((project) => !atRoot(project)).map(({ slug }) => ({ params: { slug } }));
+}
+---
+
+<ProjectPage slug={Astro.params.slug} />

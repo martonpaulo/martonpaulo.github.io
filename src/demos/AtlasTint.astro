@@ -1,0 +1,42 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./AtlasTint.scss";
+
+import { atlastint as words } from "../../db/demos.json";
+import worldMap from "./assets/world.svg?url";
+
+/**
+ * A world map to color. It starts with the Americas and Europe colored, the two sides he works with.
+ * The map is a file of its own, loaded when the visitor comes near it.
+ */
+const colors = ["#1f8f86", "#4f9a45", "#7a5fd0", "#e0a400"];
+---
+
+<div class="demo atlas" data-demo="atlastint" data-map={worldMap}>
+  <div class="atlas__tools">
+    <div class="atlas__colors" role="group" aria-label={words.colorLabel}>
+      {
+        colors.map((color, index) => (
+          <button
+            class="atlas__color"
+            type="button"
+            style={`--paint: ${color}`}
+            aria-label={words.colors[index]}
+            aria-pressed={`${index === 0}`}
+            data-part="color"
+            data-color={color}
+          />
+        ))
+      }
+    </div>
+    <select class="atlas__pick" aria-label={words.pickLabel} data-part="pick">
+      <option value="">{words.pick}</option>
+    </select>
+    <button class="button" type="button" data-part="clear">{words.clear}</button>
+    <output data-part="count"></output>
+  </div>
+  <div class="atlas__map" role="img" aria-label={words.map} data-part="map"></div>
+</div>
+
+<script src="./atlastint.ts"></script>

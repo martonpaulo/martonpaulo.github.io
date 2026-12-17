@@ -1,0 +1,83 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+/* What the small versions share: a panel, a row of choices, a line of words beside a button. Each
+   version draws its own product in its own file, so a color of that product may be written there. */
+.demo-panel {
+  @include states.on-light;
+
+  padding: clamp(1rem, 2.2vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.demo-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.demo-choice {
+  @include states.transition;
+  @include states.option;
+
+  min-height: var(--touch-target);
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-weight: var(--weight-strong);
+}
+
+.demo-say {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--button-height);
+  margin-top: var(--space-2);
+  line-height: 1.35;
+
+  .button {
+    flex: none;
+  }
+}
+
+.demo-label {
+  display: block;
+  font-weight: var(--weight-strong);
+}
+
+.demo-title {
+  margin-bottom: 0.25rem;
+}
+
+/* Two or three lines that change: their room is kept, so nothing under them moves. */
+.demo-live {
+  min-height: 2.9em;
+}
+
+.demo-range {
+  display: block;
+  width: 100%;
+  height: var(--touch-target);
+  margin: 0;
+  accent-color: var(--state-current-fill);
+  cursor: pointer;
+}
+
+/* Without a script a version cannot work, so the drawing of the full one takes its place. */
+@media (scripting: none) {
+  .demo {
+    display: none;
+  }
+}
+
+@include bp.up("tablet") {
+  .demo-say {
+    flex-direction: row;
+    align-items: center;
+  }
+}

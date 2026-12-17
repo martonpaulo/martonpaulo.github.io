@@ -1,0 +1,17 @@
+.quote {
+  margin-top: var(--space-5);
+
+  blockquote {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--text-quote);
+    font-weight: var(--weight-heading);
+    line-height: 1.12;
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+  }
+}

@@ -1,0 +1,37 @@
+---
+import "./WorkHistory.scss";
+
+import { getCopy, getPerson, getSite } from "../lib/db";
+import { rolePeriod } from "../lib/person";
+
+/** Where he worked, when and on what, newest first, with the months the résumé and LinkedIn show. */
+const site = await getSite();
+const person = await getPerson();
+const { about } = await getCopy();
+const { when, where, what } = about.workColumns;
+---
+
+<table class="work-history">
+  <caption class="visually-hidden">{about.workHeading}</caption>
+  <thead>
+    <tr>
+      <th scope="col">{when}</th>
+      <th scope="col">{where}</th>
+      <th scope="col">{what}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      person.work.map((role) => (
+        <tr>
+          <td class="work-history__when">{rolePeriod(role, about, site.locale)}</td>
+          <td>
+            <strong class="work-history__employer">{role.employer}</strong>
+            {role.title}
+          </td>
+          <td>{role.summary}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

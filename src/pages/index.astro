@@ -2,41 +2,166 @@
 import "../styles/pages/home.scss";
 
 import Button from "../components/Button.astro";
-import Hero from "../components/Hero.astro";
-import ProjectGrid from "../components/ProjectGrid.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import Claim from "../components/Claim.astro";
+import FactList from "../components/FactList.astro";
+import Languages from "../components/Languages.astro";
+import NamedList from "../components/NamedList.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
+import ProjectTiles from "../components/ProjectTiles.astro";
+import Quote from "../components/Quote.astro";
+import Stage from "../components/Stage.astro";
+import TextLink from "../components/TextLink.astro";
+import WorkHistory from "../components/WorkHistory.astro";
+import AtlasTint from "../demos/AtlasTint.astro";
+import Croqui from "../demos/Croqui.astro";
+import Fallback from "../demos/Fallback.astro";
+import Meantime from "../demos/Meantime.astro";
 import Base from "../layouts/Base.astro";
-import { labelOf, sentenceCase } from "../lib/copy";
-import { projectsPath } from "../lib/projects";
-import { getCopy, getFeaturedProjects, getPerson, getSite } from "../lib/db";
-import { introWithYears } from "../lib/person";
+import { fill } from "../lib/copy";
+import { fullDate } from "../lib/dates";
+import {
+  getCopy,
+  getFigures,
+  getLinks,
+  getPerson,
+  getProject,
+  getProjectsBySlug,
+  getSite,
+} from "../lib/db";
+import { countText, roundedCount } from "../lib/figures";
+import { isEmailLink } from "../lib/links";
+import { yearsWorked } from "../lib/person";
+import { aiPath, projectColors, projectsPath } from "../lib/projects";
 
 const site = await getSite();
 const person = await getPerson();
-const { home } = await getCopy();
-const featured = await getFeaturedProjects();
-const eyebrow = labelOf([person.name, sentenceCase(person.role)]);
-const { intro, marks } = introWithYears(person);
+const figures = await getFigures();
+const links = await getLinks();
+const { ai, home } = await getCopy();
+const { claims } = home;
+
+const email = links.find(isEmailLink)!;
+const linkedIn = links.find(({ id }) => id === "linkedin")!;
+const cards = await getProjectsBySlug(home.cards);
+const more = await getProjectsBySlug(home.more);
+const workbench = await getProject("workbench");
+const croqui = await getProject("croqui");
+const atlastint = await getProject("atlastint");
+const meantime = await getProject("meantime");
+const macdatepicker = await getProject("macdatepicker");
+
+// The number of each claim. All but the one Wiley published are counted from the data.
+const counted = {
+  projects: roundedCount(figures.projects),
+  agents: countText(figures.closedIssues),
+  teams: home.teamsFigure,
+  access: countText(yearsWorked(person)),
+  languages: countText(person.languages.length),
+};
+const ids = Object.keys(counted) as (keyof typeof counted)[];
+const date = fullDate(figures.at, site.locale);
+const claim = (id: keyof typeof counted) => {
+  const { heading, text, source } = claims[id];
+  return { id, figure: counted[id], heading, text, source: source && fill(source, { date }) };
+};
+/** The AI page has them all. */
+const HOME_RULES = 4;
 ---
 
 <Base description={site.description}>
-  <Hero eyebrow={eyebrow} title={home.greeting} lede={intro} marks={marks} home />
-
-  <section class="section" aria-labelledby="featured-heading">
-    <h2 id="featured-heading" class="visually-hidden">{home.featuredHeading}</h2>
-    <ProjectGrid projects={featured} />
-    <p class="home__more actions">
-      <Button href={projectsPath}>{home.allWork}</Button>
-    </p>
+  <section class="opening">
+    <h1 class="opening__title">{home.heading}</h1>
+    <div class="opening__columns">
+      <p class="opening__who lede">{fill(home.intro, { name: person.name, role: person.role })}</p>
+      <div class="opening__stage"><Stage /></div>
+      <div class="opening__how">
+        <div class="actions">
+          <Button href={email.url} variant="primary">{home.email}</Button>
+          <Button href={linkedIn.url} external>{linkedIn.label}</Button>
+        </div>
+        <FactList facts={person.facts} layout="beside" />
+      </div>
+    </div>
+    <ul class="strip" role="list">
+      {
+        ids.map((id) => (
+          <li>
+            <a class="strip__link" href={`#${id}`}>
+              <b class="strip__figure">{counted[id]}</b>
+              <span class="strip__words">{claims[id].menu}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <section class="section" aria-labelledby="now-heading">
-    <SectionHeading id="now-heading" title={home.nowHeading} />
-    <ul class="dot-list measure" role="list">
-      {person.now.map((item) => <li>{item}</li>)}
-    </ul>
-    <p class="home__more actions">
-      <Button href="/about/">{home.moreAbout}</Button>
+  <section class="band" aria-labelledby="names-heading">
+    <h2 id="names-heading">{home.namesHeading}</h2>
+    <NamedList items={person.names} look="ruled" />
+  </section>
+
+  <Claim {...claim("projects")} top>
+    <ProjectTiles projects={cards} look="cards" />
+    <div class="packages">
+      <p class="lede">{home.packages}</p>
+      <TextLink href={macdatepicker.links.package!} external>{home.packagesLink}</TextLink>
+    </div>
+  </Claim>
+
+  <Claim {...claim("agents")} ground="deep" style={projectColors(workbench)}>
+    <p class="links" slot="after-text">
+      <Button href={aiPath} variant="primary">{home.agentsLink}</Button>
     </p>
+    <NamedList
+      items={ai.rules.slice(0, HOME_RULES).map(({ name, text }) => ({ name, detail: text }))}
+      look="grid"
+    />
+  </Claim>
+
+  <section class="band band--pale" style={projectColors(croqui)} aria-labelledby="croqui-heading">
+    <div class="split">
+      <div>
+        <h2 id="croqui-heading" class="accent">{croqui.name}</h2>
+        {croqui.page.demo.text?.map((paragraph) => <p class="lede">{paragraph}</p>)}
+        <ProjectLinks project={croqui} />
+      </div>
+      <Croqui />
+    </div>
+  </section>
+
+  <Claim {...claim("teams")} top>
+    <ul class="chips" role="list" aria-label={home.stackLabel} slot="after-text">
+      {person.stackLine.map((item) => <li>{item}</li>)}
+    </ul>
+    <WorkHistory />
+    <Quote slot="after" />
+  </Claim>
+
+  <Claim {...claim("access")} ground="deep" style={projectColors(atlastint)}>
+    <h3>{atlastint.name}</h3>
+    {atlastint.page.demo.text?.map((paragraph) => <p class="lede">{paragraph}</p>)}
+    <ProjectLinks project={atlastint} />
+    <div class="after-claim" slot="after">
+      <AtlasTint />
+      <Fallback project={atlastint} />
+    </div>
+  </Claim>
+
+  <Claim {...claim("languages")} ground="pale" style={projectColors(meantime)} top>
+    <Languages slot="after-text" />
+    <h3 class="accent">{meantime.name}</h3>
+    {meantime.page.demo.text?.map((paragraph) => <p class="lede">{paragraph}</p>)}
+    <div class="beside-claim">
+      <Meantime />
+      <Fallback project={meantime} />
+    </div>
+    <ProjectLinks project={meantime} />
+  </Claim>
+
+  <section class="band" aria-labelledby="more-heading">
+    <h2 id="more-heading">{home.moreHeading}</h2>
+    <ProjectTiles projects={more} look="tiles" />
+    <p class="links"><Button href={projectsPath}>{home.moreLink}</Button></p>
   </section>
 </Base>

@@ -1,0 +1,21 @@
+---
+import "./TextLink.scss";
+
+import { getCopy } from "../lib/db";
+import { externalLinkAttributes } from "../lib/links";
+
+/** A link that stands on its own line, with the external symbol when it leaves the site. */
+interface Props {
+  href: string;
+  external?: boolean;
+}
+
+const { href, external = false } = Astro.props;
+const { nav } = await getCopy();
+---
+
+<a class="text-link" href={href} {...external ? externalLinkAttributes : {}}
+  ><slot />{external && <span class="text-link__arrow" aria-hidden="true" />}{
+    external && <span class="visually-hidden"> {nav.newTab}</span>
+  }</a
+>

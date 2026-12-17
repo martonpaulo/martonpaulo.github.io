@@ -29,8 +29,6 @@ interface Props {
   /** Keeps the page out of search results. GitHub Pages serves /404.html with a
    * 200 when it is requested by name, so that page asks for noindex itself. */
   noindex?: boolean;
-  /** The page has a primary action of its own, so the Contact section's Email turns quiet (#88). */
-  ownPrimary?: boolean;
 }
 
 const site = await getSite();
@@ -45,7 +43,6 @@ const {
   ogImage = SHARE_IMAGE,
   jsonLd = [],
   noindex = false,
-  ownPrimary = false,
 } = Astro.props;
 
 const fullTitle = pageTitle(site, title);
@@ -64,8 +61,8 @@ const graph = jsonLdGraph([personNode(site, person, links), websiteNode(site), .
     <meta name="description" content={description} />
     <meta name="author" content={person.name} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#172630" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#c4f0d3" />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -90,24 +87,19 @@ const graph = jsonLdGraph([personNode(site, person, links), websiteNode(site), .
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <Font
-      cssVariable="--font-display"
-      preload={[{ weight: 700, style: "normal", subset: "latin" }]}
-    />
-    <Font cssVariable="--font-body" preload={[{ weight: 400, style: "normal", subset: "latin" }]} />
+    <Font cssVariable="--font-display" preload={[{ style: "normal", subset: "latin" }]} />
+    <Font cssVariable="--font-body" preload={[{ style: "normal", subset: "latin" }]} />
 
     <script type="application/ld+json" is:inline set:html={graph} />
   </head>
   <body>
     <a class="skip-link" href="#main">{nav.skip}</a>
-    <div class="page-glow" aria-hidden="true"><div class="page-glow__grain"></div></div>
     <Nav />
-    <main id="main" class="page-main container">
+    <main id="main">
       <slot />
     </main>
-    <Footer quietEmail={ownPrimary} />
+    <Footer />
     {/* Hidden, yet still the description of every link that names it (#104). */}
-    <p id={NEW_TAB_NOTE_ID.site} hidden>{nav.newTabSite}</p>
-    <p id={NEW_TAB_NOTE_ID.page} hidden>{nav.newTab}</p>
+    <p id={NEW_TAB_NOTE_ID} hidden>{nav.newTab}</p>
   </body>
 </html>

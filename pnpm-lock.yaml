@@ -19,6 +19,12 @@ importers:
       '@fontsource/figtree':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/funnel-display':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/funnel-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/gabarito':
         specifier: ^5.3.1
         version: 5.3.1
@@ -611,6 +617,12 @@ packages:
 
   '@fontsource/figtree@5.3.1':
     resolution: {integrity: sha512-gFL+iWf8pq4tHWaeRzPyQlZZF/0hqDOUhkg1y+6pRmVFmOUGn7GqasNFTmlWoiolxzAvEVjUdHD39Qio8zcK8Q==}
+
+  '@fontsource/funnel-display@5.3.1':
+    resolution: {integrity: sha512-3qIR5Bh78tjlgSBt4NTa7AD0W4h1ZnA2Z/ctIOQmqFoaClXCAFigexpJUgXDQMPPGiRQR0B3/xHfcaXfvGNFEA==}
+
+  '@fontsource/funnel-sans@5.3.1':
+    resolution: {integrity: sha512-IMISxPHmgdg6gWgfpYtRrtOMIDmHeJl0BU6DzLasfI1ji6qYUhX+Yim6b6LizTQw79qKV/YGYWspoTnuqsGOXg==}
 
   '@fontsource/gabarito@5.3.1':
     resolution: {integrity: sha512-W5S9d3eus/4yEyMyR0LIbcgTlSSAC09UmLNQoMntZL48c88l+elu+hFqirD/CnGXSBKkqcGTTbLGTakdaOK4mQ==}
@@ -3091,6 +3103,10 @@ snapshots:
       levn: 0.4.1
 
   '@fontsource/figtree@5.3.1': {}
+
+  '@fontsource/funnel-display@5.3.1': {}
+
+  '@fontsource/funnel-sans@5.3.1': {}
 
   '@fontsource/gabarito@5.3.1': {}
 

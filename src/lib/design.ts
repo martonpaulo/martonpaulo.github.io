@@ -7,15 +7,16 @@ import { compile } from "sass";
 
 /*
   The design files other sites read at fixed addresses under /design/ (issue #32).
-  Every file is built here from its source — tokens.scss and the Fontsource packages —
-  so nothing published is a copy edited by hand. The endpoints in src/pages/design/
+  Every file is built here from its source — src/design/tokens.scss and the Fontsource packages —
+  so nothing published is a copy edited by hand. They are a contract with the product pages
+  (rule: COD-8) and no longer the look of this site, whose own tokens are in src/styles/ (#124). The endpoints in src/pages/design/
   only serve these bytes, and tests/design.test.mjs imports this module directly,
   which is why it uses no path alias and no relative import.
 */
 
 const root = process.cwd();
 
-// Only the two weights the site loads (--weight-body, --weight-display); a reader
+// Only the two weights the tokens name (--weight-body, --weight-display); a reader
 // of fonts.css uses these two voices and synthesises no other.
 const FONTS = [
   { family: "Figtree", slug: "figtree", weight: 400 },
@@ -37,7 +38,7 @@ export interface DesignFile {
 const utf8 = (text: string) => new TextEncoder().encode(text);
 
 function tokensCss(): DesignFile {
-  const { css } = compile(path.join(root, "src", "styles", "tokens.scss"));
+  const { css } = compile(path.join(root, "src", "design", "tokens.scss"));
   return { path: "tokens.css", contentType: "text/css; charset=utf-8", bytes: utf8(`${css}\n`) };
 }
 

@@ -1,0 +1,63 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./TrickleTabs.scss";
+
+import { trickleTabs as words } from "../../db/demos.json";
+
+/** Twelve links opened again, side by side: every page loaded at once, and only the ones used. */
+const { tabs } = words;
+---
+
+<div class="demo" data-demo="trickle-tabs">
+  <button class="button button--primary" type="button" data-part="open">{words.open}</button>
+  <div class="tab-lists">
+    <div class="demo-panel">
+      <h3 class="demo-title">{words.without}</h3>
+      <p class="tab-lists__count">
+        <b data-part="all-count">{tabs.length}</b>{" "}
+        {words.pagesLoaded}
+      </p>
+      <ul role="list" aria-label={words.withoutLabel}>
+        {
+          tabs.map((tab) => (
+            <li class="tab-lists__tab is-loaded" data-part="all-tab">
+              <span>{tab}</span>
+              <span class="tab-lists__state" data-part="state">
+                {words.loaded}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="demo-panel">
+      <h3 class="demo-title">{words.with}</h3>
+      <p class="tab-lists__count">
+        <b data-part="used-count">1</b>{" "}
+        <span data-part="used-words">{words.pageLoaded}</span>
+      </p>
+      <ul role="list" aria-label={words.withLabel}>
+        {
+          tabs.map((tab, index) => (
+            <li>
+              <button
+                class:list={["tab-lists__tab", { "is-loaded": index === 0 }]}
+                type="button"
+                data-part="used-tab"
+              >
+                <span>{tab}</span>
+                <span class="tab-lists__state" data-part="state">
+                  {index === 0 ? words.loaded : words.waiting}
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <p class="tab-lists__note">{words.note}</p>
+</div>
+
+<script src="./trickle-tabs.ts"></script>

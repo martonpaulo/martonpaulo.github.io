@@ -2,34 +2,166 @@
   "nav": {
     "label": "Main",
     "home": "{siteName}, home",
-    "work": "Projects",
-    "about": "About",
+    "projects": "Projects",
+    "ai": "AI",
+    "about": "Experience",
     "contact": "Contact",
     "skip": "Skip to content",
-    "newTab": "(opens in a new tab)",
-    "newTabSite": "(opens the project's own site in a new tab)"
+    "newTab": "(opens in a new tab)"
   },
   "home": {
-    "greeting": "I build full&nbsp;stack products with AI&nbsp;agents",
-    "featuredHeading": "Selected work",
-    "allWork": "All projects",
-    "nowHeading": "Lately",
-    "moreAbout": "How I work"
+    "heading": "I build the whole product",
+    "intro": "I'm {name}, a {role}. I take a product from the first idea to the person who uses it.",
+    "email": "Email me",
+    "ask": "What do you need built?",
+    "needs": [
+      {
+        "id": "workbench",
+        "label": "AI agents",
+        "text": "One of my agents has a question. Answer it, and the team finishes the work."
+      },
+      {
+        "id": "tabelo",
+        "label": "A web app",
+        "text": "This is Tabelo. Change the table or the text, and the other side follows."
+      },
+      {
+        "id": "windowhop",
+        "label": "A Mac app",
+        "text": "This is WindowHop, my window switcher. Press the picture to use it on this page."
+      },
+      {
+        "id": "delediario",
+        "label": "An iPhone app",
+        "text": "This is DELE Diario. It gives me real tasks for my Spanish exam every day, and it brings back my mistakes."
+      },
+      {
+        "id": "api",
+        "label": "An API",
+        "text": "This is the part nobody sees. I built it at work, and inside my own apps."
+      },
+      {
+        "id": "moon-uniform",
+        "label": "Something accessible",
+        "text": "Type a word and see it in Moon, a raised alphabet for people who lose their sight. I drew the font."
+      }
+    ],
+    "workLink": "See where I worked",
+    "namesHeading": "Names you may know",
+    "claims": {
+      "projects": {
+        "menu": "projects I maintain",
+        "heading": "projects I maintain",
+        "text": [
+          "I make things to fix my own problems, and then I put most of them online for free. Other people turned out to have the same problems."
+        ],
+        "source": "Every live project on my GitHub, counted on {date}. Some of them are private."
+      },
+      "agents": {
+        "menu": "issues closed across my projects",
+        "heading": "issues closed across my projects",
+        "text": [
+          "I run several coding agents at once, each on its own branch. Workbench is the system I built to run them. It takes an idea from a written issue to tested code.",
+          "I did this at work too. At ITX I built a toolkit for our coding agent, and the company recognized me for innovation."
+        ],
+        "source": "All my live projects, counted on GitHub on {date}. Some of them are private."
+      },
+      "teams": {
+        "menu": "people on a platform I helped to redesign",
+        "heading": "people use a platform I helped to redesign",
+        "text": [
+          "It is the Leadership Practices Inventory, by Wiley, and it runs in more than 100 countries. I built React components for it that other Wiley projects adopted.",
+          "Then I joined ITX and went full stack: Java 21 and .NET services, the React screens that use them, and the Kafka and Salesforce integrations between them. My work went to the client in every sprint demo, and I presented some of those demos myself."
+        ]
+      },
+      "access": {
+        "menu": "years building accessible software",
+        "heading": "years building accessible software",
+        "text": [
+          "My first job in software was at a university accessibility lab, with a keyboard, a screen reader, and no mouse. Those are still the first things I check on a screen."
+        ]
+      },
+      "languages": {
+        "menu": "languages I speak fluently",
+        "heading": "languages I speak fluently",
+        "text": [
+          "I'm Brazilian, I live in Spain, and I have worked for US companies for years. We can work in English, Spanish, or Portuguese.",
+          "I work your team's hours, in New York or in San Francisco. You can hire me in Spain, or in Latin America if your company prefers."
+        ]
+      }
+    },
+    "teamsFigure": "5M+",
+    "cards": ["windowhop", "ink-tools", "meantime"],
+    "packages": "I also make parts for other developers. MacDatePicker, a date picker for Mac apps, is listed on the Swift Package Index.",
+    "packagesLink": "See it on the Swift Package Index",
+    "agentsLink": "See how the agents work",
+    "stackLabel": "What I work with",
+    "moreHeading": "More things I made",
+    "more": ["tabelo", "panoram", "moon-uniform", "delediario", "leve", "batuque"],
+    "moreLink": "See all projects"
+  },
+  "ai": {
+    "title": "AI agents",
+    "documentTitle": "AI agents and developer tools",
+    "description": "How I run a team of coding agents: orchestration, a human in the loop, guardrails, and evals. Also Croqui, a design plugin for Claude.",
+    "lede": "I build software with a team of coding agents. I also build the system that makes their work safe to release.",
+    "system": "Workbench is my set of {skills} skills for Claude Code. They set up a repository, write the issues, plan, implement, review, and release.",
+    "rulesHeading": "What makes it work",
+    "rules": [
+      {
+        "name": "Orchestration",
+        "text": "A coordinator splits the work between agents. Each one gets its own branch, so nobody overwrites anybody."
+      },
+      {
+        "name": "Human in the loop",
+        "text": "When an agent is not sure, it stops and asks. The question goes to my Inbox, an app I built, and I answer it from my phone."
+      },
+      {
+        "name": "Guardrails",
+        "text": "If a script can do a step, a script does it, and a hook stops the agent that tries by hand. Every skill has a written limit on what it may change."
+      },
+      {
+        "name": "Evals",
+        "text": "A skill is code too. When I change one, its evals run before the change lands."
+      },
+      {
+        "name": "Context engineering",
+        "text": "An agent opens only the guides its task needs. When it stops, it leaves a short note with its sources for the next one."
+      },
+      {
+        "name": "Monitoring",
+        "text": "A small test change travels the whole chain on a schedule. If a step breaks, I get a message that names it."
+      }
+    ],
+    "workHeading": "At work",
+    "work": [
+      "At ITX I built a toolkit for our coding agent. Its skills take a ticket from the brief to a verified change, and MCP servers connect it to the issue tracker, the wiki, and the code.",
+      "ITX recognized me for innovation in January 2026."
+    ],
+    "workLink": "See my experience"
   },
   "projects": {
     "title": "Projects",
-    "lede": "Apps and tools I build and maintain, a few of them not published yet. Each published one links to a live version, or to its source code when the code is public.",
-    "note": "Ranked by real use, availability and recent work. Retired, older and study projects are under Earlier work.",
-    "description": "Web, macOS and iOS apps by Marton Paulo, plus a browser extension, e-ink tablet plugins, a typeface and the skills his coding agents follow.",
-    "listHeading": "All projects",
-    "filterLabel": "Filter by subject",
-    "filterAll": "Everything",
-    "subjectNote": "Only the {subject} projects, ranked by real use, availability and recent work.",
-    "subjectDescription": "Marton Paulo's {subject} projects, ranked by real use, each with its platform, its stack and a live demo or source code where there is one.",
-    "subjectListHeading": "All {subject} projects",
-    "stars": "{count} stars",
-    "starsLabel": "{count} stars on GitHub",
-    "downloads": "{count} downloads"
+    "documentTitle": "Mac apps, web apps, and AI tools",
+    "lede": "These are the {shown} projects with something to show, out of the {maintained} I maintain. Each page has a small version you can try, so you do not have to install anything.",
+    "description": "Products by Marton Paulo, from a macOS window switcher to a design plugin for Claude. Try them or read the code.",
+    "caption": "All projects. The titles of two columns sort the table.",
+    "columns": {
+      "picture": "Picture",
+      "name": "Name",
+      "what": "What it is",
+      "full": "The full version",
+      "issues": "Issues closed"
+    },
+    "full": {
+      "open": "Open it now",
+      "package": "Add it to your app",
+      "ask": "Ask me to show it"
+    },
+    "noIssues": "new",
+    "source": "Counted on GitHub on {date}. An issue is one piece of work: a feature, a fix, or a question.",
+    "earlierNote": "Older and retired projects are on their own page.",
+    "earlierLink": "See earlier work"
   },
   "project": {
     "description": "{tagline} Built by {author} with {stack}.",
@@ -37,52 +169,60 @@
     "descriptionSource": "Source code on GitHub.",
     "builtWith": "Built with",
     "year": "Year",
-    "status": "Status",
-    "maintained": "Maintained",
-    "archived": "Archived: it still runs, but I no longer maintain it.",
-    "discontinued": "Discontinued",
-    "discontinuedOn": "Discontinued in {month}.",
-    "alternative": "Alternative:",
-    "open": "Open",
-    "source": "Source",
-    "package": "Package",
+    "what": "What it is",
+    "downloads": "Downloads",
+    "stars": "Stars on GitHub",
+    "issues": "Issues closed",
+    "open": "Open {name}",
+    "source": "Source code",
+    "package": "Swift package",
+    "ask": "Ask me to show it",
+    "about": "About {name}",
+    "problem": "The problem",
+    "built": "What I built",
+    "decided": "What I decided",
     "siblingsLabel": "Other projects",
-    "newer": "Newer",
-    "older": "Older"
+    "newer": "Previous: {name}",
+    "older": "Next: {name}"
   },
   "about": {
-    "title": "About",
-    "description": "{name}, {role} based in Latin America and Spain, working with US and European teams in Java, React and Swift.",
+    "title": "Experience",
+    "documentTitle": "Experience, stack, and languages",
+    "description": "{years} years in software at ITX, Wiley, and others. Java, .NET, React, and AI agents. Works in English, Spanish, and Portuguese.",
     "biographyLabel": "Biography",
-    "nowHeading": "Lately",
-    "workHeading": "Work history",
-    "workRole": "{title}, {employer}. {summary}",
-    "workEmployerNote": "{employer}, {note}",
+    "workHeading": "Where I have worked",
+    "workColumns": {
+      "when": "When",
+      "where": "Where",
+      "what": "What I did"
+    },
     "workPeriod": "{from} to {to}",
     "workNow": "now",
     "stackHeading": "What I work with",
     "languagesHeading": "Languages",
-    "interestsHeading": "Off the keyboard"
+    "educationHeading": "Education",
+    "recognitionHeading": "Recognition",
+    "certificate": "Certificate: {name}"
   },
   "contact": {
-    "title": "Get in touch",
-    "lede": "Email me about a full stack or AI role, or about one of my projects. I'm based in Latin America and Spain and work with teams in the United States and Europe. I can work the hours of any time zone a team needs. My work history is on LinkedIn, and my public code is on GitHub.",
-    "colophon": "© {year} {name}. Set in Gabarito and Figtree. Built with Astro from a few JSON files.",
+    "title": "Let's talk",
+    "lede": "Send me an email about a role, a contract, or one of my projects. English, Spanish, and Portuguese all work.",
+    "colophon": "© {year} {name}. Built with Astro.",
     "sourceLink": "Source on GitHub",
     "reportLink": "Report a bug",
     "reportTitle": "Portfolio: "
   },
   "earlier": {
-    "tab": "Earlier work",
     "title": "Earlier work",
-    "note": "Retired products, older projects and course exercises. Each one is dated by the years I worked on it, and most still run in the archive as I left them.",
-    "description": "Earlier work by Marton Paulo: retired products, older projects and course exercises, each dated by when it was built.",
-    "listHeading": "All earlier work"
+    "lede": "Retired products, older projects, and course exercises. Each one is dated by the years I worked on it, and most still run in the archive as I left them.",
+    "description": "Earlier work by Marton Paulo: retired products, older projects, and course exercises, each dated by when it was built.",
+    "listHeading": "All earlier work",
+    "back": "See the current projects"
   },
   "privacy": {
     "title": "Privacy policy",
     "documentTitle": "{name} privacy policy",
-    "description": "How {name} uses Google user data: what it reads, where it is kept, who receives it and how to remove its access.",
+    "description": "How {name} uses Google user data: what it reads, where it is kept, who receives it, and how to remove its access.",
     "updated": "Last updated: {date}.",
     "projectLink": "Privacy policy",
     "scopesLabel": "Permissions:",
@@ -108,7 +248,7 @@
       "after": ", including the Limited Use requirements."
     },
     "website": [
-      "This page is part of martonpaulo.com, a static site hosted by GitHub Pages. The site sets no cookies, runs no analytics and has no forms. GitHub may keep technical logs of each visit, such as the IP address, under its own privacy statement."
+      "This page is part of martonpaulo.com, a static site hosted by GitHub Pages. The site sets no cookies, runs no analytics, and has no forms. GitHub may keep technical logs of each visit, such as the IP address, under its own privacy statement."
     ],
     "contact": "Questions about this policy, or a request to delete data:",
     "changes": "When {name}'s use of Google data changes, this page changes first, with a new date at the top.",
@@ -124,47 +264,28 @@
   },
   "kinds": {
     "web": {
-      "one": "Web app",
-      "many": "Web apps"
+      "one": "Web app"
     },
     "macos": {
-      "one": "macOS app",
-      "many": "macOS apps"
+      "one": "macOS app"
     },
     "ios": {
-      "one": "iOS app",
-      "many": "iOS apps"
+      "one": "iOS app"
     },
     "typeface": {
-      "one": "Typeface",
-      "many": "Typefaces"
+      "one": "Typeface"
     },
     "library": {
-      "one": "Library",
-      "many": "Libraries"
+      "one": "Library"
     },
     "extension": {
-      "one": "Browser extension",
-      "many": "Browser extensions"
+      "one": "Browser extension"
     },
     "supernote": {
-      "one": "Supernote",
-      "many": "Supernote tools"
+      "one": "Supernote"
     },
     "cli": {
-      "one": "Command-line tool",
-      "many": "Command-line tools"
-    }
-  },
-  "subjects": {
-    "productivity": {
-      "tab": "Productivity"
-    },
-    "design": {
-      "tab": "Design"
-    },
-    "learning": {
-      "tab": "Learning"
+      "one": "Command-line tool"
     }
   }
 }

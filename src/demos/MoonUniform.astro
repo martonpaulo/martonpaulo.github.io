@@ -1,0 +1,19 @@
+---
+import "./demos.scss";
+import "./MoonUniform.scss";
+
+import { moonUniform as words } from "../../db/demos.json";
+
+/** The visitor's words in Moon Uniform, as large as the space allows. */
+const MAX_LETTERS = 14;
+---
+
+<div class="demo moon" data-demo="moon-uniform">
+  <p class="moon__words" aria-hidden="true" data-part="words">{words.words}</p>
+  <label class="moon__field">
+    <span class="demo-label">{words.label}</span>
+    <input maxlength={MAX_LETTERS} value={words.words} autocomplete="off" data-part="field" />
+  </label>
+</div>
+
+<script src="./moon-uniform.ts"></script>

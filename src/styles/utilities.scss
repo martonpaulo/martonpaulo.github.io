@@ -1,76 +1,103 @@
+@use "./breakpoints" as bp;
+@use "./states";
+
 /* The few pieces every page repeats. */
-.container {
-  width: min(100% - 2 * var(--gutter), var(--container));
-  margin-inline: auto;
+
+/* A section: full width, its content inside the one left edge every page shares. */
+.band {
+  padding: var(--space-5) var(--gutter);
 }
 
-.lede {
-  font-size: var(--text-lg);
-  line-height: var(--leading-relaxed);
-  color: var(--text-muted);
+.band > h2 {
+  margin-bottom: var(--space-3);
 }
 
-/* Running text on the one reading measure, the block centred in its column (#89). */
-.measure {
-  max-width: var(--width-prose);
-  margin-inline: auto;
+.band--mint {
+  background: var(--mint);
 }
 
-/* The subtitle directly under a page's title, on its own width (#44). */
-.hero-summary {
-  max-width: var(--width-subtitle);
-  margin-inline: auto;
+.band--soft {
+  background: var(--mint-soft);
 }
 
-.muted {
-  color: var(--text-muted);
+/* A section on one of the project's own two colors. */
+.band--pale {
+  --accent: var(--deep);
+
+  background: var(--pale);
 }
 
-/* A centered column of stacked children: heroes, section openers, contact. */
-.stack-center {
+.band--deep {
+  @include states.on-deep;
+
+  background: var(--deep);
+}
+
+/* A project's name over its own ground, in the project's deep color. */
+.accent {
+  color: var(--accent);
+}
+
+/* Two columns from a small laptop up: a text, and beside it what proves it. */
+.split {
   display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: var(--space-3);
+  gap: var(--space-4) var(--column-gap);
 }
 
-/* A row of pill buttons or chips that wraps and stays centered. */
+.split > * {
+  min-width: 0;
+}
+
+@include bp.up("desktop") {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+  }
+
+  .split--top {
+    align-items: start;
+  }
+
+  .split--even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Running text at the reading size, filling its column. */
+.lede {
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+.lede + .lede,
+h2 + .lede {
+  margin-top: var(--space-2);
+}
+
+.note {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* A row of buttons, and a row of text links. */
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-2);
-  list-style: none;
+  gap: 0.75rem;
 }
 
-/* A list with a small accent dot for a bullet. */
-.dot-list {
-  list-style: none;
-  display: grid;
-  gap: var(--space-3);
-  color: var(--text);
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-top: var(--space-2);
 }
 
-.dot-list > li {
-  position: relative;
-  padding-left: var(--space-4);
-}
-
-.dot-list > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.65em;
-  width: var(--space-2);
-  height: var(--space-2);
-  border-radius: 50%;
-  background: var(--primary);
-}
-
-/* Vertical rhythm between top-level page sections. */
-.section + .section {
-  margin-top: var(--space-6);
+@include bp.below("tablet") {
+  .actions > .button {
+    flex: 1 1 auto;
+  }
 }
 
 /* A word that must not break across lines, such as «e-ink» (#87). */
@@ -85,7 +112,7 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }

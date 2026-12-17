@@ -1,0 +1,78 @@
+---
+import "./Stage.scss";
+
+import Fallback from "../demos/Fallback.astro";
+import MoonUniform from "../demos/MoonUniform.astro";
+import Tabelo from "../demos/Tabelo.astro";
+import WindowHop from "../demos/WindowHop.astro";
+import Workbench from "../demos/Workbench.astro";
+import { getCopy, getPerson, getProjectsBySlug } from "../lib/db";
+import { projectColors } from "../lib/projects";
+import NamedList from "./NamedList.astro";
+import ProjectArt from "./ProjectArt.astro";
+import ProjectLinks from "./ProjectLinks.astro";
+import TextLink from "./TextLink.astro";
+
+/**
+ * The opening of the home page: the visitor says what they need built, and one real thing answers.
+ * Every answer is in the page; Stage.ts only chooses which one shows, and without a script all do.
+ */
+const { home } = await getCopy();
+const { backEnd } = await getPerson();
+/** The one need whose answer is work, not a project of db/projects.json. */
+const API = "api";
+const projects = await getProjectsBySlug(home.needs.map(({ id }) => id).filter((id) => id !== API));
+const panels = home.needs.map((need) => ({
+  ...need,
+  project: projects.find(({ slug }) => slug === need.id),
+}));
+---
+
+<div class="stage" data-stage>
+  <h2 id="stage-heading" class="stage__question">{home.ask}</h2>
+  <div class="stage__needs" role="group" aria-labelledby="stage-heading">
+    {
+      panels.map(({ id, label }, index) => (
+        <button class="stage__need" type="button" aria-pressed={`${index === 0}`} data-need={id}>
+          {label}
+        </button>
+      ))
+    }
+  </div>
+  {
+    panels.map(({ id, text, project }, index) => (
+      <div
+        class="stage__panel"
+        style={project && projectColors(project)}
+        hidden={index > 0}
+        data-answer={id}
+      >
+        <p class="lede">{text}</p>
+        <div class="stage__proof">
+          {id === "workbench" && <Workbench />}
+          {id === "windowhop" && <WindowHop />}
+          {id === "tabelo" && <Tabelo />}
+          {id === "moon-uniform" && <MoonUniform />}
+          {project && (id === "tabelo" || id === "moon-uniform") && <Fallback project={project} />}
+          {project && id === "delediario" && (
+            <ProjectArt slug={id} size="half" alt={project.page.alt} />
+          )}
+          {id === API && (
+            <div class="demo-panel">
+              <NamedList items={backEnd} look="rows" />
+            </div>
+          )}
+        </div>
+        {project ? (
+          <ProjectLinks project={project} />
+        ) : (
+          <p class="links">
+            <TextLink href="#teams">{home.workLink}</TextLink>
+          </p>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<script src="./Stage.ts"></script>

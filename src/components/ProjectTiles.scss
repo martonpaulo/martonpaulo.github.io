@@ -1,0 +1,111 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+.project-link {
+  @include states.named-link(".project-link__name");
+
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  text-decoration: none;
+}
+
+.project-link__art {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  background: var(--pale);
+  border-radius: var(--radius-md);
+
+  img {
+    width: auto;
+    max-width: 84%;
+    max-height: 84%;
+    object-fit: contain;
+  }
+}
+
+.project-link__text {
+  line-height: 1.4;
+}
+
+.project-link__name {
+  margin-bottom: 0.25rem;
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.15em;
+}
+
+.project-link__tagline {
+  color: var(--text-muted);
+}
+
+/* A list of names, each with a small drawing. */
+.project-tiles {
+  display: grid;
+  gap: 0 clamp(2rem, 5vw, 6rem);
+
+  .project-link {
+    padding-block: var(--space-2);
+    border-bottom: var(--hairline) solid var(--border);
+  }
+
+  .project-link__art {
+    height: 4.75rem;
+  }
+}
+
+/* Three apps, each with a drawing large enough to read. On a phone they are rows. */
+.project-cards {
+  display: grid;
+  gap: var(--space-3);
+
+  .project-link {
+    grid-template-columns: 7.25rem minmax(0, 1fr);
+  }
+
+  .project-link__art {
+    aspect-ratio: 1;
+    padding: 12%;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      filter: var(--shadow-art);
+    }
+  }
+}
+
+@include bp.up("tablet") {
+  .project-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    .project-link {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 0.875rem;
+    }
+
+    .project-link__art {
+      border-radius: var(--radius-lg);
+    }
+  }
+}
+
+@include bp.up("desktop") {
+  .project-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .project-link {
+      grid-template-columns: 8.25rem minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+
+    .project-link__art {
+      height: 6rem;
+    }
+  }
+}

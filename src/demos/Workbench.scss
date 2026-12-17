@@ -1,0 +1,112 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+/* A terminal window, in the colors a terminal has. */
+.terminal {
+  @include states.on-deep;
+
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #141722;
+  color: #e8eaf0;
+  font:
+    400 clamp(0.84rem, 1.12vw, 1.15rem) / 1.75 ui-monospace,
+    Menlo,
+    monospace;
+
+  .actions {
+    margin-top: 0.875rem;
+  }
+
+  .button {
+    padding-inline: clamp(0.625rem, 1.4vw, 1.25rem);
+    font-size: 1rem;
+  }
+}
+
+.terminal__dots {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.875rem 1.125rem;
+  background: #22252f;
+
+  i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+
+  i:nth-child(2) {
+    background: #febc2e;
+  }
+
+  i:nth-child(3) {
+    background: #28c840;
+  }
+}
+
+.terminal__screen {
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
+.terminal__lane {
+  display: grid;
+  grid-template-columns: 2ch 13ch minmax(0, 1fr);
+  gap: 0 1.5ch;
+  white-space: nowrap;
+}
+
+.terminal__prompt {
+  color: #4fd1a5;
+}
+
+.terminal__muted {
+  color: #a3a9b8;
+}
+
+.terminal__landed {
+  color: #5ad08a;
+}
+
+.terminal__working {
+  color: #f2b94b;
+}
+
+.terminal__asking {
+  color: #8ab8ff;
+}
+
+.terminal__inbox {
+  min-height: 10.5em;
+  padding-top: 1.2em;
+}
+
+.terminal__note {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+@include bp.below("tablet") {
+  // A lane fits one line on the narrowest phone, 320 px wide.
+  .terminal {
+    font-size: clamp(0.6875rem, 3.55vw, 0.84rem);
+  }
+}
+
+// The terminal's own width decides whether a lane has room for what it did before.
+.terminal {
+  container-type: inline-size;
+}
+
+@container (width < 31rem) {
+  .terminal__wide {
+    display: none;
+  }
+}
+
+@container (width >= 31rem) {
+  .terminal__lane {
+    grid-template-columns: 7ch 14ch 14ch minmax(0, 1fr);
+  }
+}

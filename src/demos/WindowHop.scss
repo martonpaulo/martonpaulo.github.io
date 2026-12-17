@@ -1,0 +1,88 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+.window-picture {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+
+  img {
+    width: auto;
+    margin: auto;
+    filter: var(--shadow-art);
+  }
+}
+
+/* The panel of the app: pale windows, and the one in focus on WindowHop's own blue. */
+.window-switcher {
+  @include states.on-light;
+
+  --focus-fill: #1d4ed8;
+  --focus-ink: var(--paper);
+
+  width: min(61.25rem, 100vw - 2rem);
+  padding: clamp(0.875rem, 2.5vw, 1.75rem);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: #eef2fb;
+  box-shadow: var(--shadow-panel);
+
+  &::backdrop {
+    background: rgb(15 33 26 / 60%);
+  }
+
+  > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+.window-switcher__window {
+  @include states.transition;
+  @include states.option;
+
+  display: block;
+  height: 100%;
+  padding: 0.625rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-snug);
+  text-align: center;
+  text-decoration: none;
+
+  &:focus {
+    outline: none;
+    background-color: var(--focus-fill);
+    color: var(--focus-ink);
+  }
+}
+
+.window-switcher__picture {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--pale);
+
+  img {
+    width: auto;
+    max-width: 86%;
+    max-height: 86%;
+    object-fit: contain;
+  }
+}
+
+@include bp.up("tablet") {
+  .window-switcher > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+}

@@ -1,4 +1,4 @@
-// Labels read as plain words (#61): no bracket around an eyebrow, and several items in one label
+// Labels read as plain words (#61): no bracket around a label, and several items in one label
 // joined by the one separator in src/lib/copy.ts, never by a middle dot.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -25,31 +25,24 @@ test("no style draws a bracket around a label", async () => {
 });
 
 test("no label text in db/copy.json or the components uses a middle dot divider", async () => {
-  const sources = ["db/copy.json", "src/lib/person.ts", "src/components/KindLabels.astro"];
+  const sources = ["db/copy.json", "db/person.json", "src/lib/person.ts", "src/lib/projects.ts"];
   for (const path of sources) assert.doesNotMatch(await read(path), / · /, path);
 });
 
 // `pnpm validate` tests before it builds, so this part runs only when a build is present.
 const built = new URL("dist/", root);
 test(
-  "no built eyebrow holds a bracket or a middle dot",
+  "no built page divides its words with a middle dot",
   { skip: !existsSync(new URL("index.html", built)) && "no build in dist/" },
   async () => {
     const pages = (await readdir(built, { recursive: true })).filter((path) =>
       path.endsWith(".html"),
     );
-    let eyebrows = 0;
+    assert.ok(pages.length > 0, "no page in dist/");
     for (const path of pages) {
       const html = await readFile(new URL(path, built), "utf8");
-      for (const match of html.matchAll(/class="[^"]*\beyebrow\b[^"]*"[^>]*>/g)) {
-        // The label's text: up to the next block or link boundary, its inner spans stripped.
-        const after = html.slice(match.index + match[0].length);
-        const end = after.search(/<\/?(?:p|div|h[1-6]|a|header|article)\b/);
-        const text = after.slice(0, end < 0 ? undefined : end).replace(/<[^>]+>/g, "");
-        eyebrows += 1;
-        assert.doesNotMatch(text, /[·[\]]/, `${path}: ${text}`);
-      }
+      const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, "");
+      assert.doesNotMatch(text, / · /, path);
     }
-    assert.ok(eyebrows > 0, "no eyebrow found in dist/");
   },
 );

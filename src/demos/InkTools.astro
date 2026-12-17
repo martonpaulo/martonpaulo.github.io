@@ -1,0 +1,29 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./InkTools.scss";
+
+import { inkTools as words } from "../../db/demos.json";
+
+/** A page of e-ink to draw on, with Smart Pen's own idea: shapes become clean, writing stays. */
+---
+
+<div class="demo ink" data-demo="ink-tools">
+  <canvas class="ink__page" role="img" aria-label={words.page} data-part="page"></canvas>
+  <div>
+    <p class="ink__says lede" aria-live="polite" data-part="says">{words.start}</p>
+    <div class="actions">
+      {
+        Object.entries(words.shapes).map(([shape, name]) => (
+          <button class="button" type="button" data-part="shape" data-shape={shape}>
+            {name}
+          </button>
+        ))
+      }
+      <button class="button" type="button" data-part="clear">{words.clear}</button>
+    </div>
+    <p class="ink__note">{words.note}</p>
+  </div>
+</div>
+
+<script src="./ink-tools.ts"></script>

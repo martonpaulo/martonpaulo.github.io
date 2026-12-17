@@ -2,14 +2,22 @@
 // Tokens stay CSS custom properties because they are read at runtime.
 @use "sass:map";
 
+// tablet: two things fit side by side. desktop: a text fits beside its demonstration.
+// ultrawide: read only by the published tokens of src/design/.
 $breakpoints: (
-  "tablet": 48rem,
-  "desktop": 64rem,
+  "tablet": 37.5rem,
+  "desktop": 62.5rem,
   "ultrawide": 112rem,
 );
 
 @mixin up($name) {
   @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin below($name) {
+  @media (max-width: calc(map.get($breakpoints, $name) - 0.02px)) {
     @content;
   }
 }

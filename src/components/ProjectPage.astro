@@ -1,0 +1,148 @@
+---
+import "../styles/pages/project.scss";
+
+import Demo from "../demos/Demo.astro";
+import Base from "../layouts/Base.astro";
+import { fill } from "../lib/copy";
+import {
+  getCopy,
+  getCurrentProjects,
+  getFigures,
+  getLinks,
+  getPrivacyOf,
+  getSite,
+} from "../lib/db";
+import { projectShareImage } from "../lib/images";
+import { isEmailLink } from "../lib/links";
+import { privacyPath } from "../lib/privacy";
+import {
+  pagePath,
+  projectColors,
+  projectDescription,
+  projectFacts,
+  projectLinks,
+  siblingsOf,
+} from "../lib/projects";
+import { softwareNode } from "../lib/seo";
+import Button from "./Button.astro";
+import FactList from "./FactList.astro";
+import NamedList from "./NamedList.astro";
+import ProjectArt from "./ProjectArt.astro";
+import TextLink from "./TextLink.astro";
+import WholeWords from "./WholeWords.astro";
+
+/**
+ * A current project's page, the same at either of its addresses (src/lib/targets.ts): what it is, a
+ * small version to try, and why and how it was made.
+ */
+interface Props {
+  slug: string;
+}
+
+const site = await getSite();
+const { ai, kinds, privacy: privacyCopy, project: copy } = await getCopy();
+const projects = await getCurrentProjects();
+const index = projects.findIndex(({ slug }) => slug === Astro.props.slug);
+const project = projects[index]!;
+const { newer, older } = siblingsOf(projects, index);
+const { name, slug, page } = project;
+
+const links = projectLinks(project, copy);
+const email = (await getLinks()).find(isEmailLink)!;
+// A project whose app signs in to Google says why, and links its privacy policy (#113).
+const privacy = await getPrivacyOf(slug);
+// Workbench's story counts its skills, the one number of a story.
+const { skills } = await getFigures();
+const story = [
+  { heading: copy.problem, text: page.story.problem },
+  { heading: copy.built, text: fill(page.story.built, { skills }) },
+  { heading: copy.decided, text: page.story.decided },
+];
+
+// The small versions that shine on a dark ground; the others stand on the project's pale color.
+const DARK_GROUND = ["windowhop", "atlastint", "workbench", "batuque", "lights", "leve"];
+const ground = DARK_GROUND.includes(slug) ? "band--deep" : "band--pale";
+// The small version of these two opens on the project's own picture, right under the header.
+const showsArt = !["macdatepicker", "windowhop"].includes(slug);
+---
+
+<Base
+  title={`${name}, ${page.noun}`}
+  description={projectDescription(project, copy, site.name)}
+  ogType="article"
+  ogImage={projectShareImage(slug)}
+  jsonLd={[softwareNode(site, project)]}
+>
+  <article style={projectColors(project)}>
+    <header class="project-header">
+      <div class:list={[showsArt && "split"]}>
+        <div>
+          <h1 class="project-header__name">{name}</h1>
+          <p class="lede"><WholeWords text={project.tagline} /></p>
+          <div class="project-header__actions actions">
+            {
+              links.map((link, order) => (
+                <Button href={link.url} variant={order === 0 ? "primary" : "quiet"} external>
+                  {link.label}
+                </Button>
+              ))
+            }
+            {
+              links.length === 0 && (
+                <Button href={email.url} variant="primary">
+                  {copy.ask}
+                </Button>
+              )
+            }
+          </div>
+          {project.note && <p class="project-header__note">{project.note}</p>}
+        </div>
+        {showsArt && <ProjectArt slug={slug} size="half" alt={page.alt} eager />}
+      </div>
+    </header>
+
+    <section class={`band ${ground}`} aria-labelledby="demo-heading">
+      <h2 id="demo-heading">{page.demo.title}</h2>
+      <Demo project={project} />
+      {
+        slug === "workbench" && (
+          <div class="project-rules">
+            <h2>{ai.rulesHeading}</h2>
+            <NamedList
+              items={ai.rules.map((rule) => ({ name: rule.name, detail: rule.text }))}
+              look="grid"
+            />
+          </div>
+        )
+      }
+    </section>
+
+    <div class="band">
+      <div class="project-story">
+        {
+          story.map(({ heading, text }) => (
+            <section>
+              <h2>{heading}</h2>
+              <p class="lede">{text}</p>
+            </section>
+          ))
+        }
+      </div>
+      {
+        privacy && (
+          <p class="project-privacy">
+            {privacy.why} <TextLink href={privacyPath(project)}>{privacyCopy.projectLink}</TextLink>
+          </p>
+        )
+      }
+      <div class="project-facts">
+        <FactList facts={projectFacts(project, copy, kinds)} layout="across" />
+      </div>
+    </div>
+  </article>
+
+  <nav class="project-siblings" aria-label={copy.siblingsLabel}>
+    <TextLink href={pagePath(newer)}>{fill(copy.newer, { name: newer.name })}</TextLink>
+    <TextLink href={pagePath(older)}>{fill(copy.older, { name: older.name })}</TextLink>
+  </nav>
+</Base>

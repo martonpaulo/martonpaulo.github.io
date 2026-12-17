@@ -23,6 +23,8 @@ const TYPES = {
   ".webp": "image/webp",
   ".avif": "image/avif",
   ".woff2": "font/woff2",
+  ".json": "application/json",
+  ".m4a": "audio/mp4",
 };
 
 /** The content type a file is served with. */

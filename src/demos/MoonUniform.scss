@@ -1,0 +1,50 @@
+@use "../styles/breakpoints" as bp;
+
+@font-face {
+  font-family: "Moon Uniform";
+  src: url("./assets/MoonUniform-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+.moon {
+  container-type: inline-size;
+}
+
+/* A letter of Moon Uniform is a little narrower than its size, so the words always fit one line. */
+.moon__words {
+  --letters: 13;
+
+  display: flex;
+  align-items: center;
+  height: clamp(4.5rem, 16cqi, 14rem);
+  overflow: hidden;
+  color: var(--accent);
+  font:
+    400 min(11rem, 100cqi / max(4.5, var(--letters) * 0.96)) / 1.1 "Moon Uniform",
+    sans-serif;
+  white-space: nowrap;
+}
+
+.moon__field {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem var(--space-2);
+  margin-top: var(--space-3);
+
+  input {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0 var(--space-2);
+    border: 0.09375rem solid var(--text);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.25rem;
+  }
+}
+
+@include bp.up("tablet") {
+  .moon__field {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}

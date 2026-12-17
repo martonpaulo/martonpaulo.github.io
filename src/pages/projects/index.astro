@@ -1,27 +1,29 @@
 ---
-import ProjectTabs from "../../components/ProjectTabs.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ProjectTable from "../../components/ProjectTable.astro";
+import TextLink from "../../components/TextLink.astro";
 import Base from "../../layouts/Base.astro";
-import { byScore, getCopy, getCurrentProjects } from "../../lib/db";
-import { countBySubject, projectRow, tabNotes } from "../../lib/projects";
+import { fill } from "../../lib/copy";
+import { getCopy, getCurrentProjects, getFigures } from "../../lib/db";
+import { roundedCount } from "../../lib/figures";
+import { earlierPath } from "../../lib/projects";
 
+const { projects: copy } = await getCopy();
 const projects = await getCurrentProjects();
-const allCopy = await getCopy();
-const { projects: copy, kinds } = allCopy;
-// One list of current projects, by score as on the home page (#43). Earlier work has its own
-// tab (#42).
-const listed = (await byScore(projects)).map((project) => projectRow(project, kinds, copy));
-const counts = countBySubject(projects);
+const figures = await getFigures();
+const lede = fill(copy.lede, {
+  shown: projects.length,
+  maintained: roundedCount(figures.projects),
+});
 ---
 
-<Base title={copy.title} description={copy.description}>
-  <ProjectTabs
-    title={copy.title}
-    lede={copy.lede}
-    current="all"
-    counts={counts}
-    note={copy.note}
-    notes={tabNotes(counts, allCopy)}
-    listHeading={copy.listHeading}
-    items={listed}
-  />
+<Base title={copy.documentTitle} description={copy.description}>
+  <PageHeader title={copy.title} lede={lede} />
+  <section class="band" aria-label={copy.title}>
+    <ProjectTable projects={projects} />
+    <p class="note">
+      {copy.earlierNote}{" "}
+      <TextLink href={earlierPath}>{copy.earlierLink}</TextLink>
+    </p>
+  </section>
 </Base>

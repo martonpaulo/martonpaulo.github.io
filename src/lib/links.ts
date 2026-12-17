@@ -20,7 +20,7 @@ export const reportBugUrl = (repository: string, title: string) =>
 export const externalLinkAttributes = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
- * The ids of the page's one copy of each new-tab note, which a link names with aria-describedby, so
- * the note stays out of the heading text crawlers and summaries read (#104). `Base.astro` renders both.
+ * The id of the page's one copy of the new-tab note, which a link names with aria-describedby, so
+ * the note stays out of the heading text crawlers and summaries read (#104). `Base.astro` renders it.
  */
-export const NEW_TAB_NOTE_ID = { site: "new-tab-site-note", page: "new-tab-note" } as const;
+export const NEW_TAB_NOTE_ID = "new-tab-note";

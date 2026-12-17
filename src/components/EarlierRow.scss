@@ -1,0 +1,64 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+// Earlier work: retired, so quieter than the current projects, yet a link like any other. The name
+// takes the muted text color, which still meets AA on the page (tests/contrast.test.mjs), and the
+// icon fades; both come back while the row is pointed at or holds focus (#43).
+.earlier-row {
+  // The one owner of the icon's size: ROW_ICON_SIZE in src/lib/images.ts follows it
+  // (tests/rows.test.mjs, #66).
+  --row-icon: 3rem;
+
+  @include states.retired-row(".earlier-row__name", ".earlier-row__icon");
+
+  display: grid;
+  grid-template-columns: var(--row-icon) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-2);
+  border-top: var(--hairline) solid var(--border);
+}
+
+.earlier-row__icon {
+  width: var(--row-icon);
+  height: var(--row-icon);
+  opacity: var(--retired-opacity);
+  transition: opacity var(--state-duration) var(--state-ease);
+}
+
+// An entry with no real app icon (#98): its initial on one plain tile, the same for every such
+// entry, so the real icons stand out as the products.
+.earlier-row__letter {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--mint-soft);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+}
+
+.earlier-row__name {
+  display: inline-block;
+  min-height: 1.75rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.earlier-row__arrow {
+  @include states.external-arrow;
+}
+
+.earlier-row__when {
+  grid-column: 2;
+}
+
+@include bp.up("tablet") {
+  .earlier-row {
+    grid-template-columns: var(--row-icon) minmax(0, 1fr) auto;
+  }
+
+  .earlier-row__when {
+    grid-column: 3;
+  }
+}

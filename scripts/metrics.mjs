@@ -1,20 +1,34 @@
-// Records each current project's GitHub figures in db/projects.json as `metrics` (#43): the
-// inputs of the score that orders the home page and the Projects list (`projectScores()` in
-// src/lib/status.ts). The build reads only these recorded numbers and never the network, so the
-// same data always gives the same order.
+// Records each current project's GitHub figures in db/projects.json as `metrics` (#43): the stars,
+// downloads and closed issues its page and the Projects table show. The build reads only these
+// recorded numbers and never the network, so the same data always gives the same pages.
 //
 //   GH_TOKEN=<token> node scripts/metrics.mjs
 //
+// It also records the whole site's figures in db/figures.json (#124): the projects he maintains, the
+// issues closed in all of them, and the skills of Workbench, with the day they were counted. Only
+// the totals are written, so no private repository is named.
+//
 // A token lets private repositories count; without one they cannot be read, and the script stops
 // rather than write a zero it did not see.
+import { writeFile } from "node:fs/promises";
+
+import { isAppFile } from "./lib/metrics.mjs";
 import { readProjects, writeProjects } from "./lib/projects-file.mjs";
 
 /** GitHub's REST API. */
 const API = "https://api.github.com/";
-/** The window of "recent activity", in days, counted back from the day the figures are read. */
-const RECENT_DAYS = 90;
-const DAY_MS = 86_400_000;
 const PAGE = 100;
+const FIGURES = new URL("../db/figures.json", import.meta.url);
+/** The repository and folder that hold the Workbench skills, one folder each. */
+const SKILLS = "repos/martonpaulo/workbench/contents/skills";
+const MAINTAINED = `query ($cursor: String) {
+  viewer {
+    repositories(first: ${PAGE}, after: $cursor, ownerAffiliations: OWNER, isFork: false, isArchived: false) {
+      pageInfo { hasNextPage endCursor }
+      nodes { issues(states: CLOSED) { totalCount } }
+    }
+  }
+}`;
 const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
 const headers = {
   accept: "application/vnd.github+json",
@@ -22,58 +36,74 @@ const headers = {
 };
 const say = (line) => process.stdout.write(`${line}\n`);
 
+function stop(what, status) {
+  process.stderr.write(`${what}: GitHub answered ${status}; nothing written\n`);
+  process.exit(1);
+}
+
 async function get(path) {
   const response = await fetch(`${API}${path}`, { headers });
-  if (!response.ok) {
-    process.stderr.write(`${path}: GitHub answered ${response.status}; nothing written\n`);
-    process.exit(1);
-  }
+  if (!response.ok) stop(path, response.status);
   return response;
 }
 
-/** How many commits the default branch holds (since `since`, when given): the last page's number. */
-async function commitCount(repo, since) {
-  const query = `per_page=1${since ? `&since=${since}` : ""}`;
-  const response = await get(`repos/${repo}/commits?${query}`);
-  const last = /[?&]page=(\d+)>; rel="last"/.exec(response.headers.get("link") ?? "");
-  return last ? Number(last[1]) : (await response.json()).length;
-}
-
-/** Every release's asset downloads, and whether any release has a file to download. */
-async function releases(repo) {
+/** The downloads of the app files of every release (#124). */
+async function appDownloads(repo) {
   let downloads = 0;
-  let release = false;
   for (let page = 1; ; page += 1) {
     const list = await (await get(`repos/${repo}/releases?per_page=${PAGE}&page=${page}`)).json();
-    for (const { assets } of list) {
-      if (assets.length) release = true;
-      for (const asset of assets) downloads += asset.download_count;
-    }
-    if (list.length < PAGE) return { downloads, release };
+    const files = list.flatMap(({ assets }) => assets).filter(({ name }) => isAppFile(name));
+    downloads += files.reduce((sum, file) => sum + file.download_count, 0);
+    if (list.length < PAGE) return downloads;
+  }
+}
+
+/** Closed issues, pull requests left out, of one repository. */
+async function closedIssues(repo) {
+  const query = encodeURIComponent(`repo:${repo} is:issue is:closed`);
+  return (await (await get(`search/issues?q=${query}`)).json()).total_count;
+}
+
+/**
+ * Every repository the token's owner maintains, his own, no fork and nothing archived, and the issues
+ * closed in all of them. One GraphQL query reads both; the search API allows too few requests.
+ */
+async function maintained() {
+  let projects = 0;
+  let closed = 0;
+  for (let cursor = null; ;) {
+    const response = await fetch(`${API}graphql`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ query: MAINTAINED, variables: { cursor } }),
+    });
+    const { data } = response.ok ? await response.json() : {};
+    if (!data) stop("the list of repositories", response.status);
+    const { nodes, pageInfo } = data.viewer.repositories;
+    projects += nodes.length;
+    for (const { issues } of nodes) closed += issues.totalCount;
+    if (!pageInfo.hasNextPage) return { projects, closedIssues: closed };
+    cursor = pageInfo.endCursor;
   }
 }
 
 const projects = await readProjects();
 const at = new Date().toISOString().slice(0, 10);
-const since = new Date(Date.parse(at) - RECENT_DAYS * DAY_MS).toISOString();
 for (const project of projects.filter((p) => p.status !== "discontinued")) {
   const repo = await (await get(`repos/${project.repo}`)).json();
-  const closed = await (
-    await get(`search/issues?q=${encodeURIComponent(`repo:${project.repo} is:issue is:closed`)}`)
-  ).json();
   const metrics = {
     stars: repo.stargazers_count,
-    forks: repo.forks_count,
-    ...(await releases(project.repo)),
-    public: !repo.private,
-    closedIssues: closed.total_count,
-    commits: await commitCount(project.repo),
-    recentCommits: await commitCount(project.repo, since),
+    downloads: await appDownloads(project.repo),
+    closedIssues: await closedIssues(project.repo),
     at,
   };
   say(`${project.slug}: ${JSON.stringify(metrics)}`);
-  delete project.stars;
   project.metrics = metrics;
 }
+// A folder is a skill; a linked one belongs to another repository and is not counted.
+const skills = (await (await get(SKILLS)).json()).filter(({ type }) => type === "dir").length;
+const figures = { at, ...(await maintained()), skills };
+say(`all projects: ${JSON.stringify(figures)}`);
 await writeProjects(projects);
+await writeFile(FIGURES, `${JSON.stringify(figures, null, 2)}\n`);
 say("metrics recorded; run pnpm format to restore the file's wrapping");

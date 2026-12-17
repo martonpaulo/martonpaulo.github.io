@@ -1,0 +1,81 @@
+@use "../styles/breakpoints" as bp;
+
+.rhythm {
+  display: grid;
+  align-items: center;
+  gap: var(--space-4) var(--column-gap);
+
+  > svg {
+    width: 100%;
+    max-height: 38.75rem;
+  }
+}
+
+.rhythm__ring {
+  fill: none;
+  stroke: #ffffff30;
+}
+
+.rhythm__dot {
+  fill: var(--paint);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--state-duration) var(--state-ease);
+
+  &.is-hit {
+    transform: scale(1.75);
+    transition-duration: 0s;
+  }
+}
+
+.rhythm__hand {
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.is-out {
+  opacity: 15%;
+}
+
+.rhythm__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: var(--space-2) var(--space-3);
+}
+
+/* Playing: a full dot. Taken out: an empty dot and a broken line around the name. */
+.rhythm__part {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 0.09375rem dashed var(--paper);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-weight: var(--weight-strong);
+
+  &::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    border: var(--rule) solid var(--paint);
+    border-radius: 50%;
+  }
+
+  &[aria-pressed="true"] {
+    border-style: solid;
+
+    &::before {
+      background: var(--paint);
+    }
+  }
+}
+
+@include bp.up("desktop") {
+  .rhythm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

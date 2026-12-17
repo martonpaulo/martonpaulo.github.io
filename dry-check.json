@@ -11,12 +11,6 @@
       "scripts/skd/**"
     ],
     "counts": {
-      "scripts/card-art/gradients.mjs": {
-        "number": 13
-      },
-      "scripts/card-art/render.mjs": {
-        "number": 5
-      },
       "src/content.config.ts": {
         "number": 4
       },
@@ -24,10 +18,7 @@
         "number": 16
       },
       "src/lib/images.ts": {
-        "number": 8
-      },
-      "src/lib/person.ts": {
-        "number": 2
+        "number": 4
       },
       "src/lib/seo.ts": {
         "url": 1
@@ -38,7 +29,7 @@
     "depth": 1,
     "exclude": ["scripts/skd/**"],
     "counts": {
-      "src": 4
+      "src": 2
     }
   },
   "documents": {

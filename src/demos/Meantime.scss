@@ -1,0 +1,74 @@
+@use "../styles/breakpoints" as bp;
+
+.clock-hours {
+  margin-block: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  line-height: 1.25;
+  letter-spacing: var(--tracking-heading);
+}
+
+.clock {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem var(--space-2);
+  padding-block: 0.75rem;
+  border-bottom: var(--hairline) solid var(--border);
+
+  time {
+    min-width: 8.6ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.6vw, 1.6rem);
+    font-weight: var(--weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.clock__day {
+  display: block;
+}
+
+.clock__bar {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 0.125rem;
+  height: 1.375rem;
+
+  i {
+    border-radius: 0.1875rem;
+    background: #e6e4ef;
+  }
+
+  .is-work {
+    background: #b9b1ea;
+  }
+
+  .is-now {
+    background: var(--deep);
+    transform: scaleY(1.25);
+  }
+}
+
+.clock-slider {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+@include bp.up("tablet") {
+  .clock {
+    grid-template-columns: minmax(0, 12.5rem) 1fr auto;
+  }
+
+  .clock__bar {
+    grid-column: auto;
+    grid-row: auto;
+    height: 2rem;
+  }
+}

@@ -5,32 +5,24 @@ import { getCopy } from "../lib/db";
 import { externalLinkAttributes } from "../lib/links";
 
 /**
- * A pill link. `primary` fills with mint; the default is a quiet outline.
- * Renders an anchor: every action on this site is a navigation.
+ * A link drawn as a button. `primary` is filled, one per view; the default is an outline. A button
+ * that acts on a small version of a project is a real <button> with the same classes.
  */
 interface Props {
   href: string;
   variant?: "primary" | "quiet";
   external?: boolean;
-  class?: string;
 }
 
-const { href, variant = "quiet", external = false, class: className } = Astro.props;
+const { href, variant = "quiet", external = false } = Astro.props;
 const { nav } = await getCopy();
 ---
 
 <a
-  class:list={["button", `button--${variant}`, className]}
+  class:list={["button", { "button--primary": variant === "primary" }]}
   href={href}
   {...external ? externalLinkAttributes : {}}
+  ><span><slot />{external && <span class="button__arrow" aria-hidden="true" />}</span>{
+    external && <span class="visually-hidden"> {nav.newTab}</span>
+  }</a
 >
-  <span class="button__label"><slot /></span>
-  {
-    external && (
-      <>
-        <span class="button__arrow" aria-hidden="true" />
-        <span class="visually-hidden">{nav.newTab}</span>
-      </>
-    )
-  }
-</a>

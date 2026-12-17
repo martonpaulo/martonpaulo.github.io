@@ -1,0 +1,51 @@
+---
+import "./demos.scss";
+import "./Panoram.scss";
+
+import { panoram as words } from "../../db/demos.json";
+
+/** The same seven messages in five apps, and then in one window, in order of time. */
+const colors = ["#128c4b", "#1f7fb8", "#b8327e", "#0a66c2", "#c5362b"];
+const color = (app: number) => `--app: ${colors[app]}`;
+---
+
+<div class="demo" data-demo="panoram">
+  <div class="demo-choices" role="group" aria-label={words.viewLabel}>
+    {
+      words.views.map((view, index) => (
+        <button class="demo-choice" type="button" aria-pressed={`${index === 0}`} data-part="view">
+          {view}
+        </button>
+      ))
+    }
+  </div>
+  <div class="inboxes" data-part="inboxes">
+    {
+      words.apps.map((app, index) => (
+        <section class="inbox" style={color(index)} data-part="app">
+          <h3>{app}</h3>
+          <ul role="list" data-part="app-list">
+            {words.messages.map(
+              (message, order) =>
+                message.app === index && (
+                  <li class="message" style={color(index)} data-part="message" data-order={order}>
+                    <b>{message.from}</b>
+                    <span class="message__app">{app}</span>
+                    <time class="note">{message.time}</time>
+                    <span class="message__text">{message.text}</span>
+                  </li>
+                ),
+            )}
+          </ul>
+        </section>
+      ))
+    }
+    <section class="inbox" data-part="one" hidden>
+      <h3>{words.window}</h3>
+      <ul role="list" data-part="one-list"></ul>
+    </section>
+  </div>
+  <p class="demo-live lede" aria-live="polite" data-part="says">{words.says[0]}</p>
+</div>
+
+<script src="./panoram.ts"></script>

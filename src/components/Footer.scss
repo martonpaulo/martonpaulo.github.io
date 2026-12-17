@@ -1,38 +1,48 @@
+@use "../styles/states";
+
 .footer {
-  padding-block: var(--space-6) var(--space-4);
+  @include states.on-deep;
+
+  padding: var(--space-5) var(--gutter) var(--space-4);
+  background: var(--green-deep);
+
+  section:focus {
+    outline: none;
+  }
+
+  .facts,
+  .actions {
+    margin-top: var(--space-4);
+  }
 }
 
-// The contact text is long running text: it takes the reading measure and stays centred (#85, #89).
-.footer .lede {
-  max-width: var(--width-prose);
-}
+.footer__mail {
+  margin-block: var(--space-2) var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-mail);
+  font-weight: var(--weight-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
 
-// The colophon's links, side by side and wrapping on a narrow screen.
-.footer__links {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: var(--space-4);
-}
+  a {
+    --state-hover-line: 0.375rem;
 
-// Each link is sized to the tappable minimum like every other control;
-// inline-flex keeps its width the width of its own text.
-.footer__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
+    color: var(--mint);
+    text-decoration-thickness: 0.1875rem;
+    text-underline-offset: 0.1em;
+
+    &:hover {
+      text-decoration-thickness: var(--state-hover-line);
+    }
+  }
 }
 
 .footer__colophon {
-  display: grid;
-  gap: var(--space-2);
-  margin-top: var(--space-6);
-  text-align: center;
-  font-size: var(--text-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  margin-top: var(--space-5);
   color: var(--text-muted);
-
-  p + p {
-    margin-top: 0;
-  }
+  font-size: var(--text-sm);
 }

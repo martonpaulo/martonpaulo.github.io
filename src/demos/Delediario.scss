@@ -1,0 +1,78 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+.exam {
+  display: grid;
+  align-items: center;
+  gap: var(--space-4) var(--column-gap);
+}
+
+.exam__phone {
+  // The buttons of the app, on its own blue.
+  --state-hover-fill: #e8eef9;
+  --state-primary-fill: #264a8f;
+  --state-primary-hover-fill: #1b3a75;
+
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 25rem;
+  min-height: 33.75rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  border: 0.5rem solid #16202f;
+  border-radius: 2.75rem;
+  background: #f7f2e7;
+
+  .button:not(.button--primary) {
+    @include states.button;
+
+    background-color: var(--paper);
+  }
+}
+
+.exam__head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: var(--weight-heading);
+}
+
+.exam__progress {
+  display: flex;
+  gap: 0.375rem;
+
+  i {
+    flex: 1;
+    height: 0.4375rem;
+    border-radius: 0.25rem;
+    background: #d8cfbb;
+  }
+
+  .is-done {
+    background: #264a8f;
+  }
+}
+
+.exam__sentence {
+  margin-block: var(--space-2);
+  font:
+    600 1.55rem / 1.35 Georgia,
+    serif;
+}
+
+.exam__gap {
+  color: #264a8f;
+}
+
+.exam__says {
+  min-height: 2lh;
+  margin-block: var(--space-1);
+  font-weight: var(--weight-strong);
+}
+
+@include bp.up("desktop") {
+  .exam {
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  }
+}

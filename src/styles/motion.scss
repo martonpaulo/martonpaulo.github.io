@@ -9,51 +9,6 @@
   animation-timing-function: var(--ease);
 }
 
-// Content rises into place on load; each child of an entering group follows the last.
-// It moves but never fades in: an element at opacity 0 is not painted, so a fade
-// kept the hero and the first tiles off screen after the first paint and made the
-// largest paint wait for the first screenshot (1996 ms on a throttled phone).
-.enter > * {
-  animation: enter var(--enter-duration) var(--ease-out) both;
-}
-
-$enter-steps: 6;
-
-@for $i from 1 through $enter-steps {
-  .enter > :nth-child(#{$i}) {
-    animation-delay: calc(#{$i - 1} * var(--enter-stagger));
-  }
-}
-
-// Anything past the staggered steps arrives together with the last one.
-.enter > :nth-child(n + #{$enter-steps + 1}) {
-  animation-delay: calc(#{$enter-steps} * var(--enter-stagger));
-}
-
-@keyframes enter {
-  from {
-    transform: translateY(var(--space-3));
-  }
-
-  to {
-    transform: none;
-  }
-}
-
-// A fade with no movement is safe for people who reduce motion (WCAG 2.3.3
-// covers motion, not opacity), so a page change still arrives softly instead
-// of flashing: the arrival keeps its fade and drops its rise; everything else
-// that moves stops.
-@keyframes enter-fade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   // Shortening durations cannot reach an animated scroll: `scroll-behavior` is
   // its own property, so an anchor keeps gliding until it is set back to `auto`.
@@ -67,24 +22,11 @@ $enter-steps: 6;
     animation: none !important;
   }
 
-  // Nothing grows, lifts or shifts on hover or press (#45); the colour and shadow cues stay.
-  :root {
-    --state-lift: none;
-    --state-press: none;
-    --state-nudge: none;
-  }
-
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-  }
-
-  .enter > * {
-    animation: enter-fade var(--enter-duration-reduced) var(--ease-out) both !important;
-    animation-duration: var(--enter-duration-reduced) !important;
-    animation-delay: 0s !important;
   }
 }

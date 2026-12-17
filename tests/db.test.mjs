@@ -1,13 +1,12 @@
 // Invariants the schema cannot express. The content loader keys projects by
 // slug, so a duplicate would silently overwrite an entry instead of failing.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import { projectKinds, retiredKinds } from "../src/lib/kinds.ts";
-import { projectSubjects } from "../src/lib/subjects.ts";
-import { hasPage } from "../src/lib/targets.ts";
-import { HOME_COUNT, homeProjects } from "../src/lib/status.ts";
+import { atRoot, hasPage } from "../src/lib/targets.ts";
 
 const read = async (name) =>
   JSON.parse(await readFile(new URL(`../db/${name}.json`, import.meta.url), "utf8"));
@@ -65,15 +64,27 @@ test("every current project records its repository and its figures", () => {
   }
 });
 
-test("the home page shows six projects, each with artwork and a tile", () => {
-  const home = homeProjects(projects, site.url);
-  assert.equal(home.length, HOME_COUNT);
-  for (const project of home) {
-    assert.ok(project.image, `${project.slug} is on the home page without an image`);
-    assert.ok(
-      project.tile || project.gradient,
-      `${project.slug} is on the home page without a tile`,
-    );
+// A page draws everything from its data (#124): its words, its two colors and its own drawing.
+// rule: PRJ-1
+test("every current project has a page and its drawing, and no retired one does", () => {
+  for (const project of projects) {
+    assert.equal(Boolean(project.page), hasPage(project), `${project.slug}: page fields`);
+    const drawing = new URL(`../src/assets/art/${project.slug}.webp`, import.meta.url);
+    assert.equal(existsSync(drawing), hasPage(project), `${project.slug}: src/assets/art/`);
+  }
+});
+
+// The home page names its projects by slug, so a retired or renamed one would fail the build late.
+// rule: PRJ-3
+test("the home page names each project once, and only current ones", () => {
+  const named = [...copy.home.cards, ...copy.home.more];
+  assert.equal(new Set(named).size, named.length, `repeated in ${named.join(", ")}`);
+  for (const slug of [
+    ...named,
+    ...copy.home.needs.map(({ id }) => id).filter((id) => id !== "api"),
+  ]) {
+    const project = projects.find((candidate) => candidate.slug === slug);
+    assert.ok(project && hasPage(project), `${slug} is no current project`);
   }
 });
 
@@ -116,27 +127,6 @@ test("a retired kind is no current kind and no project uses it (#82)", () => {
       );
     }
   }
-});
-
-// The tabs are subjects (#43): every current project has exactly one, a retired one has none, and
-// every subject has a current project, so no tab is empty.
-// rule: PRJ-10
-test("every current project has one subject, and every subject a current project", () => {
-  for (const project of projects) {
-    const current = project.status !== "discontinued";
-    if (current) {
-      assert.ok(projectSubjects.includes(project.subject), `${project.slug} has no subject`);
-    } else {
-      assert.equal(project.subject, undefined, `${project.slug} is retired, yet has a subject`);
-    }
-  }
-  for (const subject of projectSubjects) {
-    assert.ok(
-      projects.some((project) => project.status !== "discontinued" && project.subject === subject),
-      `subject ${subject} has no current project, so its tab would be empty`,
-    );
-  }
-  assert.deepEqual(Object.keys(copy.subjects).sort(), [...projectSubjects].sort());
 });
 
 test("a project whose kinds come from its repository records the file they come from", () => {
@@ -201,7 +191,7 @@ test("a discontinued project says when and why it stopped, and no other project 
   }
 });
 
-// A project page is at /<slug>/ (#57), beside the site's own pages and the paths GitHub serves for
+// The page of a project with no site of its own is at /<slug>/ (#57, #124), beside the site's own pages and the paths GitHub serves for
 // each public repository with a site of its own (martonpaulo.com/<repository> redirects to it), so
 // a page's slug may be none of them.
 // shortcut: the repositories are those the data names with a public source and a site (every
@@ -228,7 +218,7 @@ test("no project page takes a path the site or a public repository already answe
       .map((project) => repository(project.links.source)),
     ...earlier.map((entry) => repository(entry.source)),
   ]);
-  for (const project of projects.filter(hasPage)) {
+  for (const project of projects.filter(hasPage).filter(atRoot)) {
     assert.ok(!taken.has(project.slug), `/${project.slug}/ is already answered`);
   }
 });

@@ -83,7 +83,7 @@
   {
     "slug": "coffee-delivery",
     "name": "Coffee Delivery",
-    "tagline": "An online coffee shop where you pick coffees, customise the order and check out.",
+    "tagline": "An online coffee shop where you pick coffees, customize the order and check out.",
     "kinds": ["web"],
     "source": "https://github.com/martonpaulo/coffee-delivery",
     "period": {
@@ -148,8 +148,8 @@
   },
   {
     "slug": "movie-list",
-    "name": "TMDB Favourites",
-    "tagline": "Browse popular films from The Movie Database and keep favourites. A course exercise.",
+    "name": "TMDB Favorites",
+    "tagline": "Browse popular films from The Movie Database and keep favorites. A course exercise.",
     "kinds": ["web"],
     "source": "https://github.com/martonpaulo/puc-minas-excercises",
     "folder": "movie-list",
@@ -207,7 +207,7 @@
   {
     "slug": "genius-memory-game",
     "name": "Genius",
-    "tagline": "A colour and sound memory game. A Digital Innovation One course exercise.",
+    "tagline": "A color and sound memory game. A Digital Innovation One course exercise.",
     "kinds": ["web"],
     "source": "https://github.com/martonpaulo/digital-innovation-one-exercises",
     "folder": "genius-memory-game",
@@ -327,7 +327,7 @@
   {
     "slug": "take-the-color",
     "name": "Take the Color",
-    "tagline": "A colour-matching game in plain JavaScript.",
+    "tagline": "A color-matching game in plain JavaScript.",
     "kinds": ["web"],
     "source": "https://github.com/martonpaulo/simple-javascript-games",
     "folder": "TakeTheColor",

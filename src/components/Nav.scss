@@ -1,104 +1,60 @@
 @use "../styles/breakpoints" as bp;
 @use "../styles/states";
 
-// The bar's height: a touch target inside the pill's padding and border.
-:root {
-  --nav-block: calc(var(--touch-target) + 2 * var(--space-1) + 2 * var(--hairline));
-}
-
-// The bar is fixed to the window, not sticky: iOS Safari moves a sticky layer on its scrolling
-// thread by its own copy of the constraints, which can go stale (WebKit bug 231953), and the bar
-// showed halfway down the page on an iPhone (#76). A fixed layer is placed against the viewport alone. The page keeps the bar's room at its top, so
-// everything starts where it did, and an in-page jump stops below the bar.
-html:has(.nav-bar) {
-  scroll-padding-top: calc(var(--nav-block) + 2 * var(--space-3));
-}
-
-body:has(> .nav-bar) {
-  padding-top: var(--nav-block);
-}
-
-.nav-bar {
-  position: fixed;
-  top: var(--space-3);
-  inset-inline: 0;
-  z-index: 10;
-
-  // A fixed element repeats on every printed page, where only the first keeps its room: in print
-  // the bar stays at the top of the first page alone (#76).
-  @media print {
-    position: absolute;
-  }
-  display: flex;
-  justify-content: center;
-  padding-inline: var(--gutter);
-  pointer-events: none;
-}
-
-.nav {
-  pointer-events: auto;
+.site-header {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border-radius: var(--radius-pill);
-  // What passes behind is veiled and dimmed in the bar's own box, by the one filter it already had,
-  // so its links never sit on a card's artwork at full strength (#48).
-  background: var(--bar-fill);
-  border: var(--hairline) solid var(--border);
-  box-shadow: var(--shadow-panel);
-  backdrop-filter: var(--bar-backdrop);
-  -webkit-backdrop-filter: var(--bar-backdrop);
+  justify-content: space-between;
+  padding: var(--space-2) var(--gutter);
+  background: var(--mint);
 }
 
-// A visitor who asks for less transparency, or for forced colours, gets a solid bar.
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .nav {
-    background: var(--bg);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
+.site-header__home {
+  @include states.named-link(".site-header__name");
 
-.nav__home {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border-radius: var(--radius-pill);
-  color: var(--primary);
-  transition: background-color var(--state-duration) var(--state-ease);
-}
-
-.nav__list {
   display: flex;
-  list-style: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+  text-decoration: none;
 }
 
-.nav__link {
-  display: inline-flex;
+.site-header__list {
+  display: flex;
+}
+
+.nav-link {
+  @include states.transition;
+  @include states.option;
+
+  display: flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding-inline: var(--space-3);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-body);
-  color: var(--text);
+  padding: 0 clamp(0.25rem, 2vw, 0.875rem);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-strong);
   text-decoration: none;
-  transition:
-    background-color var(--state-duration) var(--state-ease),
-    color var(--state-duration) var(--state-ease);
 }
 
-// Navigation items are pills too: the same hover, press and current looks as the tab row (#45).
-.nav__home,
-.nav__link {
-  @include states.pill($has-current: true);
+// On a phone the mark stands for the name, which opens the page right under it.
+@include bp.below("tablet") {
+  .site-header__name {
+    display: none;
+  }
+
+  // Four words and the mark fit a 320 px screen, the narrowest this page supports.
+  .nav-link {
+    font-size: clamp(0.875rem, 4.2vw, var(--text-base));
+  }
 }
 
 @include bp.up("tablet") {
-  .nav__link {
-    font-size: var(--text-md);
+  .site-header__list {
+    gap: 0.25rem;
   }
 }

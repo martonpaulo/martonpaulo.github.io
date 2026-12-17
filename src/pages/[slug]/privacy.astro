@@ -1,17 +1,22 @@
 ---
 import "../../styles/pages/privacy.scss";
 
-import Hero from "../../components/Hero.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { fill } from "../../lib/copy";
 import { getCopy, getLinks, getPrivacy, getProjects, getSite } from "../../lib/db";
-import { fullDate, privacyHistory } from "../../lib/privacy";
+import { fullDate } from "../../lib/dates";
+import { privacyHistory } from "../../lib/privacy";
+import { atRoot } from "../../lib/targets";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
   return (await getPrivacy()).map((policy) => {
     const project = projects.find((candidate) => candidate.slug === policy.project);
     if (!project) throw new Error(`db/privacy.json: no project ${policy.project}`);
+    // The policy is under its project's page (src/lib/privacy.ts), and this route is at the root.
+    if (!atRoot(project))
+      throw new Error(`the policy of ${project.slug} needs a route in projects/`);
     return { params: { slug: project.slug }, props: { policy, name: project.name } };
   });
 }
@@ -26,27 +31,27 @@ const website = [...copy.website, ...policy.website];
 ---
 
 <Base title={fill(copy.documentTitle, { name })} description={fill(copy.description, { name })}>
-  <Hero
+  <PageHeader
     eyebrow={name}
     title={copy.title}
     lede={fill(copy.updated, { date: fullDate(policy.updated, site.locale) })}
   />
 
-  <div class="privacy measure">
+  <div class="privacy band">
     <section class="privacy__section" aria-labelledby="what-it-does">
-      <h2 id="what-it-does" class="privacy__heading">{headings.whatItDoes}</h2>
+      <h2 id="what-it-does">{headings.whatItDoes}</h2>
       {policy.whatItDoes.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 
     <section class="privacy__section" aria-labelledby="data">
-      <h2 id="data" class="privacy__heading">{headings.data}</h2>
+      <h2 id="data">{headings.data}</h2>
       {
         policy.services.map((service) => (
           <div class="privacy__service">
             <h3 class="privacy__service-name">{service.name}</h3>
             <p>{service.use}</p>
-            <p class="privacy__scopes">
-              <span class="muted">{copy.scopesLabel}</span>{" "}
+            <p class="note">
+              {copy.scopesLabel}{" "}
               {service.scopes.map((scope, index) => (
                 <>
                   {index > 0 && ", "}
@@ -60,23 +65,23 @@ const website = [...copy.website, ...policy.website];
     </section>
 
     <section class="privacy__section" aria-labelledby="storage">
-      <h2 id="storage" class="privacy__heading">{headings.storage}</h2>
+      <h2 id="storage">{headings.storage}</h2>
       {policy.storage.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 
     <section class="privacy__section" aria-labelledby="sharing">
-      <h2 id="sharing" class="privacy__heading">{headings.sharing}</h2>
+      <h2 id="sharing">{headings.sharing}</h2>
       {policy.sharing.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 
     <section class="privacy__section" aria-labelledby="removal">
-      <h2 id="removal" class="privacy__heading">{headings.removal}</h2>
+      <h2 id="removal">{headings.removal}</h2>
       {policy.removal.map((paragraph) => <p>{paragraph}</p>)}
       <p><a href={copy.revokeLink.url}>{copy.revokeLink.label}</a></p>
     </section>
 
     <section class="privacy__section" aria-labelledby="limited-use">
-      <h2 id="limited-use" class="privacy__heading">{headings.limitedUse}</h2>
+      <h2 id="limited-use">{headings.limitedUse}</h2>
       <p>
         {fill(copy.limitedUse.before, { name })}<a href={copy.limitedUse.url}
           >{copy.limitedUse.link}</a
@@ -85,17 +90,17 @@ const website = [...copy.website, ...policy.website];
     </section>
 
     <section class="privacy__section" aria-labelledby="website">
-      <h2 id="website" class="privacy__heading">{headings.website}</h2>
+      <h2 id="website">{headings.website}</h2>
       {website.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 
     <section class="privacy__section" aria-labelledby="contact">
-      <h2 id="contact" class="privacy__heading">{headings.contact}</h2>
+      <h2 id="contact">{headings.contact}</h2>
       <p>{copy.contact} <a href={email.url}>{email.handle}</a></p>
     </section>
 
     <section class="privacy__section" aria-labelledby="changes">
-      <h2 id="changes" class="privacy__heading">{headings.changes}</h2>
+      <h2 id="changes">{headings.changes}</h2>
       <p>{fill(copy.changes, { name })}</p>
       <p><a href={privacyHistory(site.repository)}>{copy.historyLink}</a></p>
     </section>

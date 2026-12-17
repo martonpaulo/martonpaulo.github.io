@@ -1,0 +1,85 @@
+---
+import "./ProjectTable.scss";
+
+import { fill } from "../lib/copy";
+import { fullDate } from "../lib/dates";
+import { getCopy, getFigures, getSite } from "../lib/db";
+import { countText } from "../lib/figures";
+import {
+  fullVersion,
+  pagePath,
+  projectColors,
+  whatItIs,
+  type CurrentProject,
+} from "../lib/projects";
+import ProjectArt from "./ProjectArt.astro";
+import WholeWords from "./WholeWords.astro";
+
+/**
+ * Every current project in one table, the one with the most closed issues first. The titles of two
+ * columns sort it with a script (ProjectTable.ts); without one they are plain words.
+ */
+interface Props {
+  projects: CurrentProject[];
+}
+
+const { projects: copy, kinds } = await getCopy();
+const site = await getSite();
+const { at } = await getFigures();
+const { columns } = copy;
+const closed = (project: CurrentProject) => project.metrics?.closedIssues ?? 0;
+const projects = [...Astro.props.projects].sort((a, b) => closed(b) - closed(a));
+---
+
+<table class="project-table" data-project-table>
+  <caption class="visually-hidden">{copy.caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col"><span class="visually-hidden">{columns.picture}</span></th>
+      <th scope="col" data-sort="name"><button class="sort-button">{columns.name}</button></th>
+      <th scope="col" class="project-table__extra">{columns.what}</th>
+      <th scope="col" class="project-table__extra">{columns.full}</th>
+      <th
+        scope="col"
+        class="project-table__extra project-table__number"
+        data-sort="closed"
+        aria-sort="descending"><button class="sort-button">{columns.issues}</button></th
+      >
+    </tr>
+  </thead>
+  <tbody>
+    {
+      projects.map((project) => (
+        <tr data-name={project.name} data-closed={closed(project)} style={projectColors(project)}>
+          <td class="project-table__picture">
+            <span>
+              <ProjectArt slug={project.slug} size="tile" />
+            </span>
+          </td>
+          <td>
+            <a class="project-table__name" href={pagePath(project)}>
+              {project.name}
+            </a>
+            <p class="project-table__tagline">
+              <WholeWords text={project.tagline} />
+            </p>
+          </td>
+          <td class="project-table__extra">{whatItIs(project, kinds)}</td>
+          <td class="project-table__extra">{fullVersion(project, copy.full)}</td>
+          <td class="project-table__extra project-table__number project-table__closed">
+            {closed(project) > 0 ? (
+              countText(closed(project))
+            ) : (
+              <span class="project-table__none">{copy.noIssues}</span>
+            )}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+<p class="project-table__source note">
+  {fill(copy.source, { date: fullDate(at, site.locale) })}
+</p>
+
+<script src="./ProjectTable.ts"></script>

@@ -1,0 +1,83 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./Workbench.scss";
+
+import { simulation, workbench as words } from "../../db/demos.json";
+import { laneStatus, START } from "./workbench-run";
+
+/** Workbench in the middle of a run: four agents at work, and one that waits for an answer. */
+interface Props {
+  /** Says under the terminal that the tasks are examples. The opening of the home page has no room. */
+  note?: boolean;
+}
+
+const { note = false } = Astro.props;
+const letter = (index: number) => "abcd"[index];
+---
+
+<div data-demo="workbench">
+  <div class="terminal">
+    <div class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="terminal__screen">
+      <p><span class="terminal__prompt">›</span> {words.command}</p>
+      <ul role="list">
+        {
+          words.lanes.map((lane, index) => {
+            const { look, now, before } = laneStatus(START, index, true);
+            return (
+              <li class="terminal__lane" data-part="lane">
+                <span class="terminal__muted">
+                  <span class="terminal__wide">{words.lane} </span>
+                  {letter(index)}
+                </span>
+                <span>{lane}</span>
+                <span class={`terminal__${look}`} data-part="now">
+                  {now}
+                </span>
+                <span class="terminal__landed terminal__wide" data-part="before">
+                  {before}
+                </span>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <div class="terminal__inbox" aria-live="polite">
+        <div data-part="question">
+          <p class="terminal__asking">{words.waiting}</p>
+          <p>{words.question}</p>
+          <div class="actions">
+            {
+              words.answers.map((answer, index) => (
+                <button
+                  class:list={["button", { "button--primary": index === 0 }]}
+                  type="button"
+                  data-part="answer"
+                >
+                  {answer}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <div data-part="chosen" hidden>
+          <p class="terminal__asking" data-part="choice"></p>
+          <p>{words.goesOn}</p>
+        </div>
+        <div data-part="finished" hidden>
+          <p class="terminal__asking">{words.empty}</p>
+          <p>{words.finished}</p>
+          <div class="actions">
+            <button class="button button--primary" type="button" data-part="again">
+              {words.again}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {note && <p class="terminal__note">{simulation}</p>}
+</div>
+
+<script src="./workbench.ts"></script>

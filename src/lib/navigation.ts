@@ -1,5 +1,5 @@
 import type { Copy } from "./copy";
-import { projectsPath } from "./projects";
+import { aboutPath, aiPath, projectsPath } from "./projects";
 
 export interface NavigationItem {
   href: string;
@@ -9,11 +9,20 @@ export interface NavigationItem {
 
 export const isHomePath = (path: string) => path === "/";
 
-/** The three destinations of the pill navigation, with the current one marked. */
-export function navigationItems(nav: Copy["nav"], path: string): NavigationItem[] {
+/**
+ * The four destinations of the menu, with the current one marked. A project's page belongs to
+ * Projects at either of its addresses (src/lib/targets.ts).
+ */
+export function navigationItems(
+  nav: Copy["nav"],
+  path: string,
+  projectPages: readonly string[],
+): NavigationItem[] {
+  const inProjects = [projectsPath, ...projectPages].some((page) => path.startsWith(page));
   return [
-    { href: projectsPath, label: nav.work, current: path.startsWith(projectsPath) },
-    { href: "/about/", label: nav.about, current: path.startsWith("/about/") },
+    { href: projectsPath, label: nav.projects, current: inProjects },
+    { href: aiPath, label: nav.ai, current: path === aiPath },
+    { href: aboutPath, label: nav.about, current: path === aboutPath },
     { href: "#contact", label: nav.contact, current: false },
   ];
 }

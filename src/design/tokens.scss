@@ -1,0 +1,192 @@
+@use "../styles/breakpoints" as bp;
+
+/*
+  The tokens published at /design/tokens.css, which the product pages read (#32, rule: COD-8). A
+  name or a value here is a contract with those sites, so it changes only with them. This site has
+  its own look since #124, in src/styles/tokens.scss, and reads nothing from this file.
+  Breakpoints cannot be variables: tablet is 48rem and ultrawide is 112rem, everywhere.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --bg: #172630;
+  --bg-glow: #2a6f8f;
+  --bg-glow-cool: #2b8a7a;
+  --surface: rgb(255 255 255 / 6%);
+  --surface-strong: rgb(255 255 255 / 12%);
+  --border: rgb(255 255 255 / 14%);
+  --text: #e9ebf0;
+  --text-muted: #c9d0da;
+  --heading: #f6f7f9;
+  --primary: #7fd0e6;
+  --primary-strong: #a8e2f2;
+  --focus: #ffffff;
+  /* A selection takes the accent. A phrase marked in a muted lede takes the heading's white (#90). */
+  --highlight: var(--primary);
+  --highlight-ink: var(--bg);
+  --mark-ink: var(--heading);
+  /* The mark (#110): the stack's three layers, interface on top, and the spark landing on it.
+     public/favicon.svg holds the same colours as literals, being a file served on its own. */
+  --logo-interface: var(--primary);
+  --logo-service: var(--tile-mint);
+  --logo-data: #5b7684;
+  --logo-spark: #ffffff;
+  /* An Earlier work icon at rest: greyed and faded, full again on hover and focus (#43). */
+  --retired-opacity: 60%;
+
+  /* Card tiles: a pastel background and the ink that reads on all of them.
+     A tile painted with a dark social-card gradient takes the light ink instead. */
+  --tile-ink: #16222a;
+  --tile-ink-muted: #344149;
+  --tile-ink-light: #ffffff;
+  --tile-ink-light-muted: rgb(255 255 255 / 92%);
+  --tile-lilac: #d5b8ea;
+  --tile-mint: #b3e0d0;
+  --tile-salmon: #efb9a6;
+  --tile-sky: #bdd8f5;
+  --tile-cream: #f3e8d0;
+  --tile-sage: #bfd4c8;
+  --tile-peach: #f3cfbc;
+  --tile-lavender: #cbcbf3;
+
+  /* Type */
+  --font-display: "Gabarito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+  // Only these two weights are loaded; anything else would be synthesised by the browser.
+  --weight-body: 400;
+  --weight-display: 700;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.75rem, 1.25rem + 1.5vw, 2.25rem);
+  --text-2xl: clamp(2.5rem, 1.5rem + 3.5vw, 4rem);
+  --text-3xl: clamp(3rem, 1.25rem + 6.5vw, 6.5rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.2;
+  --leading-relaxed: 1.4;
+  --leading-body: 1.6;
+  --tracking-body: -0.01em;
+  --tracking-display: -0.03em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Space: a doubling scale on a 0.25rem base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+  --space-5: 4rem;
+  --space-6: 8rem;
+
+  /* Shape */
+  --hairline: 0.0625rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999rem;
+  --shadow-card:
+    0 var(--space-3) var(--space-4) rgb(0 0 0 / 25%),
+    0 var(--space-1) var(--space-2) rgb(0 0 0 / 15%);
+  // The same two layers one step further from the page, so a hovered card
+  // reads as lifted rather than merely larger.
+  --shadow-card-raised:
+    0 var(--space-4) var(--space-5) rgb(0 0 0 / 30%),
+    0 var(--space-2) var(--space-3) rgb(0 0 0 / 20%);
+  --shadow-panel: 0 var(--space-2) var(--space-3) rgb(0 0 0 / 30%);
+  // The relief of a macOS app icon: a hairline of light on top, a tight
+  // contact shadow underneath and a soft ambient one further down.
+  --shadow-relief: drop-shadow(0 var(--hairline) 0 rgb(255 255 255 / 35%))
+    drop-shadow(0 var(--space-1) var(--space-1) rgb(0 0 0 / 22%))
+    drop-shadow(0 var(--space-3) var(--space-4) rgb(0 0 0 / 28%));
+  // The same relief without its hairline of light, for art on a dark tile (#92).
+  --shadow-relief-on-dark: drop-shadow(0 var(--space-1) var(--space-1) rgb(0 0 0 / 22%))
+    drop-shadow(0 var(--space-3) var(--space-4) rgb(0 0 0 / 28%));
+
+  /* The floating bar (#48): the room's colour over most of what passes behind it, which is
+     blurred and dimmed in the same backdrop filter, inside the bar's own box. */
+  --bar-fill: color-mix(in srgb, var(--bg) 85%, transparent);
+  --bar-backdrop: blur(var(--space-4)) saturate(1.2) brightness(0.7);
+
+  /* Layout */
+  --container: 64rem;
+  --container-wide: 96rem;
+  // Layout blocks fill the container. Running text, long paragraphs and lists, takes the one
+  // reading measure, about 68 characters of Figtree at 18 px (#89); the centred subtitle under a
+  // page's title, .hero-summary, keeps its own width (#44).
+  --width-prose: 38rem;
+  --width-subtitle: 40rem;
+  --card-art-ratio: 16 / 10;
+  --card-icon-size: clamp(var(--space-6), 45%, calc(1.75 * var(--space-6)));
+  --touch-target: 2.75rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --glow-size: calc(6 * var(--space-6));
+  --glow-blur: var(--space-6);
+  --glow-strength: 50%;
+  --glow-strength-cool: 30%;
+  // The grain over the light (#95): fractal noise at one octave, desaturated, as one inline tile.
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-tile: 10rem;
+  --grain-opacity: 0.035;
+
+  /* Motion */
+  /* Short on purpose. A page that arrives over 700 ms with a 90 ms stagger
+     reads as a slow site, not as a considered one: the content is there, the
+     reader is just not allowed to see it yet. Everything settles within about
+     half a second now. Same scale on moon and andreo-docs. */
+  --duration: 250ms;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --grow: 1.025;
+  --press: 0.985;
+  --enter-duration: 300ms;
+  --enter-duration-reduced: 200ms;
+  --enter-stagger: 40ms;
+
+  /* Interaction states (#45). Every hover, focus, press, current and disabled look is one of these;
+     the family table of docs/design-system.md says which control family takes which, and
+     tests/states.test.mjs fails on a state rule that uses anything else. */
+  --state-duration: var(--duration);
+  --state-ease: var(--ease-out);
+  // Pills, tabs, secondary buttons and navigation items: a stronger fill and the brighter accent.
+  --state-hover-fill: var(--surface-strong);
+  --state-hover-ink: var(--primary-strong);
+  // Quiet text (a muted link, a retired row) comes up to the body text.
+  --state-hover-text: var(--text);
+  --state-hover-opacity: 1;
+  --state-primary-hover-fill: var(--primary-strong);
+  // The ring a pointer adds around a current pill, whose fill and ink a hover never changes (#52).
+  --state-hover-ring: 0 0 0 var(--space-1) var(--border);
+  // The shadow every button, primary or secondary, takes under the pointer (#58).
+  --state-button-shadow: var(--shadow-panel);
+  // Pressed: the control darkens in place, whatever its fill, and never moves.
+  --state-press-shade: inset 0 0 0 var(--radius-pill) rgb(0 0 0 / 18%);
+  // The current retired tab (Earlier work, #53): the muted text faded as the retired icons are, so
+  // it reads as current but secondary.
+  --state-retired-fill: color-mix(in srgb, var(--text-muted) var(--retired-opacity), var(--bg));
+  // The current page or tab: the accent fill, unlike any hover, and it wins over hover, focus and
+  // press (src/styles/_states.scss, #52).
+  --state-current-fill: var(--primary);
+  --state-current-ink: var(--bg);
+  // Only an image link grows, a little; a card deepens its shadow; both press back (#51).
+  --state-lift: scale(var(--grow));
+  --state-lift-shadow: var(--shadow-card-raised);
+  --state-press: scale(var(--press));
+  // The mark's shadow steps one hairline away on hover, its one gesture.
+  --state-nudge: translate(var(--hairline), var(--hairline));
+  // Focus: one ring on every background, never removed without a replacement.
+  --focus-ring: calc(3 * var(--hairline)) solid var(--focus);
+  --focus-ring-offset: calc(3 * var(--hairline));
+  // Disabled: faded, still announced, no hover.
+  --state-disabled-opacity: 45%;
+}
+
+@include bp.up("ultrawide") {
+  :root {
+    --container: var(--container-wide);
+  }
+}

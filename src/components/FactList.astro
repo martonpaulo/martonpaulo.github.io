@@ -1,0 +1,23 @@
+---
+import "./FactList.scss";
+
+/** What a recruiter looks for first, or the facts of a project: a label over its value, in columns. */
+interface Props {
+  facts: { label: string; value: string }[];
+  /** How many columns from a small laptop up; a phone has two. */
+  layout: "beside" | "across";
+}
+
+const { facts, layout } = Astro.props;
+---
+
+<dl class:list={["facts", `facts--${layout}`]}>
+  {
+    facts.map(({ label, value }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+</dl>

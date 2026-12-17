@@ -1,0 +1,26 @@
+---
+import "./Languages.scss";
+
+import { fill, labelOf } from "../lib/copy";
+import { getCopy, getPerson } from "../lib/db";
+
+/** The languages he works in, each with its level and, when he sat one, the certificate. */
+const { languages } = await getPerson();
+const { about } = await getCopy();
+---
+
+<ul class="languages" role="list">
+  {
+    languages.map(({ name, level, cefr, certificate }) => (
+      <li>
+        <strong class="languages__name">{name}</strong>
+        <span>{labelOf([level, cefr])}</span>
+        {certificate && (
+          <span class="languages__certificate note">
+            {fill(about.certificate, { name: certificate })}
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ul>

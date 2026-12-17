@@ -1,26 +1,25 @@
 ---
 import "./Mark.scss";
 
-import { markSide, markSymbol } from "../lib/mark";
+import { markSymbol } from "../lib/mark";
 
 /**
  * The mark: three layers of full stack work and a spark landing on top (#110), drawn from
  * public/favicon.svg without its tile. It is the only logo and it stays small.
  */
-interface Props {
-  size?: number;
-  class?: string;
-}
 
-const { size = 20, class: className } = Astro.props;
-const side = markSide();
+// The symbol inside the favicon's 24 unit tile, without the tile's margin, so the mark starts at the
+// left edge every text starts at.
+const SYMBOL_BOX = "4.5 4.8 16.2 13.6";
+const WIDTH = 28;
+const HEIGHT = 24;
 ---
 
 <svg
-  class:list={["mark", className]}
-  width={size}
-  height={size}
-  viewBox={`0 0 ${side} ${side}`}
+  class="mark"
+  width={WIDTH}
+  height={HEIGHT}
+  viewBox={SYMBOL_BOX}
   aria-hidden="true"
   focusable="false"
   set:html={markSymbol()}

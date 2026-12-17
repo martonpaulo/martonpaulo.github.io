@@ -1,0 +1,61 @@
+---
+import "./demos.scss";
+
+import type { CurrentProject } from "../lib/projects";
+import AtlasTint from "./AtlasTint.astro";
+import Batuque from "./Batuque.astro";
+import CountryBadge from "./CountryBadge.astro";
+import Croqui from "./Croqui.astro";
+import Delediario from "./Delediario.astro";
+import Fallback from "./Fallback.astro";
+import InkTools from "./InkTools.astro";
+import Leve from "./Leve.astro";
+import Lights from "./Lights.astro";
+import MacDatePicker from "./MacDatePicker.astro";
+import Meantime from "./Meantime.astro";
+import MoonUniform from "./MoonUniform.astro";
+import Panoram from "./Panoram.astro";
+import Tabelo from "./Tabelo.astro";
+import TrickleTabs from "./TrickleTabs.astro";
+import WindowHop from "./WindowHop.astro";
+import Workbench from "./Workbench.astro";
+
+/**
+ * The small version of a project, or its drawing when the visitor's browser runs no script. Every
+ * current project has one: a project without it fails the build.
+ */
+interface Props {
+  project: CurrentProject;
+}
+
+const { project } = Astro.props;
+const { slug, page } = project;
+const demos = {
+  atlastint: AtlasTint,
+  batuque: Batuque,
+  "country-badge": CountryBadge,
+  croqui: Croqui,
+  delediario: Delediario,
+  "ink-tools": InkTools,
+  leve: Leve,
+  lights: Lights,
+  macdatepicker: MacDatePicker,
+  meantime: Meantime,
+  "moon-uniform": MoonUniform,
+  panoram: Panoram,
+  tabelo: Tabelo,
+  "trickle-tabs": TrickleTabs,
+};
+const name = slug as keyof typeof demos;
+const Small = demos[name];
+const beside = page.demo.text?.join(" ");
+// These three show something without a script: the switcher's picture, the terminal in the middle of
+// a run, and the two screens half and half.
+const showsAlone = ["windowhop", "workbench", "croqui"].includes(slug);
+if (!Small && !showsAlone) throw new Error(`src/demos/Demo.astro: no small version of ${slug}`);
+---
+
+{slug === "windowhop" && <WindowHop text={beside} />}
+{slug === "workbench" && <Workbench note />}
+{Small && <Small />}
+{!showsAlone && <Fallback project={project} />}

@@ -1,0 +1,237 @@
+{
+  "noScript": "This small version needs JavaScript. The picture shows the full one.",
+  "simulation": "A simulation with example tasks. Answer the question to see the agents finish.",
+  "windowhop": {
+    "open": "Switch window",
+    "openLabel": "Open the window switcher",
+    "dialog": "Switch window",
+    "hint": "Arrow keys move. Return opens. Esc closes.",
+    "close": "Close"
+  },
+  "workbench": {
+    "command": "backlog run, 4 lanes",
+    "lane": "lane",
+    "lanes": ["csv export", "focus order", "dark theme", "new packages"],
+    "steps": ["plan", "implement", "test", "review"],
+    "done": ["plan written", "code written", "tests pass"],
+    "asking": "asks you",
+    "landed": "on main",
+    "waiting": "1 question waits in the inbox",
+    "question": "Dark theme: follow the system, or have its own switch?",
+    "answers": ["Follow the system", "Its own switch"],
+    "chosen": "You chose: {answer}",
+    "goesOn": "The agent goes on. Its tests must pass like the others.",
+    "empty": "0 questions wait in the inbox",
+    "finished": "All four changes are on main.",
+    "again": "Run it again"
+  },
+  "croqui": {
+    "before": "Before",
+    "after": "After",
+    "hint": "Drag the line",
+    "slider": "Show more of the screen before or after Croqui",
+    "beforeAlt": "Before: a generic dashboard with emojis, colored cards, and charts.",
+    "afterAlt": "After: the screen says that the Vento shoe is coming back because it is too small, and what to do about it."
+  },
+  "meantime": {
+    "teamLabel": "Your team's city",
+    "teams": [
+      { "city": "New York", "zone": "America/New_York" },
+      { "city": "San Francisco", "zone": "America/Los_Angeles" },
+      { "city": "São Paulo", "zone": "America/Sao_Paulo" },
+      { "city": "London", "zone": "Europe/London" }
+    ],
+    "home": { "city": "Valencia", "zone": "Europe/Madrid" },
+    "hours": "{from} to {to} in {city} is {localFrom} to {localTo} for me. I work those hours.",
+    "midnight": "midnight",
+    "teamClock": "Your team, in {city}",
+    "myClock": "Me, in {city}",
+    "slider": "Move both clocks",
+    "now": "Back to now",
+    "working": "Your team is at work, and so am I.",
+    "off": "Your team is off, and so am I."
+  },
+  "tabelo": {
+    "gridTitle": "The table",
+    "gridLabel": "Editable table",
+    "formatLabel": "Text format",
+    "textLabel": "The same table as text",
+    "columnTitle": "Column {column} title",
+    "cell": "Row {row}, {column}",
+    "table": [
+      ["City", "Country", "Language"],
+      ["Recife", "Brazil", "Portuguese"],
+      ["Madrid", "Spain", "Spanish"],
+      ["Boston", "United States", "English"]
+    ],
+    "errors": {
+      "dashes": "The second line needs dashes, such as | --- |.",
+      "json": "The JSON is not complete yet. Check the commas and the quotes.",
+      "list": "The JSON needs a list with at least one row.",
+      "size": "This small version holds {columns} columns and {rows} rows.",
+      "cells": "Every row needs {columns} cells."
+    }
+  },
+  "atlastint": {
+    "map": "World map. Use the list of countries to color one by name.",
+    "colorLabel": "Color",
+    "colors": ["Teal", "Green", "Violet", "Yellow"],
+    "pickLabel": "Color a country by name",
+    "pick": "Choose a country",
+    "clear": "Clear the map",
+    "countOne": "1 place colored",
+    "countMany": "{count} places colored"
+  },
+  "moonUniform": {
+    "label": "Your words",
+    "words": "read by touch"
+  },
+  "macdatepicker": {
+    "beforeTitle": "Before",
+    "beforeText": "The date picker that comes with macOS",
+    "afterTitle": "After",
+    "afterText": "MacDatePicker, at the same scale. Click a day.",
+    "weekdays": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+    "previous": "Previous month",
+    "today": "Today",
+    "next": "Next month"
+  },
+  "batuque": {
+    "wheel": "A wheel with the sixteen steps of a maracatu. One ring for each instrument, and a dot for each hit.",
+    "text": "This is the marcação, a maracatu rhythm from Pernambuco. Take an instrument out to hear what it does.",
+    "partsLabel": "Instruments",
+    "parts": {
+      "alfaia": "Alfaia, the big drum",
+      "caixa": "Caixa, the snare",
+      "agbe": "Agbê, the shaker",
+      "agogo": "Agogô, the bell"
+    },
+    "play": "Play the rhythm",
+    "stop": "Stop",
+    "failed": "This browser cannot play these sounds."
+  },
+  "countryBadge": {
+    "country": "Country",
+    "background": "Background",
+    "backgroundOption": "Background {number}",
+    "badge": "{country} badge",
+    "download": "Download the badge"
+  },
+  "lights": {
+    "sky": "Forty lights drift on a dark field. Lights that are close to each other are joined by a line.",
+    "start": "Touch a light, and it tells you how it is.",
+    "listen": "Listen to a light",
+    "aloneCalm": "“Nobody is near me. I like the quiet.”",
+    "alone": "“Nobody is near me. Is anyone coming this way?”",
+    "one": "“One friend is near me. That is enough for now.”",
+    "few": "“{count} friends are near me. I feel good here.”",
+    "manyCalm": "“{count} lights around me. It is a little too much.”",
+    "many": "“{count} lights around me. I could stay here all night.”"
+  },
+  "leve": {
+    "menus": ["Mail", "File", "Edit", "View"],
+    "slider": "Move the time",
+    "event": "Design review",
+    "freeUntil": "Free until {time}",
+    "startsIn": "in {minutes} min",
+    "endsIn": "{minutes} min left",
+    "nothing": "Nothing else today",
+    "oneMinute": "1 min",
+    "now": "Now",
+    "range": "{from} to {to}",
+    "join": "Join",
+    "close": "Close",
+    "says": {
+      "free": "You are free. The menu bar says until when.",
+      "near": "A meeting is near, and the menu bar starts to count. It never shows the name of the event.",
+      "ring": "Now it covers the screen, so you cannot miss it.",
+      "during": "You are in the meeting, and you know when it ends.",
+      "after": "The meeting is over. Nothing else needs you today."
+    }
+  },
+  "trickleTabs": {
+    "open": "Open 12 links again",
+    "without": "Without Trickle Tabs",
+    "with": "With Trickle Tabs",
+    "withoutLabel": "Tabs without Trickle Tabs",
+    "withLabel": "Tabs with Trickle Tabs",
+    "pageLoaded": "page loaded",
+    "pagesLoaded": "pages loaded",
+    "loaded": "loaded",
+    "waiting": "title only",
+    "note": "Click a tab on the side of Trickle Tabs to load its page. After eight, the oldest one goes to sleep.",
+    "tabs": [
+      "Recipe",
+      "Train times",
+      "Film review",
+      "Museum",
+      "Weather",
+      "Dictionary",
+      "Bike shop",
+      "Map",
+      "Book list",
+      "Concert",
+      "Garden",
+      "News"
+    ]
+  },
+  "inkTools": {
+    "page": "A page to draw on. A shape becomes clean, and writing stays as you wrote it.",
+    "start": "This is Smart Pen. Draw a circle, a triangle, or a rectangle on the page, and lift the pen.",
+    "shapes": { "circle": "Circle", "triangle": "Triangle", "rectangle": "Rectangle" },
+    "clear": "Clear the page",
+    "note": "The buttons draw a shape for you.",
+    "clean": "That is a {shape}, so the pen made it clean.",
+    "writing": "That looks like writing, so it stays as you wrote it.",
+    "cleared": "The page is clean. Draw another shape."
+  },
+  "delediario": {
+    "text": "Choose the right words. A mistake is not the end: the sentence comes back until you learn it.",
+    "note": "I wrote these three sentences for this page. The app uses real exam tasks.",
+    "review": "Repaso",
+    "progress": "{done} de {total}",
+    "finished": "Listo. Tres frases aprendidas.",
+    "again": "Empezar de nuevo",
+    "right": "Right. {why}",
+    "wrong": "Not this one. The sentence goes to the end of the line, and it comes back.",
+    "questions": [
+      {
+        "before": "Ojalá",
+        "after": "más tiempo ayer para hablar contigo.",
+        "options": ["hubiera tenido", "tuve", "tenga"],
+        "why": "A wish about the past takes hubiera and a participle."
+      },
+      {
+        "before": "No faltó porque",
+        "after": "enfermo, sino porque perdió el tren.",
+        "options": ["estuviera", "estaba", "estará"],
+        "why": "A reason that you deny takes the subjunctive."
+      },
+      {
+        "before": "Cuando llegó la directora, el informe ya",
+        "after": "revisado.",
+        "options": ["estaba", "era", "fue"],
+        "why": "The result of a finished action takes estar."
+      }
+    ]
+  },
+  "panoram": {
+    "viewLabel": "View",
+    "views": ["Five apps", "Panoram"],
+    "window": "Panoram",
+    "apps": ["WhatsApp", "Telegram", "Instagram", "LinkedIn", "Gmail"],
+    "messages": [
+      { "app": 0, "from": "Book club", "text": "Same place on Friday?", "time": "10:42 AM" },
+      { "app": 1, "from": "Running group", "text": "7 AM at the river", "time": "10:31 AM" },
+      { "app": 2, "from": "Print shop", "text": "Your poster is ready", "time": "10:17 AM" },
+      { "app": 3, "from": "Recruiter", "text": "Are you open to a call?", "time": "9:58 AM" },
+      { "app": 4, "from": "Landlord", "text": "The plumber comes on Tuesday", "time": "9:40 AM" },
+      { "app": 0, "from": "Dentist", "text": "Your appointment is at 4 PM", "time": "9:21 AM" },
+      { "app": 4, "from": "Library", "text": "Two books are due", "time": "9:05 AM" }
+    ],
+    "says": [
+      "Seven messages in five apps. You open each one to find them.",
+      "One window, in order of time. Each message still says where it came from."
+    ]
+  }
+}

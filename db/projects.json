@@ -1,152 +1,39 @@
 [
   {
-    "slug": "tabelo",
-    "name": "Tabelo",
-    "tagline": "A table editor that keeps a visual grid and six text formats in sync, in the browser.",
-    "description": "Edit a table as a grid or as Markdown, CSV, TSV, JSON, HTML or Jira text, and every view stays in sync. It runs offline as a PWA, with no server. One table model sits behind all six formats, and each one is read and written in the browser.",
+    "slug": "workbench",
+    "name": "Workbench",
+    "tagline": "The Claude Code skills I use to plan, build, and release my projects with several agents.",
+    "description": "Each skill is one step of how I run a project: setting up a repository, writing an issue, planning it, implementing it, reviewing it, and releasing it. A coordinator splits a backlog between several agents working at once. A change reaches the main branch only after its project's tests pass, and a question only I can answer goes to an inbox page and waits for me. Many skills started in other open-source projects, and each source is credited.",
     "year": 2026,
-    "stack": ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    "tags": ["local-first", "tools", "pwa"],
-    "links": {
-      "live": "https://table.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/tabelo"
-    },
+    "stack": ["Python", "Claude Code"],
+    "links": {},
+    "note": "The code is private.",
     "status": "active",
-    "tile": "sage",
-    "image": {
-      "src": "../src/assets/projects/tabelo.png",
-      "alt": "Tabelo showing the same table as Markdown text on the left and as an editable grid on the right",
-      "fit": "cover"
-    },
-    "kinds": ["web"],
-    "subject": "productivity",
-    "cardAlt": "Tabelo on a denim card: the Markdown and Table panes of one workspace showing the same table of cities, kept in sync.",
-    "gradient": "linear-gradient(135deg,#122540 0%,#172f52 40%,#1e3c68 70%,#355e96 100%)",
-    "ink": "light",
-    "repo": "martonpaulo/tabelo",
+    "kinds": ["library"],
+    "repo": "martonpaulo/workbench",
     "metrics": {
-      "stars": 1,
-      "forks": 0,
+      "stars": 0,
       "downloads": 0,
-      "release": false,
-      "public": true,
-      "closedIssues": 376,
-      "commits": 886,
-      "recentCommits": 590,
-      "at": "2026-11-26"
+      "closedIssues": 2740,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "an AI agent system",
+      "what": "AI agent system",
+      "colors": {
+        "deep": "#0d5566",
+        "pale": "#cfecef"
+      },
+      "alt": "A terminal with four agents at work. One question waits in the inbox.",
+      "story": {
+        "problem": "One coding agent is fast. Several at once are a mess, unless somebody writes the rules.",
+        "built": "Workbench is my set of {skills} Claude Code skills. They set up a repository, write the issues, plan, implement, review, and release. A coordinator splits the work between agents, and each one gets its own branch.",
+        "decided": "Scripts do every step a script can do, and the model does the rest. A question that only I can answer waits in an inbox. Nothing is deleted without my yes."
+      },
+      "demo": {
+        "title": "Try it here"
+      }
     }
-  },
-  {
-    "slug": "mailbell",
-    "name": "Mailbell",
-    "tagline": "Gmail notifications in the macOS menu bar, with no server in between.",
-    "description": "Instant IMAP IDLE alerts for Gmail, a review queue you clear in one click, and OAuth with PKCE stored in the Keychain. The app talks to Gmail directly, with no server in between: a native macOS client built on the mail protocol itself.",
-    "year": 2026,
-    "stack": ["Swift", "SwiftUI", "IMAP", "OAuth 2.0"],
-    "tags": ["macos", "productivity", "email"],
-    "links": {
-      "source": "https://github.com/martonpaulo/mailbell"
-    },
-    "status": "discontinued",
-    "discontinuedOn": "2026-10",
-    "discontinuedReason": "Gmail now reaches me through Beeper.",
-    "alternative": "https://www.beeper.com/",
-    "kinds": ["macos"],
-    "cardAlt": "The Mailbell bell icon and the words Free for Mac, open source, Mailbell, Gmail notifications in your menu bar, beside a drawing of the Mailbell menu: Accounts, three messages awaiting review, All Messages, Check Now, Settings and Quit Mailbell.",
-    "gradient": "linear-gradient(135deg,#fffbeb 0%,#fef3c7 30%,#fde68a 70%,#fcd663 100%)",
-    "ink": "dark"
-  },
-  {
-    "slug": "meantime",
-    "name": "Meantime",
-    "tagline": "World clocks in the macOS menu bar, with a slider to find a meeting time.",
-    "description": "Scheduled clocks, a quick calendar, and a slider that moves every clock at once, so a meeting time across time zones needs no arithmetic. It is a native SwiftUI app with public releases and automatic updates through Sparkle.",
-    "year": 2026,
-    "stack": ["Swift", "SwiftUI", "Sparkle"],
-    "tags": ["macos", "productivity", "time"],
-    "links": {
-      "live": "https://meantime.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/meantime"
-    },
-    "status": "active",
-    "tile": "peach",
-    "image": {
-      "src": "../src/assets/projects/meantime.png",
-      "alt": "Meantime's menu bar panel with two city clocks and a calendar",
-      "fit": "cover"
-    },
-    "kinds": ["macos"],
-    "subject": "productivity",
-    "cardAlt": "The Meantime clock icon and the words Free for Mac, open source, Meantime, World clocks in your menu bar, beside the Meantime panel with two clocks and a month calendar.",
-    "gradient": "linear-gradient(135deg,#3f3a78 0%,#4b4588 40%,#575197 65%,#7069b0 100%)",
-    "ink": "light",
-    "repo": "martonpaulo/meantime",
-    "metrics": {
-      "stars": 2,
-      "forks": 0,
-      "downloads": 59,
-      "release": true,
-      "public": true,
-      "closedIssues": 17,
-      "commits": 111,
-      "recentCommits": 75,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "atlastint",
-    "name": "AtlasTint",
-    "tagline": "An SVG atlas for colouring and tracking regions of the world.",
-    "description": "Select countries and regions, give them colours, and keep the result in the browser. D3 draws the map from TopoJSON, and every region can be reached from the keyboard.",
-    "year": 2026,
-    "stack": ["React", "TypeScript", "D3", "TopoJSON", "TanStack Router"],
-    "tags": ["local-first", "maps", "data-visualization", "accessibility"],
-    "links": {
-      "live": "https://atlastint.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/atlastint"
-    },
-    "status": "active",
-    "kinds": ["web"],
-    "subject": "design",
-    "cardAlt": "The AtlasTint mark and the words Free in your browser, AtlasTint, Color and track the regions of the world, beside a drawing of the app: the Regions list and a world map with Canada and Brazil colored in.",
-    "gradient": "linear-gradient(135deg,#6e3a26 0%,#7f4430 40%,#8f4d36 65%,#b8704f 100%)",
-    "ink": "light",
-    "repo": "martonpaulo/atlastint",
-    "image": {
-      "src": "../src/assets/share/atlastint.png",
-      "alt": "AtlasTint's app icon",
-      "fit": "contain"
-    },
-    "metrics": {
-      "stars": 1,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": true,
-      "closedIssues": 36,
-      "commits": 104,
-      "recentCommits": 99,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "todo-print",
-    "name": "Todo Print",
-    "tagline": "Design and print to-do lists as exact-size A4 layouts.",
-    "description": "A visual or Markdown editor for structured checklists that prints exactly as laid out, offline. It solves a hard browser problem: a print layout that matches the screen at the exact size of an A4 sheet.",
-    "year": 2026,
-    "stack": ["React", "TypeScript", "Vite"],
-    "tags": ["local-first", "tools", "print"],
-    "links": {
-      "source": "https://github.com/martonpaulo/todo-print"
-    },
-    "status": "discontinued",
-    "discontinuedOn": "2026-10",
-    "discontinuedReason": "Google Tasks can now print lists.",
-    "kinds": ["web"],
-    "cardAlt": "Todo Print on a graphite card: an A4 landscape sheet with three panels of to-do lists, headings and checkboxes, ready to print.",
-    "gradient": "linear-gradient(135deg,#18181b 0%,#222226 40%,#2d2d33 70%,#45454d 100%)",
-    "ink": "light"
   },
   {
     "slug": "windowhop",
@@ -155,133 +42,231 @@
     "description": "A native macOS window switcher with large app icons or live previews, bound to a keyboard shortcut. It is free and GPL-licensed, with no telemetry. WindowHop is derived from AltTab, the open-source switcher; I develop it in Swift and AppKit, and each release reaches users through automatic updates with Sparkle.",
     "year": 2026,
     "stack": ["Swift", "AppKit", "Sparkle"],
-    "tags": ["macos", "productivity", "open-source"],
     "links": {
       "live": "https://windowhop.martonpaulo.com/",
       "source": "https://github.com/martonpaulo/windowhop"
     },
     "status": "active",
-    "tile": "lavender",
-    "image": {
-      "src": "../src/assets/projects/windowhop.png",
-      "alt": "WindowHop's switcher with a grid of window previews and their app icons",
-      "fit": "cover"
-    },
     "kinds": ["macos"],
-    "subject": "productivity",
-    "cardAlt": "The WindowHop icon and the words Free for Mac, open source, WindowHop, Switch between windows, not just apps, beside a drawing of the switcher panel with eight window previews.",
-    "gradient": "linear-gradient(135deg,#2563eb 0%,#1d4ed8 50%,#4338ca 100%)",
-    "ink": "light",
     "repo": "martonpaulo/windowhop",
     "metrics": {
-      "stars": 29,
-      "forks": 1,
-      "downloads": 442,
-      "release": true,
-      "public": true,
-      "closedIssues": 123,
-      "commits": 2161,
-      "recentCommits": 290,
-      "at": "2026-11-26"
+      "stars": 27,
+      "downloads": 706,
+      "closedIssues": 155,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "a window switcher for macOS",
+      "colors": {
+        "deep": "#1d4ed8",
+        "pale": "#d9e4ff"
+      },
+      "alt": "The WindowHop panel, with a preview of eight open windows.",
+      "story": {
+        "problem": "⌘Tab takes you to an app. With three browser windows and four terminals open, you still have to look for the right one.",
+        "built": "WindowHop gives every window its own tile. Hold ⌘, press Tab, let go, and you are on that window, even on another display. It is derived from AltTab, the open-source switcher.",
+        "decided": "I kept it small. It never moves, resizes, or searches windows. It has no account and no tracking, and the previews never leave the Mac. Apple notarizes it, and it updates itself."
+      },
+      "demo": {
+        "title": "Try it here",
+        "text": [
+          "WindowHop takes you to the exact window. Try a small version on the pages of this site."
+        ]
+      }
     }
   },
   {
-    "slug": "smart-desk",
-    "name": "Smart Desk",
-    "tagline": "Today's tasks and calendar in one native Apple app.",
-    "description": "A day-focused planner for iPhone and Mac: tasks in Core Data synced through CloudKit, beside Apple Calendar events read from EventKit and cached for offline use. It brings sync, offline storage and system calendar access together in one native app.",
+    "slug": "panoram",
+    "name": "Panoram",
+    "tagline": "Chats, email threads, and to-do lists from many services in one native macOS window.",
+    "description": "A native macOS app that shows WhatsApp, Telegram, Instagram, LinkedIn, and other chats beside Gmail threads and Todoist lists. A Matrix service on the Mac reads each network and keeps the messages in an encrypted local store. Support for more providers and hosts is planned.",
     "year": 2026,
-    "stack": ["Swift", "SwiftUI", "Core Data", "CloudKit", "EventKit"],
-    "tags": ["ios", "macos", "productivity", "local-first"],
+    "stack": ["Swift", "Go", "Matrix"],
     "links": {},
-    "note": "Personal app, never released. Its page describes what it did.",
-    "status": "discontinued",
-    "discontinuedOn": "2026-10",
-    "discontinuedReason": "Replaced by Leve and Google Tasks.",
-    "alternative": "https://github.com/martonpaulo/leve",
-    "kinds": ["ios", "macos"],
-    "cardAlt": "Smart Desk on a green card: the Mac window with its sidebar and the day list, calendar events and tasks together under an upcoming-event banner.",
-    "gradient": "linear-gradient(135deg,#173f1d 0%,#1d5125 40%,#24662f 70%,#3d8a45 100%)",
-    "ink": "light"
-  },
-  {
-    "slug": "orbit",
-    "name": "Orbit",
-    "tagline": "Google Contacts, grouped by place, on the iPhone.",
-    "description": "A personal iOS app for Google Contacts: import Apple Contacts into Google, group people by city and country, and search a fast local cache of everyone you know. It connects the Google People API to a native SwiftUI app. Built for my own address book and not published.",
-    "year": 2026,
-    "stack": ["Swift", "SwiftUI", "Google People API"],
-    "tags": ["ios", "contacts", "local-first"],
-    "links": {},
-    "note": "Personal app, not released. The page says what it will do.",
-    "status": "discontinued",
-    "tile": "lilac",
-    "image": {
-      "src": "../src/assets/projects/orbit.png",
-      "alt": "Orbit's app icon, two overlapping white circles on green",
-      "fit": "cover"
+    "note": "A personal app. It is not published.",
+    "status": "active",
+    "kinds": ["macos"],
+    "repo": "martonpaulo/panoram",
+    "metrics": {
+      "stars": 0,
+      "downloads": 0,
+      "closedIssues": 2563,
+      "at": "2026-12-17"
     },
-    "kinds": ["ios"],
-    "cardAlt": "Orbit on a teal card: two iPhone screens, contacts grouped by country and city, and a map with each contact pinned where they live.",
-    "gradient": "linear-gradient(135deg,#0a3f3b 0%,#0c524c 40%,#0f665e 70%,#2a8a80 100%)",
-    "ink": "light",
-    "discontinuedOn": "2026-11",
-    "discontinuedReason": "No longer maintained; its page stays in the archive."
+    "page": {
+      "noun": "one inbox for every chat on the Mac",
+      "colors": {
+        "deep": "#4a2a9a",
+        "pale": "#e4dbfb"
+      },
+      "alt": "The Panoram window: a list of chats from seven services, beside one conversation.",
+      "story": {
+        "problem": "My messages were in WhatsApp, Telegram, Instagram, LinkedIn, and Gmail. I lost time, and sometimes messages, going from one to the other.",
+        "built": "Panoram shows them all in one Mac window, beside my to-do lists. A service on the Mac reads each network through Matrix and keeps the messages in an encrypted store.",
+        "decided": "Every network goes through its own adapter, so the app never depends on one of them. The messages stay on my Mac."
+      },
+      "demo": {
+        "title": "Before and after"
+      }
+    }
   },
   {
-    "slug": "country-badge",
-    "name": "Country Badge Generator",
-    "tagline": "Downloadable SVG, PNG and JPG country badges from flag colours.",
-    "description": "Pick a country, get a badge with one of three deterministic, flag-inspired backgrounds, and download it in the format you need. It is plain JavaScript with no build step, and Playwright tests it end to end.",
+    "slug": "ink-tools",
+    "name": "Ink Tools",
+    "tagline": "Unofficial plugins and Mac tools for Supernote e-ink tablets.",
+    "description": "Tablet plugins that sync calendars and to-dos, look up a handwritten word, edit pictures, and send pages over LocalSend, with a Mac app that opens .note notebooks and a command line that drives the tablet. The code is TypeScript, React Native, Java, Swift, and Python. Unofficial and not made by Ratta: Supernote names only the device it runs on.",
     "year": 2026,
-    "stack": ["JavaScript", "SVG", "Playwright"],
-    "tags": ["tools", "svg"],
+    "stack": ["TypeScript", "React Native", "Java", "Swift", "Python"],
     "links": {
-      "live": "https://countrybadge.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/country-badge"
+      "live": "https://inktools.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/ink-tools"
+    },
+    "status": "active",
+    "kinds": ["supernote", "macos", "cli"],
+    "repo": "martonpaulo/ink-tools",
+    "kindsFrom": "docs/tools.json",
+    "metrics": {
+      "stars": 2,
+      "downloads": 66,
+      "closedIssues": 696,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "plugins for e-ink tablets",
+      "colors": {
+        "deep": "#34322c",
+        "pale": "#e9e4d8"
+      },
+      "alt": "A page of an e-ink tablet. The word soup is selected, and a drawing of a soup bowl is under it.",
+      "story": {
+        "problem": "I like to write on an e-ink tablet, but it could not sync my calendars, look up a handwritten word, or send a page to my Mac.",
+        "built": "So I wrote plugins for the tablet, a Mac app that opens its notebooks, and a command line that controls it. The code is TypeScript, React Native, Java, Swift, and Python.",
+        "decided": "Each tool works alone, so you install only what you need. They are unofficial: Supernote names only the tablet they run on."
+      },
+      "demo": {
+        "title": "Draw something"
+      }
+    }
+  },
+  {
+    "slug": "tabelo",
+    "name": "Tabelo",
+    "tagline": "A table editor that keeps a visual grid and six text formats in sync, in the browser.",
+    "description": "Edit a table as a grid or as Markdown, CSV, TSV, JSON, HTML, or Jira text, and every view stays in sync. It runs offline as a PWA, with no server. One table model sits behind all six formats, and each one is read and written in the browser.",
+    "year": 2026,
+    "stack": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    "links": {
+      "live": "https://table.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/tabelo"
     },
     "status": "active",
     "kinds": ["web"],
-    "subject": "design",
-    "cardAlt": "Country Badge Generator on an emerald card: Brazil selected, three flag-colour backgrounds, SVG, PNG and JPG formats and a large badge preview.",
-    "gradient": "linear-gradient(135deg,#14543f 0%,#1b644b 40%,#227457 65%,#3f9a77 100%)",
-    "ink": "light",
-    "repo": "martonpaulo/country-badge",
-    "image": {
-      "src": "../src/assets/share/country-badge.png",
-      "alt": "Country Badge Generator's app icon",
-      "fit": "contain"
-    },
+    "repo": "martonpaulo/tabelo",
     "metrics": {
       "stars": 1,
-      "forks": 0,
       "downloads": 0,
-      "release": false,
-      "public": true,
-      "closedIssues": 19,
-      "commits": 99,
-      "recentCommits": 93,
-      "at": "2026-11-26"
+      "closedIssues": 421,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "a table editor for text",
+      "colors": {
+        "deep": "#1e3c68",
+        "pale": "#d8e5f4"
+      },
+      "alt": "The same table twice in Tabelo, as Markdown text and as a grid.",
+      "story": {
+        "problem": "Tables in text are painful. You line up the columns by hand, or you use a spreadsheet and lose the format on the way back.",
+        "built": "Tabelo shows the same table as a grid and as Markdown, CSV, TSV, JSON, HTML, or Jira text. Edit any of them and the others follow.",
+        "decided": "One table sits behind all the formats, so they cannot disagree. There is no server and no account. It works offline, and your table stays in your browser."
+      },
+      "demo": {
+        "title": "Try it here",
+        "text": [
+          "A table and its text, always in sync. Change a cell, or change the text, and the other side follows."
+        ]
+      }
     }
   },
   {
-    "slug": "issues-graph",
-    "name": "Issues Graph",
-    "tagline": "See the blocking order of a GitHub backlog as a graph.",
-    "description": "Reads issue dependencies through the GitHub API and lays them out as a directed graph in the browser, with nothing to install in the repository. ELK places the graph, so the issues to unblock first stand out.",
+    "slug": "atlastint",
+    "name": "AtlasTint",
+    "tagline": "An SVG atlas for coloring and tracking regions of the world.",
+    "description": "Select countries and regions, give them colors, and keep the result in the browser. D3 draws the map from TopoJSON, and every region can be reached from the keyboard.",
     "year": 2026,
-    "stack": ["React", "TypeScript", "React Flow", "ELK", "GitHub API"],
-    "tags": ["developer-tools", "data-visualization"],
+    "stack": ["React", "TypeScript", "D3", "TopoJSON", "TanStack Router"],
     "links": {
-      "source": "https://github.com/martonpaulo/issues-graph"
+      "live": "https://atlastint.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/atlastint"
     },
-    "status": "discontinued",
-    "discontinuedOn": "2026-11",
-    "discontinuedReason": "No longer maintained; its last build stays in the archive.",
+    "status": "active",
     "kinds": ["web"],
-    "cardAlt": "Issues Graph on a graphite card: a chain of four GitHub issues, one ready, two blocked and one needing attention, joined by blocker-to-dependent arrows.",
-    "gradient": "linear-gradient(135deg,#1e2733 0%,#27323f 40%,#34414f 70%,#51606f 100%)",
-    "ink": "light"
+    "repo": "martonpaulo/atlastint",
+    "metrics": {
+      "stars": 1,
+      "downloads": 0,
+      "closedIssues": 57,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "a world map you can color",
+      "colors": {
+        "deep": "#8a442c",
+        "pale": "#f8dfd0"
+      },
+      "alt": "A world map with Canada, Brazil, Spain, Japan, and Australia colored.",
+      "story": {
+        "problem": "To remember where you have been, you keep a spreadsheet or you paint a picture by hand.",
+        "built": "AtlasTint is a map you can color. It covers the world, Brazil, and Spain, finds places by their local names, and keeps your progress.",
+        "decided": "The whole task works from a list as well as from the map, so it works with a keyboard and a screen reader. Your history stays on your computer."
+      },
+      "demo": {
+        "title": "Try it here",
+        "text": [
+          "A world map for the places you know. I started with the Americas and Europe, the two sides I work with. Every country is also in the list, so you never need a mouse."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "meantime",
+    "name": "Meantime",
+    "tagline": "World clocks in the macOS menu bar, with a slider to find a meeting time.",
+    "description": "Scheduled clocks, a quick calendar, and a slider that moves every clock at once, so a meeting time across time zones needs no arithmetic. It is a native SwiftUI app with public releases and automatic updates through Sparkle.",
+    "year": 2026,
+    "stack": ["Swift", "SwiftUI", "Sparkle"],
+    "links": {
+      "live": "https://meantime.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/meantime"
+    },
+    "status": "active",
+    "kinds": ["macos"],
+    "repo": "martonpaulo/meantime",
+    "metrics": {
+      "stars": 2,
+      "downloads": 113,
+      "closedIssues": 28,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "world clocks for the Mac",
+      "colors": {
+        "deep": "#4b4588",
+        "pale": "#e3dff8"
+      },
+      "alt": "The Meantime panel, with two clocks and a month calendar.",
+      "story": {
+        "problem": "Work with people in three countries and you spend the day doing time zone math.",
+        "built": "Meantime keeps their clocks in the menu bar of the Mac. One slider moves all of them at once, so you can see a good hour for a meeting.",
+        "decided": "The app wakes only when something on the screen has to change, so it is light on the battery. It has no account and no tracking."
+      },
+      "demo": {
+        "title": "Try it here",
+        "text": [
+          "My world clock for the Mac. Pick your team's city, and my workday moves to match it."
+        ]
+      }
+    }
   },
   {
     "slug": "moon-uniform",
@@ -290,326 +275,37 @@
     "description": "Moon is the raised alphabet William Moon published in 1845 for people who lose their sight later in life. This font draws the script, applies the historical short-form rules to plain English through OpenType features, and cites a source for every sign. It comes in three weights, with a dot-matrix variant for embossers and a specimen page with a type tester.",
     "year": 2026,
     "stack": ["Python", "fontTools", "HarfBuzz", "OpenType"],
-    "tags": ["accessibility", "typography", "open-source"],
     "links": {
-      "live": "https://moonuniform.martonpaulo.com/"
+      "live": "https://moonuniform.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/moon-uniform"
     },
     "status": "active",
-    "tile": "salmon",
-    "image": {
-      "src": "../src/assets/projects/moon-uniform.png",
-      "alt": "The words Moon Uniform set in the Moon tactile alphabet, green on cream",
-      "fit": "cover"
-    },
     "kinds": ["typeface"],
-    "subject": "design",
-    "cardAlt": "Moon Uniform on a forest-green card: a specimen sheet with the word Moon and the letters A to Z set in the Moon alphabet.",
-    "gradient": "linear-gradient(135deg,#123a2d 0%,#17473a 40%,#1f5a48 70%,#3b7d64 100%)",
-    "ink": "light",
     "repo": "martonpaulo/moon-uniform",
     "metrics": {
       "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": false,
-      "closedIssues": 14,
-      "commits": 103,
-      "recentCommits": 103,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "lights",
-    "name": "Lights",
-    "tagline": "A small society of lights that drift together, fall out and fade in the dark.",
-    "description": "An ambient agent-based simulation on a canvas. The lights move, form bonds, grow old and now and then say something through the Web Speech API. The whole piece is one HTML file with no build step and no dependencies.",
-    "year": 2026,
-    "stack": ["JavaScript", "Canvas", "Web Audio API"],
-    "tags": ["creative-coding", "generative-art"],
-    "links": {
-      "live": "https://lights.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/lights"
+      "downloads": 5,
+      "closedIssues": 90,
+      "at": "2026-12-17"
     },
-    "status": "active",
-    "tile": "mint",
-    "image": {
-      "src": "../src/assets/projects/lights.png",
-      "alt": "Small points of light drifting across a dark field",
-      "fit": "full"
-    },
-    "kinds": ["web"],
-    "subject": "design",
-    "cardAlt": "Lights, generative art: a frame of the piece, small white, blue and amber lights and the faint trails of two bonds drifting in the night.",
-    "gradient": "#05080d radial-gradient(700px 520px at 78% 40%,#16090c 0%,transparent 70%)",
-    "ink": "light",
-    "repo": "martonpaulo/lights",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": true,
-      "closedIssues": 18,
-      "commits": 129,
-      "recentCommits": 74,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "linguae",
-    "name": "Linguae",
-    "tagline": "Every documented language in the Wikitongues database, in one table.",
-    "description": "An interactive table for exploring the world's linguistic diversity, fed by the Wikitongues Airtable base. A side project born from a hobby.",
-    "year": 2025,
-    "stack": ["React", "TypeScript", "Airtable"],
-    "tags": ["languages", "data"],
-    "links": {
-      "source": "https://github.com/martonpaulo/linguae"
-    },
-    "status": "discontinued",
-    "discontinuedOn": "2026-11",
-    "discontinuedReason": "No longer maintained; its language list stays in the archive.",
-    "kinds": ["web"],
-    "cardAlt": "Linguae on a rose card: the language table with its filters, codes and status chips such as vigorous, threatened and endangered.",
-    "gradient": "linear-gradient(135deg,#6a1030 0%,#86193d 38%,#a52a52 68%,#c64b72 100%)",
-    "ink": "light"
-  },
-  {
-    "slug": "ink-tools",
-    "name": "Ink Tools",
-    "tagline": "Unofficial plugins and Mac tools for Supernote e-ink tablets.",
-    "description": "Tablet plugins that sync calendars and to-dos, look up a handwritten word, edit pictures and send pages over LocalSend, with a Mac app that opens .note notebooks and a command line that drives the tablet. The code is TypeScript, React Native, Java, Swift and Python. Unofficial and not made by Ratta: Supernote names only the device it runs on.",
-    "year": 2026,
-    "stack": ["TypeScript", "React Native", "Java", "Swift", "Python"],
-    "tags": ["tools", "productivity", "open-source"],
-    "links": {
-      "live": "https://inktools.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/ink-tools"
-    },
-    "status": "active",
-    "tile": "sky",
-    "image": {
-      "src": "../src/assets/projects/ink-tools.png",
-      "alt": "The Ink Tools icon: a pen nib writing one stroke on a light page, on an ink-grey tile",
-      "fit": "contain"
-    },
-    "kinds": ["supernote", "macos", "cli"],
-    "subject": "productivity",
-    "cardAlt": "Ink Tools on an ink-blue card: a Supernote page with a lassoed handwritten word, the Lasso Actions buttons and the picture they inserted.",
-    "gradient": "linear-gradient(135deg,#10263f 0%,#1e4670 55%,#2f6aa3 100%)",
-    "ink": "light",
-    "repo": "martonpaulo/ink-tools",
-    "kindsFrom": "docs/tools.json",
-    "metrics": {
-      "stars": 2,
-      "forks": 0,
-      "downloads": 234,
-      "release": true,
-      "public": true,
-      "closedIssues": 283,
-      "commits": 1225,
-      "recentCommits": 1225,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "batuque",
-    "name": "Batuque",
-    "tagline": "Watch and hear the rhythms of Pernambuco, one drum at a time, then all together.",
-    "description": "An animated show of one to two minutes for each rhythm of Pernambuco: maracatu de baque virado, coco, frevo, forró pé-de-serra, manguebeat, brega and bregafunk. A wheel shows the beats of each instrument with the score underneath, and every sound is a public-domain recording of a real instrument. A show can be exported in the browser as a vertical video.",
-    "year": 2026,
-    "stack": ["JavaScript", "HTML", "CSS"],
-    "tags": ["music", "education", "open-source"],
-    "links": {
-      "live": "https://batuque.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/batuque"
-    },
-    "status": "active",
-    "kinds": ["web"],
-    "subject": "learning",
-    "repo": "martonpaulo/batuque",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": true,
-      "closedIssues": 40,
-      "commits": 200,
-      "recentCommits": 200,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "leve",
-    "name": "Leve",
-    "tagline": "The time left before your next event, in the macOS menu bar, without the event's name.",
-    "description": "The menu bar says \"Free until 2:00 PM\", \"in 12 min\" or \"20 min left\", never the event's name, so it is safe on a shared screen. A notification arrives a few minutes before each event, a calm full-screen alert with a Join button covers every display just before it starts, and Leve says the time on the half hour. It reads today's events through EventKit and never changes a calendar.",
-    "year": 2026,
-    "stack": ["Swift", "AppKit", "SwiftUI", "EventKit"],
-    "tags": ["macos", "calendar", "focus"],
-    "links": {
-      "live": "https://leve.martonpaulo.com/",
-      "source": "https://github.com/martonpaulo/leve"
-    },
-    "status": "active",
-    "kinds": ["macos"],
-    "subject": "productivity",
-    "repo": "martonpaulo/leve",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": true,
-      "closedIssues": 14,
-      "commits": 54,
-      "recentCommits": 54,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "trickle-tabs",
-    "name": "Trickle Tabs",
-    "tagline": "A Brave extension that loads background tabs only when you open them.",
-    "description": "Each new background tab waits in a queue, loads only until its title and icon appear, and loads for real when you open it. A tab nobody looked at for ten minutes goes to sleep, sooner when memory is low, while the tab in view, tabs playing sound, pinned tabs, and chat and mail sites stay awake. It runs in Brave on macOS.",
-    "year": 2026,
-    "stack": ["JavaScript", "WebExtensions API"],
-    "tags": ["browser", "performance"],
-    "links": {
-      "live": "https://trickletabs.martonpaulo.com/"
-    },
-    "note": "Not published yet.",
-    "status": "active",
-    "kinds": ["extension"],
-    "subject": "productivity",
-    "repo": "martonpaulo/trickle-tabs",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": false,
-      "closedIssues": 5,
-      "commits": 38,
-      "recentCommits": 38,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "delediario",
-    "name": "DELE Diario",
-    "tagline": "Daily iPhone practice with the real task types of DELE C1, DELE C2 and CCSE.",
-    "description": "Each exercise is a real exam task in its official format, corrected at the end, and every mistake comes back in a spaced review until it is learned. A notebook keeps saved phrases, and statistics follow each task type. Everything stays on the iPhone, with no account and no server; an optional AI estimate sends a text to Anthropic only with your own key and only when you ask.",
-    "year": 2026,
-    "stack": ["Swift", "SwiftUI"],
-    "tags": ["ios", "language-learning", "local-first"],
-    "links": {},
-    "note": "A personal study app. It is not published.",
-    "status": "active",
-    "kinds": ["ios"],
-    "subject": "learning",
-    "repo": "martonpaulo/dele-diario",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": false,
-      "closedIssues": 304,
-      "commits": 574,
-      "recentCommits": 574,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "panoram",
-    "name": "Panoram",
-    "tagline": "Chats, email threads and to-do lists from many services in one native macOS window.",
-    "description": "A native macOS app that shows WhatsApp, Telegram, Instagram, LinkedIn and other chats beside Gmail threads and Todoist lists. A Matrix service on the Mac reads each network and keeps the messages in an encrypted local store. Support for more providers and hosts is planned.",
-    "year": 2026,
-    "stack": ["Swift", "Go", "Matrix"],
-    "tags": ["macos", "messaging", "local-first"],
-    "links": {},
-    "note": "A personal app. It is not published.",
-    "status": "active",
-    "kinds": ["macos"],
-    "subject": "productivity",
-    "repo": "martonpaulo/panoram",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": false,
-      "closedIssues": 2223,
-      "commits": 4411,
-      "recentCommits": 4195,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "workbench",
-    "name": "Workbench",
-    "tagline": "The Claude Code skills I use to plan, build and release my projects with several agents.",
-    "description": "Each skill is one step of how I run a project: setting up a repository, writing an issue, planning it, implementing it, reviewing it and releasing it. A coordinator splits a backlog between several agents working at once. A change reaches the main branch only after its project's tests pass, and a question only I can answer goes to an inbox page and waits for me. Many skills started in other open-source projects, and each source is credited.",
-    "year": 2026,
-    "stack": ["Python", "Claude Code"],
-    "tags": ["developer-tools", "ai-agents"],
-    "links": {},
-    "note": "The code is private.",
-    "status": "active",
-    "kinds": ["library"],
-    "subject": "productivity",
-    "repo": "martonpaulo/workbench",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": false,
-      "closedIssues": 1988,
-      "commits": 3117,
-      "recentCommits": 3016,
-      "at": "2026-11-26"
-    }
-  },
-  {
-    "slug": "macdatepicker",
-    "name": "MacDatePicker",
-    "tagline": "A drop-in date picker for macOS with the month grid of the iOS calendar.",
-    "description": "The same parameters and behaviour as the native date picker of macOS, with a larger month grid in the look of the iOS calendar. It works in SwiftUI and AppKit, has no dependencies, and takes every word from the user's locale and calendar.",
-    "year": 2026,
-    "stack": ["Swift", "SwiftUI", "AppKit"],
-    "tags": ["developer-tools", "swift-package"],
-    "links": {
-      "source": "https://github.com/martonpaulo/MacDatePicker",
-      "package": "https://swiftpackageindex.com/martonpaulo/MacDatePicker"
-    },
-    "status": "active",
-    "tile": "sky",
-    "image": {
-      "src": "../src/assets/projects/macdatepicker.png",
-      "alt": "The native graphical date picker of macOS with its small month, beside MacDatePicker showing the same date in a larger month grid with the selected day in a filled circle",
-      "fit": "object"
-    },
-    "kinds": ["library"],
-    "subject": "productivity",
-    "cardAlt": "The native macOS date picker and MacDatePicker side by side, showing the same month of December 2026.",
-    "gradient": "linear-gradient(135deg,#162540 0%,#355e96 100%)",
-    "ink": "light",
-    "repo": "martonpaulo/MacDatePicker",
-    "metrics": {
-      "stars": 0,
-      "forks": 0,
-      "downloads": 0,
-      "release": false,
-      "public": true,
-      "closedIssues": 111,
-      "commits": 491,
-      "recentCommits": 491,
-      "at": "2026-12-15"
+    "page": {
+      "noun": "a font for the Moon alphabet",
+      "colors": {
+        "deep": "#1c5a46",
+        "pale": "#d3ebdf"
+      },
+      "alt": "The word Moon and the letters from A to Z in the Moon alphabet.",
+      "story": {
+        "problem": "Moon is a raised alphabet from 1845, for people who lose their sight later in life and find braille hard. Its free font was from 1998 and did not know the short forms that Moon books use.",
+        "built": "I drew a new open font family. You type plain English, and the font applies the historical short forms.",
+        "decided": "Every sign cites the source it came from, and a guess is marked as a guess. There are three weights, and a version made of dots for embossers."
+      },
+      "demo": {
+        "title": "Try it here",
+        "text": [
+          "Moon is a raised alphabet from 1845, for people who lose their sight later in life. I made a font for it, and every sign cites its source."
+        ]
+      }
     }
   },
   {
@@ -619,34 +315,386 @@
     "description": "Say what you need in plain words. Croqui interviews you, compares options, makes a prototype you can click, reviews screens, draws in several illustration styles and learns your taste in a notebook that belongs to you. It is a free plugin made of short guides, and Claude opens only the ones a request needs.",
     "year": 2026,
     "stack": ["Claude Code", "JavaScript"],
-    "tags": ["design", "ai-agents", "open-source"],
     "links": {
       "live": "https://croqui.martonpaulo.com/",
       "source": "https://github.com/martonpaulo/croqui"
     },
     "status": "active",
-    "tile": "sky",
-    "image": {
-      "src": "../src/assets/projects/croqui.png",
-      "alt": "A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook",
-      "fit": "object"
-    },
     "kinds": ["library"],
-    "subject": "design",
-    "cardAlt": "The words Free for Claude, Croqui, A design partner inside Claude, beside three options for a screen, with the best one marked, and a robot with a notebook.",
-    "gradient": "linear-gradient(135deg,#a82a2c 0%,#c23a35 42%,#dd5a48 72%,#f58a6c 100%)",
-    "ink": "light",
     "repo": "martonpaulo/croqui",
     "metrics": {
       "stars": 0,
-      "forks": 0,
       "downloads": 0,
-      "release": false,
-      "public": true,
       "closedIssues": 0,
-      "commits": 16,
-      "recentCommits": 16,
-      "at": "2026-12-16"
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "a design plugin for Claude",
+      "what": "Claude plugin",
+      "colors": {
+        "deep": "#b02f2d",
+        "pale": "#fddcd5"
+      },
+      "alt": "Three options for a screen, with the best one marked, and a robot with a notebook.",
+      "story": {
+        "problem": "Ask an AI for a screen, and you often get the same screen as everybody else.",
+        "built": "Croqui is a free plugin that turns Claude into a design partner. Anyone can install it from Claude's plugin directory. It asks what the screen is for, shows options, makes a prototype you can click, and remembers your taste.",
+        "decided": "It is made of short guides, and Claude opens only the ones a request needs. A second plugin runs fixed checks in a real browser, so the result does not depend on the model's opinion. I used it to design this site."
+      },
+      "demo": {
+        "title": "Before and after",
+        "text": [
+          "A free design plugin, published in Claude's own plugin directory. It asks what a screen is for, shows options, and builds a prototype you can click.",
+          "Both screens here show the same example store. The first is what people usually get from an AI. The second is what Croqui made. It found the problem and says what to do."
+        ]
+      }
     }
+  },
+  {
+    "slug": "delediario",
+    "name": "DELE Diario",
+    "tagline": "Daily iPhone practice with the real task types of DELE C1, DELE C2, and CCSE.",
+    "description": "Each exercise is a real exam task in its official format, corrected at the end, and every mistake comes back in a spaced review until it is learned. A notebook keeps saved phrases, and statistics follow each task type. Everything stays on the iPhone, with no account and no server; an optional AI estimate sends a text to Anthropic only with your own key and only when you ask.",
+    "year": 2026,
+    "stack": ["Swift", "SwiftUI"],
+    "links": {},
+    "note": "A personal study app. It is not published.",
+    "status": "active",
+    "kinds": ["ios"],
+    "repo": "martonpaulo/dele-diario",
+    "metrics": {
+      "stars": 0,
+      "downloads": 0,
+      "closedIssues": 320,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "Spanish exam practice on iPhone",
+      "colors": {
+        "deep": "#264a8f",
+        "pale": "#dbe5f8"
+      },
+      "alt": "The DELE Diario screen on an iPhone, with the next review and a streak of twelve days.",
+      "story": {
+        "problem": "The apps for the Spanish C1 exam had no daily routine, and no way to go back to your mistakes.",
+        "built": "DELE Diario gives me real exam tasks on my iPhone, in the official format. Every mistake comes back until I learn it.",
+        "decided": "Everything stays on the phone, with no account. The AI estimate is optional, and it runs only when I ask."
+      },
+      "demo": {
+        "title": "Try three sentences"
+      }
+    }
+  },
+  {
+    "slug": "leve",
+    "name": "Leve",
+    "tagline": "The time left before your next event, in the macOS menu bar, without the event's name.",
+    "description": "The menu bar says \"Free until 2:00 PM\", \"in 12 min\" or \"20 min left\", never the event's name, so it is safe on a shared screen. A notification arrives a few minutes before each event, a calm full-screen alert with a Join button covers every display just before it starts, and Leve says the time on the half hour. It reads today's events through EventKit and never changes a calendar.",
+    "year": 2026,
+    "stack": ["Swift", "AppKit", "SwiftUI", "EventKit"],
+    "links": {
+      "live": "https://leve.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/leve"
+    },
+    "status": "active",
+    "kinds": ["macos"],
+    "repo": "martonpaulo/leve",
+    "metrics": {
+      "stars": 0,
+      "downloads": 8,
+      "closedIssues": 30,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "a calm meeting reminder for the Mac",
+      "colors": {
+        "deep": "#0a5e66",
+        "pale": "#cdebeb"
+      },
+      "alt": "The Leve menu on a Mac. The menu bar says “in 12 min”, with no event name.",
+      "story": {
+        "problem": "When I focus, I forget the clock.",
+        "built": "Leve sits in the menu bar of the Mac and says how long I am free. Before a meeting, a calm screen appears on every display, with a button to join.",
+        "decided": "It never shows the name of an event, so it is safe when I share my screen. It reads the calendar and never changes it."
+      },
+      "demo": {
+        "title": "Try it here"
+      }
+    }
+  },
+  {
+    "slug": "batuque",
+    "name": "Batuque",
+    "tagline": "Watch and hear the rhythms of Pernambuco, one drum at a time, then all together.",
+    "description": "An animated show of one to two minutes for each rhythm of Pernambuco: maracatu de baque virado, coco, frevo, forró pé-de-serra, manguebeat, brega, and bregafunk. A wheel shows the beats of each instrument with the score underneath, and every sound is a public-domain recording of a real instrument. A show can be exported in the browser as a vertical video.",
+    "year": 2026,
+    "stack": ["JavaScript", "HTML", "CSS"],
+    "links": {
+      "live": "https://batuque.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/batuque"
+    },
+    "status": "active",
+    "kinds": ["web"],
+    "repo": "martonpaulo/batuque",
+    "metrics": {
+      "stars": 0,
+      "downloads": 0,
+      "closedIssues": 71,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "the rhythms of Pernambuco",
+      "colors": {
+        "deep": "#14101f",
+        "pale": "#f6e3a1"
+      },
+      "alt": "A vertical poster of the marcação rhythm, with a wheel of beats and the score under it.",
+      "story": {
+        "problem": "I come from Pernambuco, where every rhythm has many drums, and it is hard to hear what each one does.",
+        "built": "Batuque plays seven rhythms, one instrument at a time and then all together, with a wheel that shows every beat.",
+        "decided": "Every sound is a public-domain recording of a real instrument. You can save a show as a vertical video, in the browser."
+      },
+      "demo": {
+        "title": "Listen to it"
+      }
+    }
+  },
+  {
+    "slug": "country-badge",
+    "name": "Country Badge Generator",
+    "tagline": "Downloadable SVG, PNG, and JPG country badges from flag colors.",
+    "description": "Pick a country, get a badge with one of three deterministic, flag-inspired backgrounds, and download it in the format you need. It is plain JavaScript with no build step, and Playwright tests it end to end.",
+    "year": 2026,
+    "stack": ["JavaScript", "SVG", "Playwright"],
+    "links": {
+      "live": "https://countrybadge.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/country-badge"
+    },
+    "status": "active",
+    "kinds": ["web"],
+    "repo": "martonpaulo/country-badge",
+    "metrics": {
+      "stars": 1,
+      "downloads": 0,
+      "closedIssues": 30,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "badges from flags",
+      "colors": {
+        "deep": "#17633f",
+        "pale": "#d5f0d8"
+      },
+      "alt": "The Country Badge Generator with Brazil selected, three backgrounds, and a preview.",
+      "story": {
+        "problem": "I wanted country badges that match each other, made from the colors of each flag.",
+        "built": "Pick a country and one of three backgrounds, and download the badge as SVG, PNG, or JPG.",
+        "decided": "The same country always gives the same badge. It is plain JavaScript with no build step, and Playwright tests it from end to end."
+      },
+      "demo": {
+        "title": "Try it here"
+      }
+    }
+  },
+  {
+    "slug": "macdatepicker",
+    "name": "MacDatePicker",
+    "tagline": "A drop-in date picker for macOS with the month grid of the iOS calendar.",
+    "description": "The same parameters and behavior as the native date picker of macOS, with a larger month grid in the look of the iOS calendar. It works in SwiftUI and AppKit, has no dependencies, and takes every word from the user's locale and calendar.",
+    "year": 2026,
+    "stack": ["Swift", "SwiftUI", "AppKit"],
+    "links": {
+      "source": "https://github.com/martonpaulo/MacDatePicker",
+      "package": "https://swiftpackageindex.com/martonpaulo/MacDatePicker"
+    },
+    "status": "active",
+    "kinds": ["library"],
+    "repo": "martonpaulo/MacDatePicker",
+    "metrics": {
+      "stars": 0,
+      "downloads": 0,
+      "closedIssues": 111,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "a date picker for Mac apps",
+      "colors": {
+        "deep": "#27457a",
+        "pale": "#dae4f3"
+      },
+      "alt": "The small date picker of macOS beside MacDatePicker, which shows the same month much larger.",
+      "story": {
+        "problem": "The date picker of macOS shows a very small month.",
+        "built": "MacDatePicker has the larger month of the iOS calendar and works in SwiftUI and AppKit.",
+        "decided": "It takes the same parameters as the native one, so you can swap one for the other. It has no dependencies and follows the language of the Mac."
+      },
+      "demo": {
+        "title": "Before and after"
+      }
+    }
+  },
+  {
+    "slug": "trickle-tabs",
+    "name": "Trickle Tabs",
+    "tagline": "A Brave extension that loads background tabs only when you open them.",
+    "description": "Each new background tab waits in a queue, loads only until its title and icon appear, and loads for real when you open it. A tab nobody looked at for ten minutes goes to sleep, sooner when memory is low, while the tab in view, tabs playing sound, pinned tabs, and chat and mail sites stay awake. It is tested in Brave on macOS.",
+    "year": 2026,
+    "stack": ["JavaScript", "WebExtensions API"],
+    "links": {
+      "live": "https://trickletabs.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/trickle-tabs"
+    },
+    "status": "active",
+    "kinds": ["extension"],
+    "repo": "martonpaulo/trickle-tabs",
+    "metrics": {
+      "stars": 0,
+      "downloads": 3,
+      "closedIssues": 27,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "a tab loader for Brave",
+      "colors": {
+        "deep": "#8a4a06",
+        "pale": "#fbe4c0"
+      },
+      "alt": "The Trickle Tabs menu. It says that 48 tabs sleep and 6 are open.",
+      "story": {
+        "problem": "Open twenty links at once, and the browser loads twenty pages you are not reading yet.",
+        "built": "Trickle Tabs loads the title and the icon of each tab, and the page only when you open it. A tab you forget goes to sleep.",
+        "decided": "Pinned tabs, music, chat, and mail stay awake. It runs in Brave, and you install it from GitHub, where the code is open."
+      },
+      "demo": {
+        "title": "See the difference"
+      }
+    }
+  },
+  {
+    "slug": "lights",
+    "name": "Lights",
+    "tagline": "A small society of lights that drift together, fall out, and fade in the dark.",
+    "description": "An ambient agent-based simulation on a canvas. The lights move, form bonds, grow old and now and then say something through the Web Speech API. The whole piece is one HTML file with no build step and no dependencies.",
+    "year": 2026,
+    "stack": ["JavaScript", "Canvas", "Web Audio API"],
+    "links": {
+      "live": "https://lights.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/lights"
+    },
+    "status": "active",
+    "kinds": ["web"],
+    "repo": "martonpaulo/lights",
+    "metrics": {
+      "stars": 0,
+      "downloads": 0,
+      "closedIssues": 25,
+      "at": "2026-12-17"
+    },
+    "page": {
+      "noun": "generative art in the browser",
+      "colors": {
+        "deep": "#05080d",
+        "pale": "#d9dde8"
+      },
+      "alt": "White, blue, and amber lights that drift in the dark.",
+      "story": {
+        "problem": "This one has no problem to solve.",
+        "built": "Lights is a small society on a dark canvas. The lights drift together, form bonds, grow old, and fade. Now and then, one of them speaks.",
+        "decided": "The whole piece is one HTML file, with no dependencies."
+      },
+      "demo": {
+        "title": "Touch a light"
+      }
+    }
+  },
+  {
+    "slug": "mailbell",
+    "name": "Mailbell",
+    "tagline": "Gmail notifications in the macOS menu bar, with no server in between.",
+    "description": "Instant IMAP IDLE alerts for Gmail, a review queue you clear in one click, and OAuth with PKCE stored in the Keychain. The app talks to Gmail directly, with no server in between: a native macOS client built on the mail protocol itself.",
+    "year": 2026,
+    "stack": ["Swift", "SwiftUI", "IMAP", "OAuth 2.0"],
+    "links": {
+      "source": "https://github.com/martonpaulo/mailbell"
+    },
+    "status": "discontinued",
+    "discontinuedOn": "2026-10",
+    "discontinuedReason": "Gmail now reaches me through Beeper.",
+    "alternative": "https://www.beeper.com/",
+    "kinds": ["macos"]
+  },
+  {
+    "slug": "todo-print",
+    "name": "Todo Print",
+    "tagline": "Design and print to-do lists as exact-size A4 layouts.",
+    "description": "A visual or Markdown editor for structured checklists that prints exactly as laid out, offline. It solves a hard browser problem: a print layout that matches the screen at the exact size of an A4 sheet.",
+    "year": 2026,
+    "stack": ["React", "TypeScript", "Vite"],
+    "links": {
+      "source": "https://github.com/martonpaulo/todo-print"
+    },
+    "status": "discontinued",
+    "discontinuedOn": "2026-10",
+    "discontinuedReason": "Google Tasks can now print lists.",
+    "kinds": ["web"]
+  },
+  {
+    "slug": "smart-desk",
+    "name": "Smart Desk",
+    "tagline": "Today's tasks and calendar in one native Apple app.",
+    "description": "A day-focused planner for iPhone and Mac: tasks in Core Data synced through CloudKit, beside Apple Calendar events read from EventKit and cached for offline use. It brings sync, offline storage and system calendar access together in one native app.",
+    "year": 2026,
+    "stack": ["Swift", "SwiftUI", "Core Data", "CloudKit", "EventKit"],
+    "links": {},
+    "note": "Personal app, never released. Its page describes what it did.",
+    "status": "discontinued",
+    "discontinuedOn": "2026-10",
+    "discontinuedReason": "Replaced by Leve and Google Tasks.",
+    "alternative": "https://github.com/martonpaulo/leve",
+    "kinds": ["ios", "macos"]
+  },
+  {
+    "slug": "orbit",
+    "name": "Orbit",
+    "tagline": "Google Contacts, grouped by place, on the iPhone.",
+    "description": "A personal iOS app for Google Contacts: import Apple Contacts into Google, group people by city and country, and search a fast local cache of everyone you know. It connects the Google People API to a native SwiftUI app. Built for my own address book and not published.",
+    "year": 2026,
+    "stack": ["Swift", "SwiftUI", "Google People API"],
+    "links": {},
+    "note": "Personal app, not released. The page says what it will do.",
+    "status": "discontinued",
+    "kinds": ["ios"],
+    "discontinuedOn": "2026-11",
+    "discontinuedReason": "No longer maintained; its page stays in the archive."
+  },
+  {
+    "slug": "issues-graph",
+    "name": "Issues Graph",
+    "tagline": "See the blocking order of a GitHub backlog as a graph.",
+    "description": "Reads issue dependencies through the GitHub API and lays them out as a directed graph in the browser, with nothing to install in the repository. ELK places the graph, so the issues to unblock first stand out.",
+    "year": 2026,
+    "stack": ["React", "TypeScript", "React Flow", "ELK", "GitHub API"],
+    "links": {
+      "source": "https://github.com/martonpaulo/issues-graph"
+    },
+    "status": "discontinued",
+    "discontinuedOn": "2026-11",
+    "discontinuedReason": "No longer maintained; its last build stays in the archive.",
+    "kinds": ["web"]
+  },
+  {
+    "slug": "linguae",
+    "name": "Linguae",
+    "tagline": "Every documented language in the Wikitongues database, in one table.",
+    "description": "An interactive table for exploring the world's linguistic diversity, fed by the Wikitongues Airtable base. A side project born from a hobby.",
+    "year": 2025,
+    "stack": ["React", "TypeScript", "Airtable"],
+    "links": {
+      "source": "https://github.com/martonpaulo/linguae"
+    },
+    "status": "discontinued",
+    "discontinuedOn": "2026-11",
+    "discontinuedReason": "No longer maintained; its language list stays in the archive.",
+    "kinds": ["web"]
   }
 ]

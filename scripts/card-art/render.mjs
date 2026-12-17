@@ -1,123 +1,94 @@
-// The home tiles show each product's own drawing, taken from the drawing the
-// product's social card already carries: the card HTML is rendered with its
-// copy hidden and its gradient removed, so what is written here is the element
-// alone on transparency. The tile paints its colour behind it.
+// Draws src/assets/art/<slug>.webp, the picture each project has across the site (#124), from the
+// drawing the product's own social card already carries: the card is rendered with its words hidden
+// and its ground removed, so what is written is the drawing alone, trimmed, on transparency.
 //
-// The card sources live in the product repositories, which are checked out
-// beside this one. Run `pnpm card-art` after a product's card changes;
-// nothing in the build depends on it.
-import { chromium } from "playwright";
-import { mkdir, writeFile } from "node:fs/promises";
-import { execFile } from "node:child_process";
+// The card sources live in the product repositories, checked out in the workspace this repository is
+// in. Run it after a product's card changes; nothing in the build depends on it.
+//
+//   pnpm card-art [<slug>...]
+/* global document */
 import path from "node:path";
-import { promisify } from "node:util";
 
-const run = promisify(execFile);
+import sharp from "sharp";
 
-const SIBLINGS = path.resolve(process.cwd(), "..");
-const OUT = path.join(process.cwd(), "src", "assets", "projects");
+import { launchChrome } from "../lib/browser.mjs";
+
+const WORKSPACE = path.resolve(process.cwd(), "..", "..");
+const OUT = path.join(process.cwd(), "src", "assets", "art");
 const CARD = "design/social-card/social-card.html";
+const CARD_SIZE = { width: 1200, height: 630 };
+/** Room around the card, and the window it is drawn in: a drawing that runs off its edge comes out whole. */
+const MARGIN = 200;
+const VIEWPORT = { width: 2000, height: 1300 };
+/** The widest a drawing is ever shown, at two pixels a point (artWidths in src/lib/images.ts). */
+const MAX_WIDTH = 1300;
+const QUALITY = 88;
+/** Web fonts and the drawings made by a script settle after the page has loaded. */
+const SETTLE_MS = 600;
 
-// slug -> the repository that owns its card. A slug missing here keeps whatever
-// artwork it has; not every project draws a card.
+// slug -> the folder of the repository that draws its card. The other projects have no card with a
+// drawing of its own: their picture was made once, from the product's screen or icon.
 const REPOS = {
-  tabelo: "tabelo",
+  atlastint: "atlastint",
+  "country-badge": "country-badge",
+  delediario: "dele-diario",
+  "ink-tools": "ink-tools",
+  leve: "leve",
   meantime: "meantime",
-  windowhop: "windowhop",
-  orbit: "orbit",
   "moon-uniform": "moon-uniform",
-  lights: "lights",
+  panoram: "panoram",
+  tabelo: "tabelo",
+  "trickle-tabs": "trickle-tabs",
+  windowhop: "windowhop",
+  workbench: "infra/workbench",
 };
 
-// Hiding the copy is not enough: the gradient and the glow are painted by the
-// card itself and by its ::before, and both would come out as a rectangle.
-const STRIP = `
-  html, body { background: transparent !important; }
-  .card { background: none !important; }
-  .card::before, .card::after { display: none !important; }
-  .copy { display: none !important; }
-`;
-
-// Lights is one field of light, not a drawing on a ground, so its tile is that
-// field edge to edge (fit "full"): the card's own dark and its own drifting
-// lights, rendered with the copy hidden but the background kept, so the tile
-// and the picture are the same pixels and no seam can show. The frame is made
-// square, close to a tile's shape, and the field covers it; its mask clears
-// the top-left corner, where the tile's copy sits, instead of the card's left.
-const LIGHTS_FIELD = `
-  html, body { background: #05080d !important; }
-  .card { width: 1200px !important; height: 1200px !important; }
-  .copy { display: none !important; }
-  .field {
-    left: 0 !important; top: 0 !important;
-    width: 1200px !important; height: 1200px !important;
-    -webkit-mask-image: linear-gradient(160deg, transparent 0, transparent 30%, #000 62%) !important;
-    mask-image: linear-gradient(160deg, transparent 0, transparent 30%, #000 62%) !important;
+// The ground is painted by the card itself and by its ::before, so hiding the words is not enough.
+const DRAWING_ALONE = `
+  html, body { background: transparent !important; overflow: visible !important; }
+  [data-card] {
+    width: ${CARD_SIZE.width}px !important; height: ${CARD_SIZE.height}px !important;
+    margin: ${MARGIN}px !important; overflow: visible !important; background: none !important;
   }
+  [data-card]::before, [data-card]::after { display: none !important; }
+  .copy, .copy * { visibility: hidden !important; }
 `;
 
-const browser = await chromium.launch();
-await mkdir(OUT, { recursive: true });
+/** A part at least this wide, as a share of the card, is the drawing's own frame and not a detail. */
+const FRAME = 0.2;
 
-for (const [slug, repo] of Object.entries(REPOS)) {
-  const html = path.join(SIBLINGS, repo, CARD);
-  const full = slug === "lights";
-  const page = await browser.newPage({
-    viewport: { width: 1200, height: full ? 1200 : 630 },
-    deviceScaleFactor: 2,
-  });
-  try {
-    await page.goto(`file://${html}`);
-  } catch {
-    console.warn(`${slug}: no card at ${html}, skipped`);
+const asked = process.argv.slice(2);
+const unknown = asked.filter((slug) => !(slug in REPOS));
+if (unknown.length > 0) throw new Error(`no card is known for ${unknown.join(", ")}`);
+
+const browser = await launchChrome();
+try {
+  for (const slug of asked.length > 0 ? asked : Object.keys(REPOS)) {
+    const page = await browser.newPage({ viewport: VIEWPORT, deviceScaleFactor: 2 });
+    await page.goto(`file://${path.join(WORKSPACE, REPOS[slug], CARD)}`);
+    // Most pages draw the card in a box; two of them are the card themselves.
+    await page.evaluate(() =>
+      (document.querySelector("body > .card") ?? document.body).setAttribute("data-card", ""),
+    );
+    await page.addStyleTag({ content: DRAWING_ALONE });
+    // The pages give a drawing its shadow (--shadow-art), so the card's own one goes.
+    await page.locator("[data-card] *").evaluateAll((parts, least) => {
+      for (const part of parts) {
+        if (part.getBoundingClientRect().width < least) continue;
+        part.style.setProperty("box-shadow", "none", "important");
+        part.style.setProperty("filter", "none", "important");
+      }
+    }, CARD_SIZE.width * FRAME);
+    await page.waitForTimeout(SETTLE_MS);
+    const shot = await page.screenshot({ omitBackground: true });
     await page.close();
-    continue;
+    const drawing = await sharp(shot).trim().toBuffer();
+    await sharp(drawing)
+      .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+      .webp({ quality: QUALITY })
+      .toFile(path.join(OUT, `${slug}.webp`));
+    process.stdout.write(`${slug}.webp written\n`);
   }
-  await page.addStyleTag({ content: full ? LIGHTS_FIELD : STRIP });
-  // The cards animate nothing, but web fonts and the Lights canvas settle late.
-  await page.waitForTimeout(600);
-  const shot = await page.screenshot({ omitBackground: !full });
-  await page.close();
-
-  if (full) {
-    // Opaque and whole: nothing to trim, and the tile crops it with object-fit.
-    await writeFile(path.join(OUT, `${slug}.png`), shot);
-    process.stdout.write(`${slug}.png written\n`);
-    continue;
-  }
-
-  const raw = path.join(OUT, `${slug}.raw.png`);
-  await writeFile(raw, shot);
-  // -trim drops the transparent margin the 1200x630 frame leaves around it.
-  const out = path.join(OUT, `${slug}.png`);
-  await run("magick", [raw, "-trim", "+repage", out]);
-  await run("rm", [raw]);
-  // The tile crops from the right and the bottom, so the drawing has to end
-  // there. -trim keeps the panel's soft shadow, which on those two sides reads
-  // as an inset instead: cut the canvas at the opaque panel's own edge and let
-  // the shadow survive only on the left and the top.
-  const { stdout } = await run("magick", [
-    out,
-    "-alpha",
-    "extract",
-    "-threshold",
-    "70%",
-    "-format",
-    "%@",
-    "info:",
-  ]);
-  const box = /^(\d+)x(\d+)\+(\d+)\+(\d+)$/.exec(stdout.trim());
-  if (box) {
-    const [, w, h, x, y] = box.map(Number);
-    // WindowHop's switcher is a rounded panel that is wider than it is tall, so
-    // the tile scales it to fit the width and its rounded bottom-left corner
-    // lands inside the card instead of running off it. Cutting the last tenth
-    // of the panel both hides that corner and makes the drawing sit lower and
-    // larger in the tile.
-    const bottom = slug === "windowhop" ? Math.round((y + h) * 0.9) : y + h;
-    await run("magick", [out, "-crop", `${x + w}x${bottom}+0+0`, "+repage", out]);
-  }
-  process.stdout.write(`${slug}.png written\n`);
+} finally {
+  await browser.close();
 }
-
-await browser.close();

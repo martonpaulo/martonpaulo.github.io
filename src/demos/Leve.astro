@@ -1,0 +1,55 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./Leve.scss";
+
+import { leve as words } from "../../db/demos.json";
+import { LASTS } from "./meeting";
+
+/** The minutes around a meeting, as Leve shows them in the menu bar and over the screen. */
+const FIRST_MINUTE = -90;
+const START_MINUTE = -42;
+const DOCUMENT_LINES = 7;
+const [app, ...menus] = words.menus;
+---
+
+<div class="demo" data-demo="leve">
+  <div class="mac">
+    <div class="mac__bar" aria-hidden="true">
+      <b>{app}</b>
+      {menus.map((menu) => <span class="mac__menu">{menu}</span>)}
+      <span class="mac__next" data-part="next"></span>
+      <span data-part="clock"></span>
+    </div>
+    <div class="mac__screen">
+      <div class="mac__document" aria-hidden="true" data-part="document">
+        {Array.from({ length: DOCUMENT_LINES }, () => <i />)}
+      </div>
+      <div class="mac__ring" data-part="ring" hidden>
+        <p class="mac__circle" aria-hidden="true" data-part="countdown"></p>
+        <h3>{words.event}</h3>
+        <p data-part="range"></p>
+        <div class="actions">
+          <button class="button button--primary" type="button" data-part="answer"
+            >{words.join}</button
+          >
+          <button class="button" type="button" data-part="answer">{words.close}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <label>
+    <span class="demo-label">{words.slider}</span>
+    <input
+      class="demo-range"
+      type="range"
+      min={FIRST_MINUTE}
+      max={LASTS}
+      value={START_MINUTE}
+      data-part="minute"
+    />
+  </label>
+  <p class="demo-live lede" aria-live="polite" data-part="says"></p>
+</div>
+
+<script src="./leve.ts"></script>

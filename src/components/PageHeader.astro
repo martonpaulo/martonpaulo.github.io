@@ -1,0 +1,19 @@
+---
+import "./PageHeader.scss";
+
+/** The opening of every page but the home page and a project's: its title and one line under it. */
+interface Props {
+  title: string;
+  eyebrow?: string | undefined;
+  lede?: string | undefined;
+}
+
+const { title, eyebrow, lede } = Astro.props;
+---
+
+<div class="page-header band--mint">
+  {eyebrow && <p class="page-header__eyebrow">{eyebrow}</p>}
+  <h1 class="page-header__title">{title}</h1>
+  {lede && <p class="page-header__lede lede">{lede}</p>}
+  <slot />
+</div>

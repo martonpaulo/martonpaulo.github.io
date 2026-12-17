@@ -1,0 +1,58 @@
+---
+import NamedList from "../components/NamedList.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
+import TextLink from "../components/TextLink.astro";
+import Croqui from "../demos/Croqui.astro";
+import Workbench from "../demos/Workbench.astro";
+import Base from "../layouts/Base.astro";
+import { fill } from "../lib/copy";
+import { getCopy, getFigures, getProject } from "../lib/db";
+import { aboutPath, projectColors } from "../lib/projects";
+
+const { ai } = await getCopy();
+const { skills } = await getFigures();
+const workbench = await getProject("workbench");
+const croqui = await getProject("croqui");
+---
+
+<Base title={ai.documentTitle} description={ai.description}>
+  <PageHeader title={ai.title} lede={ai.lede} />
+
+  <section
+    class="band band--deep"
+    style={projectColors(workbench)}
+    aria-labelledby="workbench-heading"
+  >
+    <div class="split">
+      <div>
+        <h2 id="workbench-heading">{workbench.name}</h2>
+        <p class="lede">{fill(ai.system, { skills })}</p>
+        <ProjectLinks project={workbench} />
+      </div>
+      <Workbench note />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">{ai.rulesHeading}</h2>
+    <NamedList items={ai.rules.map(({ name, text }) => ({ name, detail: text }))} look="grid" />
+  </section>
+
+  <section class="band band--pale" style={projectColors(croqui)} aria-labelledby="croqui-heading">
+    <div class="split">
+      <div>
+        <h2 id="croqui-heading" class="accent">{croqui.name}</h2>
+        {croqui.page.demo.text?.map((paragraph) => <p class="lede">{paragraph}</p>)}
+        <ProjectLinks project={croqui} />
+      </div>
+      <Croqui />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="work-heading">
+    <h2 id="work-heading">{ai.workHeading}</h2>
+    {ai.work.map((paragraph) => <p class="lede">{paragraph}</p>)}
+    <p class="links"><TextLink href={aboutPath}>{ai.workLink}</TextLink></p>
+  </section>
+</Base>

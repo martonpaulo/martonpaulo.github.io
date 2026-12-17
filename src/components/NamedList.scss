@@ -1,0 +1,59 @@
+@use "../styles/breakpoints" as bp;
+
+.named-list {
+  display: grid;
+  line-height: 1.45;
+}
+
+.named-list__name {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.named-list--grid,
+.named-list--ruled {
+  gap: var(--space-3);
+}
+
+.named-list--ruled > li {
+  padding-top: 0.875rem;
+  border-top: var(--rule) solid currentColor;
+}
+
+.named-list--rows > li {
+  padding-block: 1.125rem;
+  border-top: var(--hairline) solid var(--border);
+}
+
+@include bp.up("tablet") {
+  .named-list--grid,
+  .named-list--ruled {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) clamp(1.5rem, 3vw, 3.5rem);
+  }
+}
+
+@include bp.up("desktop") {
+  .named-list--ruled {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .named-list--grid {
+    gap: var(--space-4) clamp(2rem, 4vw, 4.5rem);
+  }
+
+  // Alone in a section, the six rules stand three by three; beside a text they stay two by two.
+  .band > .named-list--grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+h2 + .named-list--rows {
+  margin-top: var(--space-3);
+}

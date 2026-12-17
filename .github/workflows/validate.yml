@@ -41,8 +41,8 @@ jobs:
       # The archive's folders and db/earlier.json agree (#42).
       - run: pnpm archive-check
 
-  # The page frame in the three engines visitors use: the navigation stays at the top, covers no
-  # content and no page scrolls sideways, at phone, tablet and desktop sizes (#76). Its own job, on
+  # The page frame in the three engines visitors use: the header is whole and covers no content, no
+  # page scrolls sideways and every picture loads, at phone, tablet and desktop sizes (#76). Its own job, on
   # GitHub's runner rather than the Mac, so it runs whatever the checks above find.
   engines:
     runs-on: ubuntu-latest

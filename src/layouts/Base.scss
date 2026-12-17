@@ -2,83 +2,13 @@
   position: absolute;
   left: var(--gutter);
   top: -100%;
-  padding: var(--space-2) var(--space-3);
-  background: var(--bg);
-  color: var(--primary);
-  border: var(--hairline) solid var(--border);
-  border-radius: var(--radius-pill);
-  z-index: 20;
-
-  // Below the navigation, so the focused link covers none of its items (#76).
-  &:focus {
-    top: calc(var(--nav-block) + 2 * var(--space-3));
-  }
-}
-
-// A disc of --glow-size blurred by --glow-blur, drawn as a radial gradient with no `filter`: WebKit
-// drops a filter whose buffer passes its size limit: on a phone at a pixel ratio of 3 neither
-// `filter: blur()` disc this large was drawn, and on a Retina desktop one could go missing (#76).
-// The stops follow a Gaussian blur's fall-off across the disc's edge, one blur radius apart, out to
-// twice the blur.
-@mixin blurred-disc($color) {
-  $edge: "var(--glow-size) / 2";
-  $blur: "var(--glow-blur)";
-  width: calc(var(--glow-size) + 4 * var(--glow-blur));
-  height: calc(var(--glow-size) + 4 * var(--glow-blur));
-  margin: calc(-2 * var(--glow-blur));
-  background: radial-gradient(
-    circle closest-side,
-    #{$color} calc(#{$edge} - 2 * #{$blur}),
-    color-mix(in srgb, #{$color} 84%, transparent) calc(#{$edge} - #{$blur}),
-    color-mix(in srgb, #{$color} 50%, transparent) calc(#{$edge}),
-    color-mix(in srgb, #{$color} 16%, transparent) calc(#{$edge} + #{$blur}),
-    transparent calc(#{$edge} + 2 * #{$blur})
-  );
-}
-
-// Ambient light: two blurred discs, one blue and one teal, sit still at the
-// top of every page. They are ambience, not the signature.
-.page-glow {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-  }
-
-  &::before {
-    top: calc(-0.4 * var(--glow-size));
-    left: calc(50% - 0.8 * var(--glow-size));
-    @include blurred-disc(color-mix(in srgb, var(--bg-glow) var(--glow-strength), transparent));
-  }
-
-  &::after {
-    top: calc(-0.2 * var(--glow-size));
-    left: calc(50% + 0.1 * var(--glow-size));
-    @include blurred-disc(
-      color-mix(in srgb, var(--bg-glow-cool) var(--glow-strength-cool), transparent)
-    );
-  }
-}
-
-// A fine monochrome grain over the light (#95): an 8-bit panel draws the dark ramp of each disc in
-// a few steps, seen as rings; a noise tile this faint breaks the steps without reading as texture.
-.page-glow__grain {
-  position: absolute;
-  inset: 0;
   z-index: 1;
-  opacity: var(--grain-opacity);
-  background-image: var(--grain);
-  background-size: var(--grain-tile) var(--grain-tile);
-}
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--paper);
 
-// No padding at the end: the footer's own --space-6 is the one gap between the last block and the
-// contact section, the same gap as between sections (#99).
-.page-main {
-  padding-block: var(--space-4) 0;
+  &:focus {
+    top: var(--space-1);
+  }
 }

@@ -1,0 +1,19 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./Lights.scss";
+
+import { lights as words } from "../../db/demos.json";
+
+/** A field of lights that drift, join their neighbors, and say how they are when touched. */
+---
+
+<div class="demo" data-demo="lights">
+  <canvas class="lights-field" role="img" aria-label={words.sky} data-part="sky"></canvas>
+  <div class="demo-say">
+    <p class="demo-live lede" aria-live="polite" data-part="voice">{words.start}</p>
+    <button class="button button--primary" type="button" data-part="listen">{words.listen}</button>
+  </div>
+</div>
+
+<script src="./lights.ts"></script>

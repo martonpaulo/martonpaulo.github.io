@@ -1,133 +1,72 @@
 @use "../breakpoints" as bp;
 
-.project__header {
-  padding-block: var(--space-5) var(--space-4);
+.project-header {
+  padding: var(--space-3) var(--gutter) var(--space-4);
+  background: var(--pale);
+
+  img {
+    width: auto;
+    max-height: 35rem;
+    margin-inline: auto;
+    filter: var(--shadow-art);
+  }
 }
 
-.project__title {
-  font-size: var(--text-2xl);
+.project-header__name {
+  color: var(--deep);
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
 }
 
-.project__actions {
+.project-header .lede,
+.project-header__actions {
+  margin-top: var(--space-3);
+}
+
+.project-header__note {
   margin-top: var(--space-2);
 }
 
-// The tile's own panel: its gradient, its corner and its 16:10 shape (#91).
-.project__art {
-  aspect-ratio: var(--card-art-ratio);
-  margin: 0;
+.project-rules {
+  margin-top: var(--space-5);
+
+  h2 {
+    margin-bottom: var(--space-3);
+  }
+}
+
+.project-story {
   display: grid;
-  place-items: center;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--tile);
-  overflow: hidden;
+  gap: var(--space-4) clamp(2rem, 4vw, 4.5rem);
 
-  &--cover img {
-    width: 100%;
-    border-radius: var(--radius-md);
-    filter: var(--shadow-relief);
-  }
-
-  &--object img {
-    width: 100%;
-    filter: var(--shadow-relief);
-  }
-
-  &--contain img {
-    width: clamp(var(--space-6), 30%, calc(1.75 * var(--space-6)));
-    margin-block: var(--space-4);
-    filter: var(--shadow-relief);
+  h2 {
+    color: var(--deep);
+    font-size: var(--text-lg);
   }
 }
 
-/* The social card is already a finished composition on its own background, so it
-   needs no tile behind it and no padding around it: it is shown whole, at the
-   width the page gives it. */
-.project__card {
-  margin: 0;
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+.project-privacy {
+  margin-top: var(--space-4);
 }
 
-// The card links to its full-size file (#122). The link clips the picture to the radius, so its
-// own focus ring, drawn outside it, stays whole.
-.project__card-link {
-  display: block;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+.project-facts {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: var(--rule) solid var(--ink);
 }
 
-// The description, then its facts; side by side from 64 rem (#91).
-.project__body {
-  display: grid;
-  gap: var(--space-4);
-  margin: var(--space-5) auto 0;
+.project-siblings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding: 0 var(--gutter) var(--space-4);
 }
 
 @include bp.up("desktop") {
-  .project__body {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: start;
-    column-gap: var(--space-5);
+  .project-story {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-.project__siblings {
-  // The same 48 px as a Projects row's icon (ROW_ICON_SIZE).
-  --project-sibling-icon: 3rem;
-
-  display: flex;
-  // On a narrow phone Older drops under Newer rather than widening the page.
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-  border-top: var(--hairline) solid var(--border);
-}
-
-// Newer and Older at the two ends of one row, each with its project's icon (#91).
-.project__sibling {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  text-decoration: none;
-
-  &--older {
-    flex-direction: row-reverse;
-    margin-left: auto;
-    text-align: right;
-  }
-}
-
-.project__sibling-icon {
-  flex: none;
-  width: var(--project-sibling-icon);
-  height: var(--project-sibling-icon);
-}
-
-.project__sibling-text {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.project__sibling-label {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
-.project__sibling-name {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: var(--text-lg);
-}
-
-// When and why the project stopped, under its one line, in the same quiet voice.
-.project__notice {
-  color: var(--text-muted);
 }

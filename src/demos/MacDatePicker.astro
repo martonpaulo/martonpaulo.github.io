@@ -1,0 +1,23 @@
+---
+import "./demos.scss";
+import "./MacDatePicker.scss";
+
+import { macdatepicker as words } from "../../db/demos.json";
+
+/** The date picker of macOS beside MacDatePicker, drawn at the same scale. */
+---
+
+<div class="demo demo-panel pickers" data-demo="macdatepicker">
+  <div>
+    <h3 class="demo-title">{words.beforeTitle}</h3>
+    <p>{words.beforeText}</p>
+    <div class="picker picker--system" aria-hidden="true" data-part="system"></div>
+  </div>
+  <div>
+    <h3 class="demo-title">{words.afterTitle}</h3>
+    <p>{words.afterText}</p>
+    <div class="picker picker--new" data-part="new"></div>
+  </div>
+</div>
+
+<script src="./macdatepicker.ts"></script>

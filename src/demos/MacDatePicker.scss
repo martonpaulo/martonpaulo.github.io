@@ -1,0 +1,129 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+/* --point is one point of the Mac's own drawing, so both calendars keep their true proportion. */
+.pickers {
+  --point: clamp(1.02px, 0.36vw, 1.3px);
+
+  display: grid;
+  gap: var(--space-4) var(--column-gap);
+}
+
+.picker {
+  margin-top: var(--space-3);
+  background: var(--paper);
+  color: #1d1d1f;
+  font-family: -apple-system, system-ui, sans-serif;
+
+  .is-outside {
+    color: #6f6f75;
+  }
+}
+
+.picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.picker--system {
+  width: calc(137 * var(--point));
+  padding: calc(3 * var(--point));
+  border: var(--hairline) solid #d8d8dc;
+  font-size: calc(11 * var(--point));
+
+  .picker__head b {
+    font-size: calc(13 * var(--point));
+  }
+
+  .picker__head span {
+    color: #6b6b70;
+    font-size: calc(9 * var(--point));
+  }
+
+  .picker__days > * {
+    height: calc(18 * var(--point));
+    line-height: calc(18 * var(--point));
+  }
+
+  .is-chosen {
+    border-radius: 0.1875rem;
+    background: #d9d9dc;
+  }
+
+  .is-today {
+    color: #0062d6;
+  }
+}
+
+.picker--new {
+  --state-hover-fill: #f0f0f3;
+
+  width: calc(234 * var(--point));
+  padding: calc(12 * var(--point));
+  border: 0.09375rem solid #dedee3;
+  border-radius: calc(14 * var(--point));
+  font-size: calc(13.5 * var(--point));
+
+  .picker__head {
+    padding: 0 calc(8 * var(--point));
+  }
+
+  button {
+    border: 0;
+    background: none;
+  }
+
+  .picker__head button {
+    min-width: calc(28 * var(--point));
+    min-height: calc(30 * var(--point));
+    padding: 0;
+    color: #0062d6;
+    font-size: calc(19 * var(--point));
+    line-height: 1;
+
+    &:nth-child(2) {
+      font-size: calc(11 * var(--point));
+    }
+  }
+
+  .picker__days > * {
+    display: grid;
+    place-items: center;
+    width: calc(28 * var(--point));
+    height: calc(28 * var(--point));
+    margin: var(--point) auto;
+    padding: 0;
+    border-radius: 50%;
+    font: inherit;
+  }
+
+  .picker__days button {
+    @include states.button;
+  }
+
+  .picker__days .is-today {
+    background: #dcebff;
+    font-weight: 700;
+  }
+
+  .picker__days .is-chosen {
+    background: #0062d6;
+    color: var(--paper);
+    font-weight: 700;
+  }
+}
+
+@include bp.up("tablet") {
+  .pickers {
+    --point: clamp(1.3px, 0.135vw, 2.3px);
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

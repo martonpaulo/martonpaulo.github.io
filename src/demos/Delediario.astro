@@ -1,0 +1,20 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./Delediario.scss";
+
+import { delediario as words } from "../../db/demos.json";
+
+/** Three sentences of a Spanish exam. A wrong answer sends the sentence to the end of the line. */
+---
+
+<div class="demo exam" data-demo="delediario">
+  <div class="exam__phone" lang="es" data-part="phone"></div>
+  <div>
+    <p class="lede">{words.text}</p>
+    <p class="exam__says demo-live lede" aria-live="polite" data-part="says"></p>
+    <p>{words.note}</p>
+  </div>
+</div>
+
+<script src="./delediario.ts"></script>

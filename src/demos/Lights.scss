@@ -1,0 +1,17 @@
+@use "../styles/breakpoints" as bp;
+
+.lights-field {
+  display: block;
+  width: 100%;
+  min-height: 21.25rem;
+  aspect-ratio: 1;
+  border: var(--hairline) solid #ffffff3d;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+
+@include bp.up("tablet") {
+  .lights-field {
+    aspect-ratio: 16 / 7;
+  }
+}

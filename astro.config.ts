@@ -5,14 +5,8 @@ import earlier from "./db/earlier.json" with { type: "json" };
 import projects from "./db/projects.json" with { type: "json" };
 import site from "./db/site.json" with { type: "json" };
 import { projectKinds, retiredKinds } from "./src/lib/kinds";
-import {
-  mergedInto,
-  mergedSubjects,
-  oldSubjectPath,
-  projectSubjects,
-  subjectPath,
-} from "./src/lib/subjects";
-import { oldPageTarget } from "./src/lib/targets";
+import { oldestSubjects, retiredSubjects } from "./src/lib/subjects";
+import { hasPage, oldPageTarget, pagePath } from "./src/lib/targets";
 
 // Every live project gets a short redirect (/p/<slug>) that survives the
 // project moving hosts: the target lives in db/projects.json, not in a list here.
@@ -31,17 +25,17 @@ const kindRedirects = Object.fromEntries(
   ]),
 );
 
-// The subject tabs lived at /projects/subject/<subject>/ until #70; each old address leads to its
-// tab. Supernote and AI each held one project until the owner folded them into Productivity
-// (#69); their old tabs lead there.
+// The list had a tab for each subject until #124, at /projects/<subject>/ and, before #70, at
+// /projects/subject/<subject>/. One table holds every project now, so each old address leads to it.
 const subjectRedirects = Object.fromEntries([
-  ...projectSubjects.map((subject) => [oldSubjectPath(subject), subjectPath(subject)]),
-  ...mergedSubjects.map((subject) => [oldSubjectPath(subject), subjectPath(mergedInto)]),
+  ...retiredSubjects.map((subject) => [`/projects/${subject}/`, "/projects/"]),
+  ...oldestSubjects.map((subject) => [`/projects/subject/${subject}/`, "/projects/"]),
 ]);
 
-// Project pages lived at /projects/<slug>/ (and /work/<slug>/ before that) until #57. Each old URL
-// now leads where the project does: its own site, its page at /<slug>/, or its frozen build. Two
-// projects and AtlasTint took shorter slugs in September 2026; their oldest URLs lead there too.
+// A current project's page is at /<slug>/ or, when it has a site of its own, at /projects/<slug>/
+// (src/lib/targets.ts, #124). Each of its other addresses leads to that page, and a retired project's
+// lead to its frozen build. Two projects and AtlasTint took shorter slugs in September 2026; their
+// oldest URLs lead there too.
 const EARLIER_PATH = "/projects/earlier/";
 const RENAMED: Record<string, string> = {
   "country-badge-generator": "country-badge",
@@ -55,14 +49,18 @@ const targetOf = (slug: string) => {
   if (!project) throw new Error(`astro.config.ts: no project ${slug}`);
   return oldPageTarget(project, earlier, site.archive, EARLIER_PATH);
 };
+// The page itself is no redirect.
+const pagePaths = new Set(projects.filter(hasPage).map(pagePath));
 const oldPageRedirects = Object.fromEntries(
-  [...projects.map((project) => project.slug), ...Object.keys(RENAMED)].flatMap((slug) => [
-    [`/projects/${slug}/`, targetOf(slug)],
-    [`/work/${slug}/`, targetOf(slug)],
-  ]),
+  [...projects.map((project) => project.slug), ...Object.keys(RENAMED)]
+    .flatMap((slug) => [
+      [`/projects/${slug}/`, targetOf(slug)],
+      [`/work/${slug}/`, targetOf(slug)],
+    ])
+    .filter(([from]) => !pagePaths.has(from!)),
 );
 
-// Earlier work is not indexed (#42): its tab stays out of the sitemap, and so out of
+// Earlier work is not indexed (#42): its page stays out of the sitemap, and so out of
 // martonpaulo/domain's map, which lists martonpaulo.com from it.
 const unlisted = new Set([EARLIER_PATH]);
 
@@ -84,7 +82,6 @@ export default defineConfig({
   // /p/ is redirects; /design/ is files for other sites, not pages.
   integrations: [
     sitemap({
-      // By the path's start, so a page such as /projects/design/ stays listed (#43).
       filter: (page) => {
         const path = new URL(page).pathname;
         return !path.startsWith("/p/") && !path.startsWith("/design/") && !unlisted.has(path);
@@ -94,24 +91,26 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Gabarito",
+      name: "Funnel Display",
       cssVariable: "--font-display",
-      weights: [700],
+      weights: ["300 800"],
       styles: ["normal"],
       subsets: ["latin"],
-      fallbacks: ["Avenir Next", "Segoe UI", "system-ui", "sans-serif"],
+      fallbacks: ["system-ui", "sans-serif"],
     },
     {
       provider: fontProviders.fontsource(),
-      name: "Figtree",
+      name: "Funnel Sans",
       cssVariable: "--font-body",
-      weights: [400],
+      weights: ["300 800"],
       styles: ["normal"],
       subsets: ["latin"],
-      fallbacks: ["Avenir Next", "Segoe UI", "system-ui", "sans-serif"],
+      fallbacks: ["system-ui", "sans-serif"],
     },
   ],
   // Page CSS is a few kilobytes; inlining it removes the one render-blocking request.
   build: { inlineStylesheets: "always" },
+  // A script or a small file inside the page would break the Content-Security-Policy (src/lib/policies.ts).
+  vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 });

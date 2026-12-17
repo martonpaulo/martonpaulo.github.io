@@ -1,0 +1,142 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+  }
+
+  th,
+  td {
+    padding: 0.875rem var(--space-2) 0.875rem 0;
+    vertical-align: middle;
+  }
+
+  td {
+    border-top: var(--hairline) solid var(--border);
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+
+  [aria-sort] .sort-button {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: var(--rule);
+    text-underline-offset: 0.25em;
+  }
+}
+
+.sort-button {
+  @include states.transition;
+  @include states.button;
+
+  min-height: var(--touch-target);
+  margin-left: calc(-1 * var(--space-1));
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.project-table__number {
+  text-align: right;
+
+  .sort-button {
+    margin-right: calc(-1 * var(--space-1));
+  }
+}
+
+.project-table__picture {
+  width: 5rem;
+
+  span {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    place-items: center;
+    width: 4rem;
+    height: 3rem;
+  }
+
+  img {
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.project-table__name,
+.project-table__closed {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.project-table__name {
+  display: inline-block;
+  line-height: 1.4;
+}
+
+.project-table__closed {
+  font-variant-numeric: tabular-nums;
+}
+
+.project-table__none {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-body);
+  letter-spacing: 0;
+}
+
+.project-table__tagline {
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.project-table__source {
+  margin-top: var(--space-3);
+}
+
+// Without a script the titles do not sort, so they are not offered as buttons.
+@media (scripting: none) {
+  .sort-button {
+    pointer-events: none;
+  }
+}
+
+@include bp.below("tablet") {
+  .project-table__extra {
+    display: none;
+  }
+}
+
+@include bp.up("tablet") {
+  .project-table__picture {
+    width: 7rem;
+
+    span {
+      width: 5.75rem;
+      height: 4rem;
+    }
+  }
+}
+
+@include bp.up("desktop") {
+  .project-table__extra {
+    white-space: nowrap;
+  }
+}

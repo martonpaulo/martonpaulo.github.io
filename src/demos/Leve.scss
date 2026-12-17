@@ -1,0 +1,97 @@
+@use "../styles/breakpoints" as bp;
+
+.mac {
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  border: var(--hairline) solid #ffffff4d;
+  border-radius: var(--radius-lg);
+  background: #0a5e66;
+}
+
+.mac__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5625rem 0.75rem;
+  background: #eef5f5;
+  color: #16302f;
+  font:
+    500 0.9375rem / 1.4 -apple-system,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+
+.mac__next {
+  margin-left: auto;
+  padding: 0 0.5625rem;
+  border-radius: 0.375rem;
+  background: #0a5e66;
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.mac__screen {
+  display: grid;
+  place-items: center;
+  height: clamp(20.625rem, 34vw, 29.375rem);
+  color: var(--paper);
+  text-align: center;
+
+  h3 {
+    margin-top: var(--space-2);
+    font-size: var(--text-2xl);
+  }
+
+  .actions {
+    justify-content: center;
+    margin-top: var(--space-3);
+  }
+}
+
+.mac__circle {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  margin-inline: auto;
+  border: 0.5rem solid #8ee0d2;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: var(--weight-heading);
+}
+
+.mac__document {
+  display: grid;
+  align-content: start;
+  gap: 0.9375rem;
+  width: min(28.75rem, 84%);
+  height: clamp(14.375rem, 24vw, 20.625rem);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+
+  i {
+    height: 0.625rem;
+    border-radius: 0.3125rem;
+    background: #dfe7e7;
+  }
+
+  i:nth-child(3n + 1) {
+    width: 62%;
+  }
+}
+
+@include bp.below("tablet") {
+  .mac__menu {
+    display: none;
+  }
+}
+
+@include bp.up("tablet") {
+  .mac__bar {
+    gap: 1.125rem;
+    padding-inline: 1.125rem;
+  }
+}

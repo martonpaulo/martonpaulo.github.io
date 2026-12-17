@@ -1,23 +1,20 @@
-// Renders the built site in Chrome and fails when the layout moves between pages (#43):
+// Renders the built site in Chrome and fails when the layout breaks:
 //
 // - the content's left edge differs between a short page and a long one, which happens when only
-//   the long one shows a scrollbar and the page's width changes with it;
-// - the tab row's or the list's top differs between the Projects tabs at 390, 768, 1024, 1280 or
-//   1920 px, which happens when one tab's text above them wraps to more lines than another's (#54);
+//   the long one shows a scrollbar and the page's width changes with it (#43);
+// - a page's title does not start at the one left edge every page shares (#124);
+// - a page is wider than its window, from the narrowest phone to a small desktop (#43);
+// - a project's picture leaves its box: a tile on the home page, a cell of the Projects table (#124);
 // - the underline of a hovered link reaches its external-link symbol, which is never
 //   underlined (#67): the arrow's box is drawn with the arrow's own ink hidden, once as it is and
-//   once with every underline turned off, and the two must match;
-// - a project row's year is not centred on its name's line at 1024 or 1280 px (#97);
-// - a home card's picture does not start the same distance under its text as every other card's,
-//   does not reach the card's bottom, or pushes its text past the padding, at 390, 1024, 1280 or
-//   1920 px (#64).
+//   once with every underline turned off, and the two must match.
 //
 //   node scripts/layout-check.mjs dist
 //
 // It drives Chrome through playwright-core (scripts/lib/browser.mjs picks the installed one), headless,
 // in a fresh profile, against a local server of the build; nothing reaches the screen.
 // The functions passed to evaluate() run in the page, where these are its globals.
-/* global document, getComputedStyle, window, innerHeight */
+/* global document, innerHeight */
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
@@ -27,7 +24,6 @@ import sharp from "sharp";
 import { launchChrome, openBuilt, scrollToMiddle } from "./lib/browser.mjs";
 import { exitOnFailures } from "./lib/failures.mjs";
 import { serveDist } from "./lib/serve-dist.mjs";
-import { subjectPath } from "../src/lib/subjects.ts";
 
 const dist = process.argv[2];
 if (!dist || !existsSync(join(dist, "index.html"))) {
@@ -42,51 +38,35 @@ const VIEWPORTS = [
   { name: "phone", width: 375, height: 812 },
   { name: "small phone", width: 320, height: 640 },
 ];
-/** Phone widths at which no page may be wider than the window (#43). */
-const PHONE_WIDTHS = [320, 375, 414];
-const PHONE_HEIGHT = 812;
+/** Widths at which no page may be wider than the window (#43): phones, a tablet, small desktops. */
+const PAGE_WIDTHS = [320, 375, 414, 768, 1024, 1280];
+const PAGE_HEIGHT = 812;
 /** A short page and one far longer, both under the same layout. */
-const SHORT_PAGE = subjectPath("learning");
+const SHORT_PAGE = "/404.html";
 const LONG_PAGE = "/projects/earlier/";
-/** The widths at which every Projects tab must place its tab row and list alike (#54). */
-const TAB_WIDTHS = [390, 768, 1024, 1280, 1920];
-const TAB_HEIGHT = 900;
-/** What must not move between tabs, by the name a failure gives it. */
-const TAB_PARTS = { "tab row": ".work-filters", list: ".project-list" };
-/** The owner's limit between two tabs (#54). */
-const TOLERANCE_TABS = 1;
 /** Layout positions are whole or half pixels; anything above this is a real move. */
 const TOLERANCE = 0.5;
 
 /** The pages with external links whose arrow must never be underlined (#67). */
-const ARROW_PAGES = ["/", "/projects/"];
+const ARROW_PAGES = ["/", "/projects/meantime/", LONG_PAGE];
+/** The boxes that hold a project's picture, by the page that shows them (#124). */
+const PICTURES = { "/": ".project-link__art", "/projects/": ".project-table__picture" };
 /** The symbol after an external link's name: a hidden, drawn box inside the link. */
 const ARROW = 'a [class$="__arrow"]';
 /** Pixels below the arrow's box that an underline offset can reach. */
 const UNDERLINE_REACH = 6;
 /**
- * How far, on 0 to 255, one channel of a pixel may change between two shots of the same arrow:
- * Chromium dithers the page light's gradients, so a repaint can move a pixel by one level (#76),
- * while an underline moves its pixels by far more.
+ * How far, on 0 to 255, one channel of a pixel may change between two shots of the same arrow: a
+ * repaint can move a pixel by one level (#76), while an underline moves its pixels by far more.
  */
 const DITHER = 2;
 
-/** Whether two PNG shots of one box differ by no more than the light's dithering. */
+/** Whether two PNG shots of one box differ by no more than a repaint's dithering. */
 async function sameInk(first, second) {
   const [a, b] = await Promise.all([first, second].map((png) => sharp(png).raw().toBuffer()));
   if (a.length !== b.length) return false;
   return a.every((value, index) => Math.abs(value - b[index]) <= DITHER);
 }
-
-/** The widths where a row's year sits beside the name, centred on its line (#97). */
-const ROW_WIDTHS = [1024, 1280];
-/** A current list and the Earlier work list, whose rows are quieter but laid out alike. */
-const ROW_PAGES = ["/projects/", LONG_PAGE];
-/** One hairline, in CSS pixels: how far the year's centre may sit from the name line's. */
-const HAIRLINE = 1;
-
-/** The widths at which every home card places its picture by one rule (#64). */
-const CARD_WIDTHS = [390, 1024, 1280, 1920];
 
 /** Every page of the build, as the path a visitor requests; a redirect page is not a page. */
 async function builtPages(root) {
@@ -104,6 +84,7 @@ async function builtPages(root) {
 const { origin, close } = await serveDist(dist);
 
 const failures = [];
+const pages = await builtPages(dist);
 // Headless Chrome hides scrollbars by default, which would hide the very jump this checks.
 const browser = await launchChrome({
   ignoreDefaultArgs: ["--hide-scrollbars"],
@@ -114,7 +95,7 @@ try {
     const visit = (path) => openBuilt(page, origin, path);
     const left = async (path) => {
       await visit(path);
-      return page.locator("main").evaluate((main) => main.getBoundingClientRect().left);
+      return page.locator("h1").evaluate((title) => title.getBoundingClientRect().left);
     };
 
     // A window just taller than the short page, so it needs no scrollbar while the long one does.
@@ -133,195 +114,59 @@ try {
       );
     }
 
+    for (const path of pages) {
+      const edge = await left(path);
+      if (Math.abs(edge - short) > TOLERANCE)
+        failures.push(`${viewport.name}: the title of ${path} starts at ${edge}px, not ${short}px`);
+    }
+
     process.stdout.write(`${viewport.name}: content edge ${short}px\n`);
     await page.close();
   }
 
-  // The tab row and the list under it start at the same place on every Projects tab, at every
-  // width the owner compared (#54).
-  for (const width of TAB_WIDTHS) {
-    const page = await browser.newPage({
-      viewport: { width, height: TAB_HEIGHT },
-      reducedMotion: "reduce",
-    });
-    await page.goto(`${origin}/projects/`, { waitUntil: "load" });
-    const tabs = await page
-      .locator(".work-filters a")
-      .evaluateAll((links) => links.map((link) => new URL(link.href).pathname));
-    const places = [];
-    for (const path of tabs) {
-      await openBuilt(page, origin, path);
-      const place = await page.evaluate((parts) => {
-        const top = (selector) =>
-          document.querySelector(selector).getBoundingClientRect().top + window.scrollY;
-        return Object.fromEntries(Object.entries(parts).map(([name, at]) => [name, top(at)]));
-      }, TAB_PARTS);
-      places.push({ path, place });
-      // Every tab chip, the current one included, is whole inside the window (#84).
-      const outside = await page.locator(".work-filters a").evaluateAll((links) =>
-        links
-          .filter((link) => {
-            const box = link.getBoundingClientRect();
-            return box.left < 0 || box.right > document.documentElement.clientWidth;
-          })
-          .map((link) => link.textContent.trim()),
-      );
-      for (const name of outside) failures.push(`${width}px: ${path}: the tab ${name} is cut off`);
-    }
-    const [first] = places;
-    for (const { path, place } of places) {
-      for (const name of Object.keys(TAB_PARTS)) {
-        if (Math.abs(place[name] - first.place[name]) > TOLERANCE_TABS) {
-          failures.push(
-            `${width}px: the ${name} is at ${place[name]}px on ${path}, ${first.place[name]}px on ${first.path}`,
-          );
-        }
-      }
-    }
-    process.stdout.write(
-      `${width}px: ${tabs.length} tabs, tab row at ${first.place["tab row"]}px\n`,
-    );
-    await page.close();
-  }
-
-  // A row's tagline sits the same distance under its name in every row, however many platform
-  // lines its meta has (#55). A row whose figures wrap under its name on a narrow window keeps its
-  // tagline under them, never over them (#83).
-  for (const width of TAB_WIDTHS) {
-    const page = await browser.newPage({ viewport: { width, height: TAB_HEIGHT } });
-    await openBuilt(page, origin, "/projects/");
-    const gaps = await page.locator(".project-row").evaluateAll((rows) =>
-      rows.map((row) => {
-        const box = (selector) => row.querySelector(selector)?.getBoundingClientRect();
-        const title = box(".project-row__title");
-        const tagline = box(".project-row__tagline");
-        const figures = box(".project-row__figures");
-        return {
-          name: row.querySelector(".project-row__title a").textContent.trim(),
-          gap: tagline.top - title.top,
-          wrapped: Boolean(figures && figures.top >= title.bottom),
-          over: figures ? figures.bottom - tagline.top : 0,
-        };
-      }),
-    );
-    const [first] = gaps.filter((row) => !row.wrapped);
-    for (const { name, gap, wrapped, over } of gaps) {
-      if (wrapped && over > TOLERANCE_TABS) {
-        failures.push(`${width}px: ${name}'s tagline overlaps its figures by ${over}px`);
-      } else if (!wrapped && Math.abs(gap - first.gap) > TOLERANCE_TABS) {
-        failures.push(
-          `${width}px: ${name}'s tagline is ${gap}px under its name, not ${first.gap}px`,
-        );
-      }
-    }
-    await page.close();
-  }
-
-  // No page is wider than a phone's window: a wider one scrolls sideways when a link beyond the
-  // edge takes focus, even where overflow-x: clip hides it from the pointer.
-  const pages = await builtPages(dist);
+  // No page is wider than its window: a wider one scrolls sideways when a link beyond the edge takes
+  // focus, even where overflow-x: clip hides it from the pointer. And no picture leaves its box.
   const page = await browser.newPage({
-    viewport: { width: PHONE_WIDTHS[0], height: PHONE_HEIGHT },
+    viewport: { width: PAGE_WIDTHS[0], height: PAGE_HEIGHT },
+    reducedMotion: "reduce",
   });
-  for (const width of PHONE_WIDTHS) {
-    await page.setViewportSize({ width, height: PHONE_HEIGHT });
+  let pictures = 0;
+  for (const width of PAGE_WIDTHS) {
+    await page.setViewportSize({ width, height: PAGE_HEIGHT });
     for (const path of pages) {
-      await page.goto(`${origin}${path}`, { waitUntil: "load" });
+      await openBuilt(page, origin, path);
       const [scroll, client] = await page.evaluate(() => [
         document.documentElement.scrollWidth,
         document.documentElement.clientWidth,
       ]);
       if (scroll > client)
         failures.push(`${width}px: ${path} is ${scroll}px wide, the window ${client}px`);
+      if (!PICTURES[path]) continue;
+      const boxes = await page.locator(PICTURES[path]).evaluateAll(
+        (found, slack) =>
+          found.map((box) => {
+            const [outer, inner] = [box, box.querySelector("img")].map((part) =>
+              part.getBoundingClientRect(),
+            );
+            const inside =
+              inner.left >= outer.left - slack &&
+              inner.right <= outer.right + slack &&
+              inner.top >= outer.top - slack &&
+              inner.bottom <= outer.bottom + slack;
+            return { inside, src: box.querySelector("img").getAttribute("src") };
+          }),
+        TOLERANCE,
+      );
+      if (boxes.length === 0) failures.push(`${width}px: ${path}: no ${PICTURES[path]}`);
+      pictures += boxes.length;
+      for (const { src } of boxes.filter(({ inside }) => !inside))
+        failures.push(`${width}px: ${path}: the picture ${src} leaves its box`);
     }
   }
-  process.stdout.write(`phones: ${pages.length} pages at ${PHONE_WIDTHS.join(", ")}px\n`);
+  process.stdout.write(
+    `pages: ${pages.length} at ${PAGE_WIDTHS.join(", ")}px, ${pictures} pictures in their boxes\n`,
+  );
   await page.close();
-
-  // A row's year is centred on its name's line (#97),
-  // and its figures sit on the name's line (#83).
-  const rowPage = await browser.newPage({ viewport: VIEWPORTS[0], reducedMotion: "reduce" });
-  let rows = 0;
-  for (const width of ROW_WIDTHS) {
-    await rowPage.setViewportSize({ width, height: TAB_HEIGHT });
-    for (const path of ROW_PAGES) {
-      await openBuilt(rowPage, origin, path);
-      const offCentre = await rowPage.evaluate((hairline) => {
-        const wrong = [];
-        for (const row of document.querySelectorAll(".project-row")) {
-          // The year is centred on the name's line (#97).
-          const line = row.querySelector(".project-row__title").getBoundingClientRect();
-          const meta = row.querySelector(".project-row__meta").getBoundingClientRect();
-          const off = (meta.top + meta.bottom) / 2 - (line.top + line.bottom) / 2;
-          const name = row.querySelector(".project-row__title").innerText.split("\n")[0];
-          if (Math.abs(off) > hairline)
-            wrong.push(`the year of ${name} is off the name's line by ${off.toFixed(1)}px`);
-          // A row's GitHub figures sit on its name's line, never in the meta column (#83).
-          const figures = row.querySelector(".project-row__figures")?.getBoundingClientRect();
-          const title = row.querySelector(".project-row__title").getBoundingClientRect();
-          const middle = figures && (figures.top + figures.bottom) / 2;
-          if (figures && (middle < title.top || middle > title.bottom))
-            wrong.push(`the figures of ${name} are off the name's line`);
-        }
-        return [document.querySelectorAll(".project-row").length, wrong];
-      }, HAIRLINE);
-      rows += offCentre[0];
-      for (const miss of offCentre[1]) failures.push(`${width}px: ${path}: ${miss}`);
-    }
-  }
-  if (rows === 0) failures.push("no project row found");
-  process.stdout.write(`rows: ${rows} at ${ROW_WIDTHS.join(", ")}px\n`);
-  await rowPage.close();
-
-  // Every home card's picture starts the same distance under its text and reaches the card's
-  // bottom, whatever its neighbour's text; the art box takes a row's leftover height (#64, D4 A).
-  const cardPage = await browser.newPage({ viewport: VIEWPORTS[0], reducedMotion: "reduce" });
-  const fits = new Set();
-  for (const width of CARD_WIDTHS) {
-    await cardPage.setViewportSize({ width, height: TAB_HEIGHT });
-    await openBuilt(cardPage, origin, "/");
-    const cards = await cardPage.locator(".project-card__surface").evaluateAll((surfaces) =>
-      surfaces.map((surface) => {
-        const art = surface.querySelector(".project-card__art");
-        const name = surface.querySelector(".project-card__title span").textContent.trim();
-        if (!art) return { name, fit: "none" };
-        const style = getComputedStyle(surface);
-        const box = art.getBoundingClientRect();
-        const info = surface.querySelector(".project-card__info").getBoundingClientRect();
-        const margin = parseFloat(getComputedStyle(art).marginBottom);
-        return {
-          name,
-          // The modifier class, project-card__art--<fit>, names the kind of art.
-          fit: art.className.split("--").pop(),
-          // The text stays inside the padding; a wider art box would push it past the card.
-          over:
-            info.right - (surface.getBoundingClientRect().right - parseFloat(style.paddingRight)),
-          gap: box.top - info.bottom,
-          // The art's box plus its own bottom margin ends where the surface's padding begins.
-          short:
-            surface.getBoundingClientRect().bottom -
-            parseFloat(style.paddingBottom) -
-            (box.bottom + margin),
-        };
-      }),
-    );
-    const placed = cards.filter((card) => card.fit !== "none");
-    if (placed.length === 0) failures.push(`${width}px: no home card with a picture found`);
-    for (const card of cards) fits.add(card.fit);
-    for (const { name, over } of placed)
-      if (over > HAIRLINE)
-        failures.push(`${width}px: ${name}'s text runs ${over.toFixed(1)}px past its padding`);
-    for (const { name, gap, short } of placed) {
-      if (Math.abs(gap - placed[0].gap) > HAIRLINE)
-        failures.push(
-          `${width}px: ${name}'s picture starts ${gap.toFixed(1)}px under its text, ${placed[0].name}'s ${placed[0].gap.toFixed(1)}px`,
-        );
-      if (Math.abs(short) > HAIRLINE)
-        failures.push(`${width}px: ${name}'s picture stops ${short.toFixed(1)}px above its bottom`);
-    }
-  }
-  process.stdout.write(`cards: ${[...fits].join(", ")} at ${CARD_WIDTHS.join(", ")}px\n`);
-  await cardPage.close();
 
   // An external link's arrow is never underlined, at rest or under the pointer (#67).
   const arrowPage = await browser.newPage({ viewport: VIEWPORTS[0], reducedMotion: "reduce" });
@@ -331,6 +176,8 @@ try {
     const marks = arrowPage.locator(ARROW);
     for (let index = 0; index < (await marks.count()); index += 1) {
       const arrow = marks.nth(index);
+      // One behind a closed choice shows on another page's own look of the same link.
+      if (!(await arrow.isVisible())) continue;
       const link = arrow.locator("xpath=ancestor::a[1]");
       await scrollToMiddle(arrow);
       await link.hover();

@@ -1,0 +1,23 @@
+.claim__figure {
+  display: block;
+  margin-left: -0.02em;
+  color: var(--accent);
+  font-size: var(--text-figure);
+  font-weight: var(--weight-title);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+
+.claim__words {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+.claim__source {
+  margin-top: var(--space-3);
+}
+
+.claim:focus {
+  outline: none;
+}

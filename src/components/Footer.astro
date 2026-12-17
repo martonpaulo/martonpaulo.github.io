@@ -3,64 +3,46 @@ import "./Footer.scss";
 
 import { fill } from "../lib/copy";
 import { getCopy, getLinks, getPerson, getSite } from "../lib/db";
-import { externalLinkAttributes, isEmailLink, isExternalLink, reportBugUrl } from "../lib/links";
+import { isEmailLink, reportBugUrl } from "../lib/links";
 import Button from "./Button.astro";
-import SectionHeading from "./SectionHeading.astro";
+import FactList from "./FactList.astro";
+import TextLink from "./TextLink.astro";
 
-/** The contact block every page ends with, plus the colophon. */
-interface Props {
-  /** Email turns quiet on a page whose own primary action is already on screen (#88). */
-  quietEmail?: boolean;
-}
-
-const { quietEmail = false } = Astro.props;
+/** The contact block every page ends with: the address itself, the facts of a contract, the colophon. */
 const site = await getSite();
 const person = await getPerson();
 const links = await getLinks();
 const { contact } = await getCopy();
+const email = links.find(isEmailLink);
+if (!email) throw new Error("db/links.json: no email link");
 const year = new Date().getFullYear();
+// The last fact is the languages, which the sentence above already says.
+const facts = person.facts.slice(0, -1);
 ---
 
 <footer class="footer">
-  <section class="container stack-center" id="contact" aria-labelledby="contact-heading">
-    <SectionHeading
-      id="contact-heading"
-      title={contact.title}
-      lede={fill(contact.lede, { givenName: person.givenName })}
-    />
-    <ul class="actions" role="list">
+  <section id="contact" tabindex="-1" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">{contact.title}</h2>
+    <p class="footer__mail"><a href={email.url}>{email.handle}</a></p>
+    <p class="lede">{contact.lede}</p>
+    <FactList facts={facts} layout="across" />
+    <div class="actions">
       {
-        links.map((link) => (
-          <li>
-            <Button
-              href={link.url}
-              variant={isEmailLink(link) && !quietEmail ? "primary" : "quiet"}
-              external={isExternalLink(link)}
-            >
+        links
+          .filter((link) => link !== email)
+          .map((link) => (
+            <Button href={link.url} external>
               {link.label}
             </Button>
-          </li>
-        ))
+          ))
       }
-    </ul>
+    </div>
   </section>
-  <div class="footer__colophon container">
+  <div class="footer__colophon">
     <p>{fill(contact.colophon, { year, name: person.name })}</p>
-    <ul class="footer__links" role="list">
-      <li>
-        <a class="footer__link" href={site.repository} {...externalLinkAttributes}>
-          {contact.sourceLink}
-        </a>
-      </li>
-      <li>
-        <a
-          class="footer__link"
-          href={reportBugUrl(site.repository, contact.reportTitle)}
-          {...externalLinkAttributes}
-        >
-          {contact.reportLink}
-        </a>
-      </li>
-    </ul>
+    <TextLink href={site.repository} external>{contact.sourceLink}</TextLink>
+    <TextLink href={reportBugUrl(site.repository, contact.reportTitle)} external>
+      {contact.reportLink}
+    </TextLink>
   </div>
 </footer>

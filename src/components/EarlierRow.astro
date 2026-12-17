@@ -1,0 +1,53 @@
+---
+import "./EarlierRow.scss";
+
+import { Image } from "astro:assets";
+
+import { labelOf } from "../lib/copy";
+import type { EarlierItem } from "../lib/earlier";
+import { ROW_ICON_SIZE } from "../lib/images";
+import { externalLinkAttributes, NEW_TAB_NOTE_ID } from "../lib/links";
+import WholeWords from "./WholeWords.astro";
+
+/** An old project as one line: its icon, its name, what it does, its platforms and its years. */
+interface Props {
+  item: EarlierItem;
+}
+
+const { item } = Astro.props;
+// An entry with no published page and no public repository links nowhere (#75).
+const Name = item.href ? "a" : "span";
+const link = item.href
+  ? { href: item.href, "aria-describedby": NEW_TAB_NOTE_ID, ...externalLinkAttributes }
+  : {};
+---
+
+<li class="earlier-row">
+  {
+    item.letter ? (
+      <span class="earlier-row__icon earlier-row__letter" aria-hidden="true">
+        {item.letter}
+      </span>
+    ) : (
+      <Image
+        class="earlier-row__icon"
+        src={item.icon}
+        alt=""
+        width={ROW_ICON_SIZE}
+        height={ROW_ICON_SIZE}
+        densities={[1, 2]}
+        loading="lazy"
+      />
+    )
+  }
+  <div class="earlier-row__text">
+    <h3>
+      <Name class="earlier-row__name" {...link}
+        >{item.name}{item.href && <span class="earlier-row__arrow" aria-hidden="true" />}</Name
+      >
+    </h3>
+    <p><WholeWords text={item.tagline} /></p>
+    <p class="note">{labelOf(item.kinds)}</p>
+  </div>
+  <p class="earlier-row__when note">{item.when}</p>
+</li>

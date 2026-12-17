@@ -1,0 +1,26 @@
+---
+import { fill } from "../lib/copy";
+import { getCopy } from "../lib/db";
+import { pagePath, projectLinks, type CurrentProject } from "../lib/projects";
+import TextLink from "./TextLink.astro";
+
+/** Where a project leads from a section about it: its page here, and its own site when it has one. */
+interface Props {
+  project: CurrentProject;
+}
+
+const { project } = Astro.props;
+const copy = (await getCopy()).project;
+const live = projectLinks(project, copy).find((link) => link.url === project.links.live);
+---
+
+<p class="links">
+  <TextLink href={pagePath(project)}>{fill(copy.about, { name: project.name })}</TextLink>
+  {
+    live && (
+      <TextLink href={live.url} external>
+        {live.label}
+      </TextLink>
+    )
+  }
+</p>

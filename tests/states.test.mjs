@@ -25,11 +25,14 @@ const PAINT = new Set([
   "outline-offset",
   "text-decoration",
   "text-decoration-color",
+  // Drawn under the words, so a thicker line moves nothing.
+  "text-decoration-thickness",
   "cursor",
   "fill",
 ]);
 /** Paint properties whose value must be a state or focus token. */
 const TOKENED = new Set([
+  "text-decoration-thickness",
   "color",
   "background-color",
   "border-color",
@@ -172,10 +175,16 @@ test("every state keeps its contrast", async () => {
     ["state-hover-ink", "bg", 4.5],
     ["state-hover-text", "bg", 4.5],
     ["state-current-ink", "state-current-fill", 4.5],
-    ["state-current-ink", "state-primary-hover-fill", 4.5],
+    ["state-primary-ink", "state-primary-fill", 4.5],
+    ["state-primary-ink", "state-primary-hover-fill", 4.5],
     ["focus", "bg", 3],
+    ["focus", "mint", 3],
     ["highlight-ink", "highlight", 4.5],
-    ["mark-ink", "bg", 4.5],
+    ["text", "mint", 4.5],
+    ["text-muted", "bg", 4.5],
+    ["text-muted", "mint-soft", 4.5],
+    ["accent", "bg", 4.5],
+    ["accent", "mint-soft", 4.5],
   ];
   for (const [ink, ground, least] of pairs) {
     const measured = ratio(colour(ink), colour(ground));
@@ -217,9 +226,10 @@ test("only a current pill draws the ring, and both buttons share one hover", asy
   }
   assert.deepEqual(ringed, []);
   const button = await readFile(join(SRC, "components/Button.scss"), "utf8");
-  // The arrow's mixin draws no state; it only draws the symbol and keeps the underline off it (#67).
+  // Two mixins draw no state: the arrow's draws the symbol and keeps the underline off it (#67), and
+  // `transition` holds the shared duration.
   const mixins = [...button.matchAll(/@include states\.([\w-]+)/g)]
     .map((match) => match[1])
-    .filter((name) => name !== "external-arrow");
+    .filter((name) => !["external-arrow", "transition"].includes(name));
   assert.deepEqual(mixins, ["button", "button"]);
 });

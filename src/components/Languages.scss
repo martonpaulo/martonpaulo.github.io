@@ -1,0 +1,20 @@
+.languages > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 0.625rem;
+  border-top: var(--rule) solid var(--accent);
+}
+
+.languages__name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-heading);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-heading);
+}
+
+.languages__certificate {
+  flex: 0 0 100%;
+}

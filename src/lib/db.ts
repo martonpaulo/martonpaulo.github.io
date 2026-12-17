@@ -1,7 +1,7 @@
 import { getCollection, getEntry } from "astro:content";
 
-import type { Project } from "./projects";
-import { currentOnly, homeProjects, rankedProjects } from "./status";
+import type { CurrentProject, Project } from "./projects";
+import { currentOnly } from "./status";
 
 const missing = (name: string) => new Error(`db/${name}.json is missing or empty`);
 
@@ -34,32 +34,37 @@ export async function getProjects(): Promise<Project[]> {
   return entries.map((entry) => entry.data).sort((a, b) => a.order - b.order);
 }
 
-/** Every project that is not Earlier work, in the order written in db/projects.json. */
-export async function getCurrentProjects(): Promise<Project[]> {
-  return currentOnly(await getProjects());
+/** Every project with a page, in the order written in db/projects.json. */
+export async function getCurrentProjects(): Promise<CurrentProject[]> {
+  return currentOnly(await getProjects()).map((project) => {
+    if (!project.page) throw new Error(`db/projects.json: ${project.slug} has no page`);
+    return { ...project, page: project.page };
+  });
 }
 
-/** The home grid: the six current projects with the highest score (#43). */
-export async function getFeaturedProjects() {
-  return homeProjects(await getProjects(), (await getSite()).url);
+/** One current project by its slug. */
+export async function getProject(slug: string): Promise<CurrentProject> {
+  const project = (await getCurrentProjects()).find((candidate) => candidate.slug === slug);
+  if (!project) throw new Error(`a page names ${slug}, which is no current project`);
+  return project;
 }
 
-/** Some current projects in the order of the score over all of them, highest first (#43). */
-export async function byScore(projects: Project[]): Promise<Project[]> {
-  const slugs = new Set(projects.map((project) => project.slug));
-  const ranked = rankedProjects(await getProjects(), (await getSite()).url);
-  return ranked.filter((project) => slugs.has(project.slug));
+/** Some current projects by slug, in the order asked for. */
+export async function getProjectsBySlug(slugs: readonly string[]): Promise<CurrentProject[]> {
+  return Promise.all(slugs.map(getProject));
+}
+
+/** The numbers of the whole GitHub account, as scripts/metrics.mjs counted them. */
+export async function getFigures() {
+  const entry = await getEntry("figures", "figures");
+  if (!entry) throw missing("figures");
+  return entry.data;
 }
 
 /** The Earlier work list, in the order written in db/earlier.json (newest first). */
 export async function getEarlier() {
   const entries = await getCollection("earlier");
   return entries.map((entry) => entry.data).sort((a, b) => a.order - b.order);
-}
-
-/** Newest first, then the order written in db/projects.json. */
-export function byYear(projects: Project[]): Project[] {
-  return [...projects].sort((a, b) => b.year - a.year || a.order - b.order);
 }
 
 /** The privacy policies of the projects' Google OAuth apps (#113), in the order written in db/privacy.json. */

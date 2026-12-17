@@ -37,10 +37,9 @@ test(
       assert.ok(html.includes(role.title), `About lacks the title ${role.title}`);
       assert.ok(html.includes(role.from.slice(0, 4)), `About lacks the year ${role.from}`);
     }
+    // The Person node names an employer only while a role runs (#102).
     const current = work.find((role) => !role.to);
-    assert.match(
-      html,
-      new RegExp(`"worksFor":\\{"@type":"Organization","name":"${current.employer}"\\}`),
-    );
+    const employer = /"worksFor":\{"@type":"Organization","name":"([^"]*)"\}/.exec(html)?.[1];
+    assert.equal(employer, current?.employer);
   },
 );

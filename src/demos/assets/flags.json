@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Japan",
+    "flag": "<path fill=\"#fff\" d=\"M0 0h30v20H0z\"/><circle cx=\"15\" cy=\"10\" r=\"6\" fill=\"#bc002d\"/>",
+    "backgrounds": ["#EF4444", "#FCA5A5", "#FFF1F2"]
+  },
+  {
+    "name": "Italy",
+    "flag": "<path fill=\"#009246\" d=\"M0 0h10v20h-10z\"/><path fill=\"#ffffff\" d=\"M10 0h10v20h-10z\"/><path fill=\"#ce2b37\" d=\"M20 0h10v20h-10z\"/>",
+    "backgrounds": ["#22C55E", "#EF4444", "#F0FDF4"]
+  },
+  {
+    "name": "France",
+    "flag": "<path fill=\"#002654\" d=\"M0 0h10v20h-10z\"/><path fill=\"#ffffff\" d=\"M10 0h10v20h-10z\"/><path fill=\"#ce1126\" d=\"M20 0h10v20h-10z\"/>",
+    "backgrounds": ["#E0F2FE", "#EF4444", "#1D4ED8"]
+  },
+  {
+    "name": "Germany",
+    "flag": "<path fill=\"#000000\" d=\"M0 0h30v6.67H0z\"/><path fill=\"#dd0000\" d=\"M0 6.67h30v6.67H0z\"/><path fill=\"#ffce00\" d=\"M0 13.34h30v6.66H0z\"/>",
+    "backgrounds": ["#EF4444", "#FACC15", "#FFF1F2"]
+  },
+  {
+    "name": "Colombia",
+    "flag": "<path fill=\"#fcd116\" d=\"M0 0h30v10H0z\"/><path fill=\"#003893\" d=\"M0 10h30v5H0z\"/><path fill=\"#ce1126\" d=\"M0 15h30v5H0z\"/>",
+    "backgrounds": ["#FACC15", "#E0F2FE", "#EF4444"]
+  },
+  {
+    "name": "Sweden",
+    "flag": "<path fill=\"#006aa7\" d=\"M0 0h30v20H0z\"/><path fill=\"#fecc00\" d=\"M9 0h4v20H9zM0 8h30v4H0z\"/>",
+    "backgrounds": ["#22D3EE", "#FACC15", "#ECFEFF"]
+  },
+  {
+    "name": "Nigeria",
+    "flag": "<path fill=\"#008751\" d=\"M0 0h10v20h-10z\"/><path fill=\"#ffffff\" d=\"M10 0h10v20h-10z\"/><path fill=\"#008751\" d=\"M20 0h10v20h-10z\"/>",
+    "backgrounds": ["#22C55E", "#D9F99D", "#F0FDF4"]
+  },
+  {
+    "name": "Ukraine",
+    "flag": "<path fill=\"#0057b7\" d=\"M0 0h30v10H0z\"/><path fill=\"#ffd700\" d=\"M0 10h30v10H0z\"/>",
+    "backgrounds": ["#FACC15", "#E0F2FE", "#D97706"]
+  }
+]

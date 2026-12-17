@@ -1,47 +1,44 @@
 @use "../styles/states";
 
 .button {
+  @include states.transition;
+
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: var(--text-md);
+  justify-content: center;
+  min-height: var(--button-height);
+  padding: 0 1.25rem;
+  border: 0.09375rem solid currentColor;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-strong);
   line-height: var(--leading-snug);
+  text-align: center;
   text-decoration: none;
-  border: var(--hairline) solid var(--border);
-  color: var(--primary);
-  background: var(--surface);
-  transition:
-    background-color var(--state-duration) var(--state-ease),
-    color var(--state-duration) var(--state-ease),
-    box-shadow var(--state-duration) var(--state-ease);
 }
 
-// A button never moves: hover lightens its fill and adds the shared shadow, a press darkens it in
-// place (#45, #58). Primary and secondary differ only in their fill.
+// A button never moves: hover changes its fill, a press darkens it in place (#45, #58). Primary and
+// secondary differ only in their fill.
 .button {
   @include states.button;
 }
 
 .button--primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--bg);
+  border-color: var(--state-primary-fill);
+  background: var(--state-primary-fill);
+  color: var(--state-primary-ink);
 }
 
 .button--primary {
   @include states.button(
     $hover-fill: var(--state-primary-hover-fill),
-    $hover-ink: var(--state-current-ink)
+    $hover-ink: var(--state-primary-ink)
   );
 }
 
 .button__arrow {
   @include states.external-arrow;
-
-  font-size: 0.9em;
 }

@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+
+import { artSizes, artWidths, imageQuality, projectArt } from "../lib/images";
+
+/** A project's own drawing. It is decorative beside the project's name; alone, it needs its alt text. */
+interface Props {
+  slug: string;
+  size: keyof typeof artSizes;
+  alt?: string;
+  /** Loaded with the page, for a drawing in the first screen. */
+  eager?: boolean;
+}
+
+const { slug, size, alt = "", eager = false } = Astro.props;
+const art = projectArt(slug);
+---
+
+<Image
+  src={art}
+  alt={alt}
+  widths={artWidths.filter((width) => width <= art.width)}
+  sizes={artSizes[size]}
+  quality={imageQuality}
+  loading={eager ? "eager" : "lazy"}
+/>

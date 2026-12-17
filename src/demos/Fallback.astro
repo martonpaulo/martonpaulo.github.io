@@ -1,0 +1,17 @@
+---
+import { noScript } from "../../db/demos.json";
+import ProjectArt from "../components/ProjectArt.astro";
+import type { CurrentProject } from "../lib/projects";
+
+/** What stands in place of a small version when the visitor's browser runs no script. */
+interface Props {
+  project: CurrentProject;
+}
+
+const { project } = Astro.props;
+---
+
+<noscript>
+  <ProjectArt slug={project.slug} size="half" alt={project.page.alt} />
+  <p class="note">{noScript}</p>
+</noscript>

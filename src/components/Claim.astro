@@ -1,0 +1,44 @@
+---
+import "./Claim.scss";
+
+/**
+ * One claim of the home page: a figure counted from the data, what it counts, the story, and beside
+ * it the proof. The figure and its words are one heading, so it reads as «20+ projects I maintain».
+ */
+interface Props {
+  id: string;
+  figure: string;
+  heading: string;
+  text: string[];
+  source?: string | undefined;
+  ground?: "pale" | "deep" | undefined;
+  /** The project's colors, when the section takes them. */
+  style?: string | undefined;
+  /** The two columns start at the same height, for a proof that is a table or a list. */
+  top?: boolean;
+}
+
+const { id, figure, heading, text, source, ground, style, top = false } = Astro.props;
+---
+
+<section
+  class:list={["claim band", ground && `band--${ground}`]}
+  id={id}
+  tabindex="-1"
+  aria-labelledby={`${id}-heading`}
+  style={style}
+>
+  <div class:list={["split", { "split--top": top }]}>
+    <div>
+      <h2 id={`${id}-heading`} class="claim__heading">
+        <span class="claim__figure">{figure}</span>{" "}
+        <span class="claim__words">{heading}</span>
+      </h2>
+      {text.map((paragraph) => <p class="lede">{paragraph}</p>)}
+      {source && <p class="claim__source note">{source}</p>}
+      <slot name="after-text" />
+    </div>
+    <div><slot /></div>
+  </div>
+  <slot name="after" />
+</section>

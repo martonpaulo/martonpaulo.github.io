@@ -26,10 +26,17 @@ export function personNode(site: Site, person: Person, links: Link[]): JsonLdNod
     url: `${site.url}/`,
     email,
     sameAs: social.map((link) => link.url),
-    address: { "@type": "PostalAddress", addressCountry: person.location },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: person.city,
+      addressCountry: person.country,
+    },
     knowsLanguage: person.languages.map((language) => language.name),
     knowsAbout: person.stack.flatMap((group) => group.items),
-    alumniOf: { "@type": "EducationalOrganization", name: person.alumniOf },
+    alumniOf: person.education.map(({ school }) => ({
+      "@type": "EducationalOrganization",
+      name: school,
+    })),
     ...(employer && { worksFor: { "@type": "Organization", name: employer } }),
   };
 }

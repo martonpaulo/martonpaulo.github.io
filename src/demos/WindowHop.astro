@@ -1,0 +1,74 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./WindowHop.scss";
+
+import { windowhop as words } from "../../db/demos.json";
+import ProjectArt from "../components/ProjectArt.astro";
+import { getCopy, getProjectsBySlug } from "../lib/db";
+import { aboutPath, aiPath, pagePath, projectColors, projectsPath } from "../lib/projects";
+
+/** WindowHop as the menu of this site: each window is a page, and the arrow keys move between them. */
+interface Props {
+  /** The sentence beside the button. The home page says it elsewhere. */
+  text?: string | undefined;
+}
+
+const { text } = Astro.props;
+const { nav, home } = await getCopy();
+const [windowhop, croqui, inkTools, delediario, ...projects] = await getProjectsBySlug([
+  "windowhop",
+  "croqui",
+  "ink-tools",
+  "delediario",
+  "workbench",
+  "meantime",
+  "tabelo",
+  "panoram",
+]);
+const windows = [
+  { href: "/", name: home.heading, project: windowhop! },
+  { href: projectsPath, name: nav.projects, project: inkTools! },
+  { href: aiPath, name: nav.ai, project: croqui! },
+  { href: aboutPath, name: nav.about, project: delediario! },
+  ...projects.map((project) => ({ href: pagePath(project), name: project.name, project })),
+];
+---
+
+<div data-demo="windowhop">
+  <button class="window-picture" type="button" data-part="open" aria-label={words.openLabel}>
+    <ProjectArt slug="windowhop" size="half" />
+  </button>
+  {
+    text && (
+      <div class="demo-say">
+        <p class="lede">{text}</p>
+        <button class="button button--primary" type="button" data-part="open">
+          {words.open}
+        </button>
+      </div>
+    )
+  }
+  <dialog class="window-switcher" data-part="switcher" aria-label={words.dialog}>
+    <ul role="list">
+      {
+        windows.map(({ href, name, project }) => (
+          <li>
+            <a class="window-switcher__window" href={href} style={projectColors(project)}>
+              <span class="window-switcher__picture">
+                <ProjectArt slug={project.slug} size="tile" />
+              </span>
+              {name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="demo-say">
+      <p>{words.hint}</p>
+      <button class="button" type="button" data-part="close">{words.close}</button>
+    </div>
+  </dialog>
+</div>
+
+<script src="./windowhop.ts"></script>

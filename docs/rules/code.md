@@ -8,11 +8,11 @@ changes of `docs/design-system.md` ([#77](https://github.com/martonpaulo/martonp
 - [COD-1: Markup, style and logic are separate files](#cod-1-markup-style-and-logic-are-separate-files)
 - [COD-2: Visual decisions are tokens](#cod-2-visual-decisions-are-tokens)
 - [COD-3: Shared utilities before new rules](#cod-3-shared-utilities-before-new-rules)
-- [COD-4: No script](#cod-4-no-script)
+- [COD-4: A script only where a visitor plays](#cod-4-a-script-only-where-a-visitor-plays)
 - [COD-5: SEO is owned by the layout](#cod-5-seo-is-owned-by-the-layout)
 - [COD-6: Static output, trailing slashes](#cod-6-static-output-trailing-slashes)
 - [COD-7: The share image mirrors the tokens](#cod-7-the-share-image-mirrors-the-tokens)
-- [COD-8: A token name is a contract](#cod-8-a-token-name-is-a-contract)
+- [COD-8: A published token is a contract](#cod-8-a-published-token-is-a-contract)
 - [COD-9: Node and TypeScript versions](#cod-9-node-and-typescript-versions)
 - [COD-10: Sass only for breakpoints and nesting](#cod-10-sass-only-for-breakpoints-and-nesting)
 - [COD-11: Dependency updates are manual](#cod-11-dependency-updates-are-manual)
@@ -22,39 +22,39 @@ changes of `docs/design-system.md` ([#77](https://github.com/martonpaulo/martonp
 
 ## COD-1: Markup, style and logic are separate files
 
-A component must be `Name.astro`, markup and prop wiring only, beside `Name.scss`, its styles, which are global, so every class is prefixed with the component's name in block__element--modifier form; page-level styles live in `src/styles/pages/`, and anything that computes lives in `src/lib/*.ts`, so a frontmatter block reads data and calls functions and does nothing else.
+A component must be `Name.astro`, markup and prop wiring only, beside `Name.scss`, its styles, which are global, so every class is prefixed with the component's name in block__element--modifier form; page-level styles live in `src/styles/pages/`, each project's small version is `Name.astro`, `Name.scss` and `<slug>.ts` in `src/demos/` (rule PRJ-18), and anything that computes lives in `src/lib/*.ts`, so a frontmatter block reads data and calls functions and does nothing else.
 
 - status: implemented
 - guard: review
-- paths: `src/components/**`, `src/pages/**`, `src/layouts/**`, `src/styles/pages/**`, `src/lib/**`
+- paths: `src/components/**`, `src/demos/**`, `src/pages/**`, `src/layouts/**`, `src/styles/pages/**`, `src/lib/**`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
 
 ## COD-2: Visual decisions are tokens
 
-A new colour, font, radius, shadow or measure must be a token in `src/styles/tokens.scss`, held as a CSS custom property, with a row in the token table of `docs/design-system.md` written first, and components use only the variables: sizes use `rem` on the doubling scale `--space-1` … `--space-6`, breakpoints are the one Sass mixin in `src/styles/_breakpoints.scss`, so no width is repeated by hand, and there is no utility framework, no inline colour and no number typed into a component.
+A new color, font, type size, radius or shadow must be a token in `src/styles/tokens.scss`, held as a CSS custom property, with a row in the token table of `docs/design-system.md`, and components use only the variables; breakpoints are the one Sass mixin in `src/styles/_breakpoints.scss`, there is no utility framework, and the one exception is `src/demos/`, where a small version draws its own product and so writes that product's colors in its own file.
 
 - status: implemented
 - guard: review
-- paths: `src/styles/**`, `src/components/**`, `docs/design-system.md`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- paths: `src/styles/**`, `src/components/**`, `src/demos/**`, `docs/design-system.md`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## COD-3: Shared utilities before new rules
 
-A new component must start from the shared utilities of `src/styles/utilities.scss` (`.container`, `.stack-center`, `.actions`, `.dot-list`, `.lede`, `.hero-summary`, `.centered-text`, `.section` and `.visually-hidden`), which cover the layouts every page repeats, before it adds rules of its own.
+A new component must start from the shared utilities of `src/styles/utilities.scss` (`.band` and its grounds, `.split`, `.lede`, `.note`, `.accent`, `.actions`, `.links`, `.nowrap` and `.visually-hidden`), which cover the layouts every page repeats, before it adds rules of its own.
 
 - status: implemented
 - guard: review
 - paths: `src/styles/utilities.scss`, `src/components/**`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
-## COD-4: No script
+## COD-4: A script only where a visitor plays
 
-The site must ship no client JavaScript: a page change is the browser's own cross-document view transition (`@view-transition` in `src/styles/motion.scss`, rule UI-6), Astro's `<ClientRouter />` did this until 2026-09-13 and was removed because its module in `<head>` delayed the first paint on a throttled phone by 176 ms (FCP 956 → 780 ms), and a feature that needs a script says what it does that HTML and CSS cannot.
+The client JavaScript must be only what a visitor touches: the small versions of `src/demos/`, the opening of the home page (`src/components/Stage.ts`) and the sort of the Projects table (`src/components/ProjectTable.ts`), each a typed file with no framework that loads only on its own page; every word, link and number is in the HTML before any script runs, a page without scripts shows the project's picture in place of its small version, no script makes a request to another origin, and a page change stays the browser's own view transition, because a client router delayed the first paint on a throttled phone by 176 ms.
 
 - status: implemented
 - guard: review
-- paths: `src/**`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- paths: `src/demos/**`, `src/components/Stage.ts`, `src/components/ProjectTable.ts`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## COD-5: SEO is owned by the layout
 
@@ -76,21 +76,21 @@ Internal links must end with `/`, since `trailingSlash: "always"` matches how Gi
 
 ## COD-7: The share image mirrors the tokens
 
-The share image in `src/pages/og/site.png.ts` mirrors the tokens as constants, so when a token changes, those constants must change with it.
+The share image in `src/pages/og/site.png.ts` repeats the colors of the tokens as constants, because satori reads no CSS variable, so a change of a token must change those constants too.
 
 - status: implemented
 - guard: review
 - paths: `src/pages/og/site.png.ts`, `src/styles/tokens.scss`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
-## COD-8: A token name is a contract
+## COD-8: A published token is a contract
 
-The owner's other sites read the tokens and fonts each deploy publishes under `/design/` (built by `src/lib/design.ts`), so adding a token is free, while renaming or removing one must be announced to the sites that read these files before it ships, because their styles break silently otherwise.
+The owner's other sites read the tokens and fonts each deploy publishes under `/design/`, built by `src/lib/design.ts` from `src/design/tokens.scss`, which is a file apart from this site's own tokens since [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124), so renaming, removing or changing one must be announced to the sites that read these files before it is published, because their styles break silently otherwise.
 
 - status: implemented
-- guard: review
-- paths: `src/lib/design.ts`, `src/styles/tokens.scss`, `tests/design.test.mjs`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- guard: test
+- paths: `src/lib/design.ts`, `src/design/tokens.scss`, `tests/design.test.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## COD-9: Node and TypeScript versions
 
@@ -121,12 +121,12 @@ A dependency update must be made by hand: run `pnpm outdated`, update, run `pnpm
 
 ## COD-12: Fonts are not vendored
 
-The fonts are loaded from Fontsource under the SIL Open Font License and must not be vendored, so no notice file is needed; vendoring one would create that obligation.
+The fonts are loaded from Fontsource under the SIL Open Font License and must not be vendored, but for the cut of Moon Uniform that its own small version needs, whose license is named in `NOTICE.md`.
 
 - status: implemented
 - guard: review
-- paths: `package.json`, `src/lib/fonts.ts`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- paths: `package.json`, `src/lib/fonts.ts`, `src/demos/assets/**`, `NOTICE.md`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## COD-13: Expensive work stays out of hot paths
 

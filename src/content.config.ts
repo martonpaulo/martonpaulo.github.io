@@ -4,7 +4,6 @@ import { z } from "astro/zod";
 
 import { descriptionLength } from "./lib/descriptions";
 import { projectKinds } from "./lib/kinds";
-import { projectSubjects } from "./lib/subjects";
 
 // The db/ folder is the only content source: one JSON file per collection.
 // Each becomes a typed collection so a malformed entry fails the build.
@@ -27,19 +26,6 @@ const listFromDb = (name: string, idField = "id") =>
 const objectFromDb = (name: string) =>
   file(dbFile(name), { parser: (text) => ({ [name]: JSON.parse(text) }) });
 
-export { projectKinds, projectSubjects };
-
-export const tileColors = [
-  "lilac",
-  "mint",
-  "salmon",
-  "sky",
-  "cream",
-  "sage",
-  "peach",
-  "lavender",
-] as const;
-
 const site = defineCollection({
   loader: objectFromDb("site"),
   schema: z.object({
@@ -55,8 +41,15 @@ const site = defineCollection({
   }),
 });
 
+/** An object whose every field is one text. */
+const texts = <Key extends string>(...keys: Key[]) =>
+  z.object(Object.fromEntries(keys.map((key) => [key, z.string()])) as Record<Key, z.ZodString>);
+
 /** A month as YYYY-MM. */
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+
+/** A short name and one sentence about it: an institution, a rule, an award. */
+const named = texts("name", "detail");
 
 const person = defineCollection({
   loader: objectFromDb("person"),
@@ -64,27 +57,22 @@ const person = defineCollection({
     name: z.string(),
     givenName: z.string(),
     role: z.string(),
-    tagline: z.string().max(60),
-    intro: z.string(),
-    /** Phrases of the intro shown highlighted, as if selected (#56); each must occur in it. */
-    introMarks: z.array(z.string()),
-    location: z.string(),
-    /** The month the first job began, as YYYY-MM. `{years}` in the bio is counted from it at build time. */
+    city: z.string(),
+    country: z.string(),
+    /** The month the first job began, as YYYY-MM. `{years}` in the copy is counted from it at build time. */
     careerStart: yearMonth,
-    /** The school of the degree the bio names; the Person node's alumniOf, and the bio must name it. */
-    alumniOf: z.string(),
     bio: z.array(z.string()).min(1),
-    now: z.array(z.string()),
+    /** What a recruiter looks for first: availability, hours, place, contract, languages (#124). */
+    facts: z.array(texts("label", "value")).min(1),
     /**
-     * The dated work history on About, newest first, each fact from the owner's record (#102).
-     * `employerNote` describes the employer; a role with no `to` is the current one.
+     * The dated work history, newest first, each fact from the owner's record (#102). The months
+     * match the résumé and LinkedIn. A role with no `to` is the current one.
      */
     work: z
       .array(
         z.object({
           title: z.string(),
           employer: z.string(),
-          employerNote: z.string().optional(),
           from: yearMonth,
           to: yearMonth.optional(),
           summary: z.string(),
@@ -101,110 +89,159 @@ const person = defineCollection({
       }),
     ),
     stack: z.array(z.object({ group: z.string(), items: z.array(z.string()).min(1) })),
-    interests: z.array(z.string()),
+    /** The short list on the home page, the words a job post uses. */
+    stackLine: z.array(z.string()).min(1),
+    /** Newest first. The schools are the Person node's alumniOf. */
+    education: z
+      .array(
+        z.object({ degree: z.string(), school: z.string(), place: z.string(), year: z.number() }),
+      )
+      .min(1),
+    recognition: z.array(named),
+    /** Institutions a reader already knows, each with what he did there (#124). */
+    names: z.array(named),
+    /** The back-end work, which has no picture to show. */
+    backEnd: z.array(named),
+    /** A public recommendation, quoted as written, with its source. */
+    quote: texts("text", "by"),
   }),
 });
 
-/** `sentence`: the plural inside a sentence, for a label that keeps its capital ("Supernote plugins"). */
-const kindLabel = z.object({ one: z.string(), many: z.string(), sentence: z.string().optional() });
-const subjectLabel = z.object({ tab: z.string(), sentence: z.string().optional() });
+/**
+ * The whole GitHub account in four numbers, written by scripts/metrics.mjs and never by hand (#124).
+ * The pages show `projects` rounded down to the ten (src/lib/figures.ts).
+ */
+const figures = defineCollection({
+  loader: objectFromDb("figures"),
+  schema: z.object({
+    at: z.iso.date(),
+    projects: z.number().int().positive(),
+    closedIssues: z.number().int().positive(),
+    skills: z.number().int().positive(),
+  }),
+});
+
+const kindLabel = texts("one");
+
+/** One claim of the home page: `menu` in the strip at the top, the rest in its own section. */
+const claim = z.object({
+  menu: z.string(),
+  heading: z.string(),
+  text: z.array(z.string()).min(1),
+  source: z.string().optional(),
+});
 
 /** Every visible string that is not a project's or a person's own content. `{placeholders}` are filled by src/lib/copy.ts. */
 const copy = defineCollection({
   loader: objectFromDb("copy"),
   schema: z.object({
-    nav: z.object({
-      label: z.string(),
-      home: z.string(),
-      work: z.string(),
-      about: z.string(),
-      contact: z.string(),
-      skip: z.string(),
-      /** Read after a link that opens in a new tab, beside its visible arrow. */
-      newTab: z.string(),
-      /** The same, for a link to a project's own site (#57). */
-      newTabSite: z.string(),
-    }),
+    /**
+     * - newTab: read after a link that opens in a new tab, beside its visible symbol.
+     */
+    nav: texts("label", "home", "projects", "ai", "about", "contact", "skip", "newTab"),
     home: z.object({
-      greeting: z.string(),
-      featuredHeading: z.string(),
-      allWork: z.string(),
-      nowHeading: z.string(),
-      moreAbout: z.string(),
+      heading: z.string(),
+      intro: z.string(),
+      email: z.string(),
+      ask: z.string(),
+      /** The answers to `ask`; `id` is a project's slug, or `api` for the back-end list. */
+      needs: z.array(texts("id", "label", "text")).min(2),
+      workLink: z.string(),
+      namesHeading: z.string(),
+      claims: z.object({
+        projects: claim,
+        agents: claim,
+        teams: claim,
+        access: claim,
+        languages: claim,
+      }),
+      /** The one figure that comes from an employer and not from a count: Wiley's own number. */
+      teamsFigure: z.string(),
+      /** The slugs of the three app cards. */
+      cards: z.array(z.string()).length(3),
+      packages: z.string(),
+      packagesLink: z.string(),
+      agentsLink: z.string(),
+      stackLabel: z.string(),
+      moreHeading: z.string(),
+      /** The slugs of the tiles under `moreHeading`. */
+      more: z.array(z.string()).min(1),
+      moreLink: z.string(),
+    }),
+    ai: z.object({
+      title: z.string(),
+      documentTitle: z.string(),
+      description: z.string(),
+      lede: z.string(),
+      system: z.string(),
+      rulesHeading: z.string(),
+      rules: z.array(texts("name", "text")).min(1),
+      workHeading: z.string(),
+      work: z.array(z.string()).min(1),
+      workLink: z.string(),
     }),
     projects: z.object({
       title: z.string(),
-      /** Under the one heading every Projects tab shares (#54). */
+      documentTitle: z.string(),
       lede: z.string(),
-      /** Each tab's own sentence, under the tab row (#54). */
-      note: z.string(),
       description: z.string(),
-      listHeading: z.string(),
-      filterLabel: z.string(),
-      filterAll: z.string(),
-      subjectNote: z.string(),
-      subjectDescription: z.string(),
-      subjectListHeading: z.string(),
-      /** A row's GitHub figures (#71): the visible star count, its words, and the downloads. */
-      stars: z.string(),
-      starsLabel: z.string(),
-      downloads: z.string(),
-    }),
-    project: z.object({
-      description: z.string(),
-      /** The description without the stack, for a project whose full one is too long (#59). */
-      descriptionShort: z.string(),
-      /** Appended to the description when the project links its source. */
-      descriptionSource: z.string(),
-      builtWith: z.string(),
-      year: z.string(),
-      status: z.string(),
-      maintained: z.string(),
-      archived: z.string(),
-      /** The Status row's value on a discontinued project's page. */
-      discontinued: z.string(),
-      discontinuedOn: z.string(),
-      alternative: z.string(),
-      open: z.string(),
+      caption: z.string(),
+      columns: texts("picture", "name", "what", "full", "issues"),
+      /** How a visitor gets the full version of a project. */
+      full: texts("open", "package", "ask"),
+      noIssues: z.string(),
       source: z.string(),
-      package: z.string(),
-      siblingsLabel: z.string(),
-      newer: z.string(),
-      older: z.string(),
+      earlierNote: z.string(),
+      earlierLink: z.string(),
     }),
+    /**
+     * - descriptionShort: the description without the stack, for a project whose full one is too long (#59).
+     * - descriptionSource: appended to the description when the project links its source.
+     */
+    project: texts(
+      "description",
+      "descriptionShort",
+      "descriptionSource",
+      "what",
+      "builtWith",
+      "year",
+      "downloads",
+      "stars",
+      "issues",
+      "open",
+      "source",
+      "package",
+      "ask",
+      "about",
+      "problem",
+      "built",
+      "decided",
+      "siblingsLabel",
+      "newer",
+      "older",
+    ),
     about: z.object({
       title: z.string(),
+      documentTitle: z.string(),
       description: z.string(),
       biographyLabel: z.string(),
-      nowHeading: z.string(),
       workHeading: z.string(),
-      workRole: z.string(),
-      workEmployerNote: z.string(),
+      workColumns: texts("when", "where", "what"),
       workPeriod: z.string(),
       workNow: z.string(),
       stackHeading: z.string(),
       languagesHeading: z.string(),
-      interestsHeading: z.string(),
+      educationHeading: z.string(),
+      recognitionHeading: z.string(),
+      certificate: z.string(),
     }),
-    contact: z.object({
-      title: z.string(),
-      lede: z.string(),
-      colophon: z.string(),
-      sourceLink: z.string(),
-      /** The footer's link to the prefilled bug form (#80). */
-      reportLink: z.string(),
-      /** The title the bug form opens with, the product's name first (workbench#2406). */
-      reportTitle: z.string(),
-    }),
-    /** The Earlier work tab: retired, old and study projects, dated by when they were built (#42). */
-    earlier: z.object({
-      tab: z.string(),
-      title: z.string(),
-      /** The tab's own sentence, under the tab row (#54). */
-      note: z.string(),
-      description: z.string(),
-      listHeading: z.string(),
-    }),
+    /**
+     * - reportLink: the footer's link to the prefilled bug form (#80).
+     * - reportTitle: the title the bug form opens with, the product's name first (workbench#2406).
+     */
+    contact: texts("title", "lede", "colophon", "sourceLink", "reportLink", "reportTitle"),
+    /** The Earlier work page: retired, old and study projects, dated by when they were built (#42). */
+    earlier: texts("title", "lede", "description", "listHeading", "back"),
     /** The privacy policy pages (#113); `{name}` is the project's name, `{date}` the last update. */
     privacy: z.object({
       title: z.string(),
@@ -213,17 +250,17 @@ const copy = defineCollection({
       updated: z.string(),
       projectLink: z.string(),
       scopesLabel: z.string(),
-      headings: z.object({
-        whatItDoes: z.string(),
-        data: z.string(),
-        storage: z.string(),
-        sharing: z.string(),
-        removal: z.string(),
-        limitedUse: z.string(),
-        website: z.string(),
-        contact: z.string(),
-        changes: z.string(),
-      }),
+      headings: texts(
+        "whatItDoes",
+        "data",
+        "storage",
+        "sharing",
+        "removal",
+        "limitedUse",
+        "website",
+        "contact",
+        "changes",
+      ),
       revokeLink: z.object({ label: z.string(), url: z.url() }),
       /** Google's suggested Limited Use sentence, cut around the policy's link. */
       limitedUse: z.object({
@@ -237,15 +274,10 @@ const copy = defineCollection({
       changes: z.string(),
       historyLink: z.string(),
     }),
-    notFound: z.object({
-      title: z.string(),
-      /** The tab and search title; the visible heading above keeps its own voice. */
-      documentTitle: z.string(),
-      lede: z.string(),
-      description: z.string(),
-      home: z.string(),
-      work: z.string(),
-    }),
+    /**
+     * - documentTitle: the tab and search title; the visible heading above keeps its own voice.
+     */
+    notFound: texts("title", "documentTitle", "lede", "description", "home", "work"),
     kinds: z.object({
       web: kindLabel,
       macos: kindLabel,
@@ -256,12 +288,6 @@ const copy = defineCollection({
       supernote: kindLabel,
       cli: kindLabel,
     } satisfies Record<(typeof projectKinds)[number], typeof kindLabel>),
-    /** Each subject's tab label, and its name inside a sentence when that is not the label lowercased. */
-    subjects: z.object({
-      productivity: subjectLabel,
-      design: subjectLabel,
-      learning: subjectLabel,
-    } satisfies Record<(typeof projectSubjects)[number], typeof subjectLabel>),
   }),
 });
 
@@ -277,85 +303,74 @@ const links = defineCollection({
   }),
 });
 
+/** A color of a project, as the product writes it. */
+const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
+
 const year = z.number().int().min(2015).max(2100);
 /** One line under a name in a list or on a card. */
 const tagline = z.string().max(90);
 
 const projects = defineCollection({
   loader: listFromDb("projects", "slug"),
-  schema: ({ image }) =>
-    z.object({
-      slug: z.string().regex(/^[a-z0-9-]+$/),
-      order: z.number().int(),
-      name: z.string(),
-      tagline,
-      description: z.string(),
-      year,
-      kinds: z.array(z.enum(projectKinds)).min(1),
-      /** What a current project is about: its tab on the Projects page (#43). */
-      subject: z.enum(projectSubjects).optional(),
-      // The alt text of the product's own social card, copied from the og:image:alt
-      // the product serves, so the two never say different things.
-      cardAlt: z.string().optional(),
-      // The background of the product's own social card, copied as CSS so the tile
-      // and the card read as one product, and the ink its text takes on it.
-      // Generated by scripts/card-art/gradients.mjs.
-      gradient: z.string().optional(),
-      ink: z.enum(["dark", "light"]).optional(),
-      stack: z.array(z.string()).min(1),
-      tags: z.array(z.string().regex(/^[a-z0-9-]+$/)),
-      links: z.object({
-        live: z.url().optional(),
-        source: z.url().optional(),
-        package: z.url().optional(),
-      }),
-      /** Shown when a project has no public link, so the absence reads as a decision. */
-      note: z.string().optional(),
-      /** The repository as owner/name; scripts/metrics.mjs reads its figures from GitHub. Never rendered. */
-      repo: z
-        .string()
-        .regex(/^[\w.-]+\/[\w.-]+$/)
-        .optional(),
-      /** A file of the repository listing its tools; scripts/kinds.mjs writes `kinds` from it. */
-      kindsFrom: z.string().optional(),
-      /**
-       * GitHub figures on the day `at`, recorded by scripts/metrics.mjs: the inputs of the score
-       * that orders the home page and the Projects list (`projectScores()`, #43).
-       */
-      metrics: z
-        .object({
-          stars: z.number().int().nonnegative(),
-          forks: z.number().int().nonnegative(),
-          downloads: z.number().int().nonnegative(),
-          release: z.boolean(),
-          public: z.boolean(),
-          closedIssues: z.number().int().nonnegative(),
-          commits: z.number().int().nonnegative(),
-          recentCommits: z.number().int().nonnegative(),
-          at: z.iso.date(),
-        })
-        .optional(),
-      // archived: it still runs, unmaintained. discontinued: the product stopped, and
-      // the three fields below say when, why and where to go instead. They are set
-      // exactly when a project is discontinued, which tests/db.test.mjs checks.
-      status: z.enum(["active", "archived", "discontinued"]),
-      /** The month it stopped, as YYYY-MM. */
-      discontinuedOn: yearMonth.optional(),
-      /** One short sentence, shown after "Discontinued in <Month YYYY>." */
-      discontinuedReason: z.string().optional(),
-      /** Where to go instead, when a public alternative exists. */
-      alternative: z.url().optional(),
-      tile: z.enum(tileColors).optional(),
-      image: z
-        .object({
-          src: image(),
-          alt: z.string(),
-          /** cover: a 16:10 screenshot filling the box; object: a whole panel on the tile; contain: an app icon;
-           * full: an opaque field painted under the whole tile, text included, for a product whose card is one field. */
-          fit: z.enum(["cover", "object", "contain", "full"]),
-        })
-        .optional(),
+  schema: z.object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    order: z.number().int(),
+    name: z.string(),
+    tagline,
+    description: z.string(),
+    year,
+    kinds: z.array(z.enum(projectKinds)).min(1),
+    /** What only a current project has: the words, colors and drawing of its page (#124). */
+    page: z
+      .object({
+        /** What it is in three or four words, after the name in the page's title. */
+        noun: z.string(),
+        /** What it is when its kinds do not say it: "AI agent system". */
+        what: z.string().optional(),
+        /** The project's own two colors, taken from the product: a deep ground and a pale one. */
+        colors: z.object({ deep: hexColor, pale: hexColor }),
+        /** The alt text of its drawing, src/assets/art/<slug>.webp. */
+        alt: z.string(),
+        story: texts("problem", "built", "decided"),
+        /** The heading over its demonstration, and the text beside it on the home page. */
+        demo: z.object({ title: z.string(), text: z.array(z.string()).optional() }),
+      })
+      .optional(),
+    stack: z.array(z.string()).min(1),
+    links: z.object({
+      live: z.url().optional(),
+      source: z.url().optional(),
+      package: z.url().optional(),
     }),
+    /** Shown when a project has no public link, so the absence reads as a decision. */
+    note: z.string().optional(),
+    /** The repository as owner/name; scripts/metrics.mjs reads its figures from GitHub. Never rendered. */
+    repo: z
+      .string()
+      .regex(/^[\w.-]+\/[\w.-]+$/)
+      .optional(),
+    /** A file of the repository listing its tools; scripts/kinds.mjs writes `kinds` from it. */
+    kindsFrom: z.string().optional(),
+    /** GitHub figures on the day `at`, recorded by scripts/metrics.mjs. */
+    metrics: z
+      .object({
+        stars: z.number().int().nonnegative(),
+        downloads: z.number().int().nonnegative(),
+        closedIssues: z.number().int().nonnegative(),
+        at: z.iso.date(),
+      })
+      .optional(),
+    // archived: it still runs, unmaintained. discontinued: the product stopped, and
+    // the three fields below say when, why and where to go instead. They are set
+    // exactly when a project is discontinued, which tests/db.test.mjs checks.
+    status: z.enum(["active", "archived", "discontinued"]),
+    /** The month it stopped, as YYYY-MM. */
+    discontinuedOn: yearMonth.optional(),
+    /** One short sentence, shown after "Discontinued in <Month YYYY>." */
+    discontinuedReason: z.string().optional(),
+    /** Where to go instead, when a public alternative exists. */
+    alternative: z.url().optional(),
+  }),
 });
 
 /**
@@ -416,4 +431,4 @@ const privacy = defineCollection({
   }),
 });
 
-export const collections = { site, person, links, copy, projects, earlier, privacy };
+export const collections = { site, person, figures, links, copy, projects, earlier, privacy };

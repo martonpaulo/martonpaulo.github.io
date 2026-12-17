@@ -1,0 +1,23 @@
+---
+import "./NamedList.scss";
+
+/** Short names, each with a sentence: the rules of the agents, the institutions, the schools. */
+interface Props {
+  items: { name: string; detail: string }[];
+  /** `grid`: blocks side by side. `ruled`: blocks under a rule. `rows`: one under the other. */
+  look: "grid" | "ruled" | "rows";
+}
+
+const { items, look } = Astro.props;
+---
+
+<ul class={`named-list named-list--${look}`} role="list">
+  {
+    items.map(({ name, detail }) => (
+      <li>
+        <strong class="named-list__name">{name}</strong>
+        <span>{detail}</span>
+      </li>
+    ))
+  }
+</ul>

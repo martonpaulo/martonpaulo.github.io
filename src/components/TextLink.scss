@@ -1,0 +1,15 @@
+@use "../styles/states";
+
+/* A link that stands alone: as tall as a finger, underlined, its symbol never under the line. */
+.text-link {
+  @include states.text-link;
+
+  display: inline-block;
+  font-weight: var(--weight-strong);
+  line-height: var(--touch-target);
+  text-decoration-thickness: 0.09375rem;
+}
+
+.text-link__arrow {
+  @include states.external-arrow;
+}

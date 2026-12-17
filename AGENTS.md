@@ -30,7 +30,6 @@
 - Skills baseline applied: `2026-12-14`
 - Skills baseline divergence `host-fixed-repository-name` at `4588ac536cc6868f682c26309beb47f55d6de5d7`: the slug is `martonpaulo.github.io`, not a lowercase hyphenated name, because GitHub Pages fixes a user site's repository name to `<user>.github.io` (owner decision, 2026-09-17, [martonpaulo/skill-deck#286](https://github.com/martonpaulo/skill-deck/issues/286)).
 - Skills baseline divergence `workflow-names` at `4588ac536cc6868f682c26309beb47f55d6de5d7`: `live.yml` (`Live`) requests uncached paths daily, because the Cloudflare proxy's settings change without a commit and a cached page hides a refused origin ([#40](https://github.com/martonpaulo/martonpaulo.github.io/issues/40)); Deploy's read-back runs only after a deploy (assumption taken during the unattended alignment of [#21](https://github.com/martonpaulo/martonpaulo.github.io/issues/21), 2026-11-26).
-- Skills baseline divergence `text-width` at `ecd249bdcc9ec5694da05e4316b926bee42bab0f`: `scripts/text_width_check.py` also allows the one reading measure `var(--width-prose)` on running text (rule UI-25), so it differs from Workbench's copy (owner decision D9 A, 2026-12-01, [#89](https://github.com/martonpaulo/martonpaulo.github.io/issues/89)).
 
 Change an identifier or policy recorded above only through an explicit task describing the migration and its effects.
 
@@ -60,7 +59,8 @@ prints the rules of a path before it changes, and a change that would break one,
 | `pnpm format`        | Prettier in write mode                                                                                                                                                                                                |
 | `pnpm test`          | Node's test runner over `tests/`: invariants in `db/` the schema cannot express                                                                                                                                       |
 | `pnpm build`         | Static build into `dist/`, including sitemap, share images and redirects                                                                                                                                              |
-| `pnpm validate`      | `check`, `lint`, `test`, the archive and kinds checks, `build`, then the build, text-width, layout and state checks over `dist/`; the gate before every commit                                                        |
+| `pnpm validate`      | `check`, `lint`, `test`, the archive and kinds checks, `build`, then the build, text-width, layout, small-version and state checks over `dist/`; the gate before every commit                                         |
+| `pnpm demos-check`   | Clicks every small version of `src/demos/`, the home opening and the Projects table over `dist/`                                                                                                                      |
 | `pnpm engines-check` | The page frame in Chromium, WebKit and Firefox at phone, tablet and desktop sizes over `dist/`; the Validate workflow runs every engine, and on the Mac it takes one engine name, such as `pnpm engines-check webkit` |
 
 ## Instruction hierarchy and sources of truth
@@ -114,7 +114,7 @@ Long-running work follows the `bench-project-standards` skill's `references/long
 - Before changing an interface, a style, or a visual asset, name what the product should communicate and how it should feel, from the product definition and brand decisions, and judge visual and copy choices by that intent. When none is recorded, state the one you infer and ask before a consequential visual change.
 - Define the layout and the loading, empty, error, disabled, and destructive states that apply. Include keyboard navigation, focus, screen-reader labels, scalable text, contrast, reduced motion, and non-color status cues in the same change.
 - Build every interface to the `bench-project-standards` skill's `references/interface-standard.md`; an explicit owner request to do otherwise wins and is recorded where this project records decisions.
-- Before showing an interface change to the owner, compare it side by side with its reference and take its sizes and colours from that reference, measured, as the `bench-project-standards` skill's `references/reference-comparison.md` defines. Interface reference: a reference app: the web, with seanhalpin.xyz as the visual reference `docs/design-system.md` names.
+- Before showing an interface change to the owner, compare it side by side with its reference and take its sizes and colours from that reference, measured, as the `bench-project-standards` skill's `references/reference-comparison.md` defines. Interface reference: the prototype the owner approved in [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124), described in `docs/design-system.md`.
 - Accessibility evidence: the view code, reviewed in each change; `docs/product.md` records the accepted gap under `## Accepted evidence gaps`. Manual screen-reader passes are not run and never block completion, as the `bench-capture` skill defines ([martonpaulo/skill-deck#266](https://github.com/martonpaulo/skill-deck/issues/266)).
 - Keep visible copy centralized and localized. Keep expensive work out of render paths and hot loops. Measure before claiming a performance problem.
 

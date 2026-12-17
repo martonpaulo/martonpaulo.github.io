@@ -1,5 +1,6 @@
 // The design files published under /design/ (issue #32) are a contract with other sites:
-// every token the site declares must reach tokens.css, and the manifest must describe the
+// rule: COD-8
+// every token of src/design/tokens.scss must reach tokens.css, and the manifest must describe the
 // bytes actually served. The module is TypeScript; Node strips the types on import.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -13,8 +14,8 @@ const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const decode = (bytes) => new TextDecoder().decode(bytes);
 const fileAt = (path) => designFiles().find((file) => file.path === path);
 
-test("every custom property declared in tokens.scss appears in tokens.css", async () => {
-  const source = await readFile(new URL("../src/styles/tokens.scss", import.meta.url), "utf8");
+test("every custom property published to the product pages appears in tokens.css", async () => {
+  const source = await readFile(new URL("../src/design/tokens.scss", import.meta.url), "utf8");
   const declared = new Set([...source.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1]));
   assert.ok(declared.size > 0, "no custom property found in tokens.scss");
   const css = decode(fileAt("tokens.css").bytes);

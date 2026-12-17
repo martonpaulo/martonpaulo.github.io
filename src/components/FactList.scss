@@ -1,0 +1,28 @@
+@use "../styles/breakpoints" as bp;
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+
+  dt {
+    font-weight: var(--weight-strong);
+  }
+
+  dd {
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+}
+
+// An odd last fact fills its row, so the block ends on one line.
+.facts--beside > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@include bp.up("desktop") {
+  .facts--across {
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--space-3);
+  }
+}

@@ -1,0 +1,13 @@
+---
+import "./Quote.scss";
+
+import { getPerson } from "../lib/db";
+
+/** The public recommendation, as written, with its source. */
+const { quote } = await getPerson();
+---
+
+<figure class="quote">
+  <blockquote>“{quote.text}”</blockquote>
+  <figcaption>{quote.by}</figcaption>
+</figure>

@@ -1,0 +1,46 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./CountryBadge.scss";
+
+import { countryBadge as words } from "../../db/demos.json";
+import flags from "./assets/flags.json";
+import { drawFlag } from "./badge";
+
+/** A flag on a background taken from its own colors, to download as a badge. */
+---
+
+<div class="demo demo-panel badge-maker" data-demo="country-badge">
+  <div class="badge-maker__badge" data-part="badge"></div>
+  <div>
+    <h3>{words.country}</h3>
+    <div class="badge-maker__choices" role="group" aria-label={words.country}>
+      {
+        flags.map(({ name, flag }, index) => (
+          <button
+            class="badge-maker__flag"
+            type="button"
+            aria-pressed={`${index === 0}`}
+            data-part="flag"
+          >
+            <Fragment set:html={drawFlag(flag)} />
+            {name}
+          </button>
+        ))
+      }
+    </div>
+    <h3>{words.background}</h3>
+    <div
+      class="badge-maker__choices"
+      role="group"
+      aria-label={words.background}
+      data-part="backgrounds"
+    >
+    </div>
+    <button class="button button--primary" type="button" data-part="download"
+      >{words.download}</button
+    >
+  </div>
+</div>
+
+<script src="./country-badge.ts"></script>

@@ -1,42 +1,65 @@
 // The interaction-state precedence, written once (#52): a control's current state wins over hover,
 // focus and press. Every control family takes its state rules from a mixin here, never from rules of
-// its own, so no rule order or specificity in a component can let a hover repaint a current tab, nav
-// item or button. The looks themselves are the --state-* tokens in tokens.scss; the spec is
-// docs/rules/interface.md (rule: UI-7 to UI-12), and scripts/state-check.mjs renders every family in
-// every state and combination against it.
+// its own, so no rule order or specificity in a component can let a hover repaint a current item.
+// The looks themselves are the --state-* tokens in tokens.scss; the spec is docs/rules/interface.md
+// (rule: UI-7 to UI-12), and scripts/state-check.mjs renders every family in every state against it.
 
-/// A current control: the page or tab the visitor is on.
-$current: "[aria-current]";
+/// The page the visitor is on, or the option chosen in a group.
+$current: ':is([aria-current], [aria-pressed="true"])';
 
 /// A control a hover or press may restyle: not current and not disabled. Hover and press rules
 /// match only this, so they never reach a current or disabled control, whatever comes later.
-$live: ':not([aria-current], [aria-disabled="true"], :disabled)';
+$live: ':not([aria-current], [aria-pressed="true"], :disabled)';
 
-/// A button, primary or secondary: one hover for both (#58). Its own fill lightens, its ink
-/// follows, and the shared button shadow appears; no ring, no growth. A press darkens it in place.
-@mixin button($hover-fill: var(--state-hover-fill), $hover-ink: var(--state-hover-ink)) {
-  &:where(#{$live}):hover {
-    background-color: $hover-fill;
-    color: $hover-ink;
-    box-shadow: var(--state-button-shadow);
-  }
+/// The tokens of a dark ground: white text, white controls, a white ring. A section, a panel or a
+/// footer that paints a deep color includes it once, and everything inside follows (#124).
+@mixin on-deep {
+  --text: var(--paper);
+  --text-muted: rgb(255 255 255 / 88%);
+  --border: rgb(255 255 255 / 24%);
+  --accent: var(--paper);
+  --focus: var(--paper);
+  --state-hover-fill: rgb(255 255 255 / 14%);
+  --state-hover-ink: var(--paper);
+  --state-hover-text: var(--paper);
+  --state-primary-fill: var(--paper);
+  --state-primary-ink: var(--ink);
+  --state-primary-hover-fill: var(--mint-light);
+  --state-current-fill: var(--paper);
+  --state-current-ink: var(--ink);
 
-  &:where(#{$live}):active {
-    box-shadow: var(--state-press-shade), var(--state-button-shadow);
-  }
+  color: var(--text);
 }
 
-/// A pill: tab, navigation item, icon button. At rest the component draws its own fill; hover
-/// takes the stronger fill and accent ink, a press darkens it in place. With `$has-current`,
-/// `aria-current` takes the accent fill, and pointing at, focusing or pressing a current pill only
-/// adds the shared ring: its fill and ink never change.
-@mixin pill(
-  $hover-fill: var(--state-hover-fill),
-  $hover-ink: var(--state-hover-ink),
-  $has-current: false,
-  $current-fill: var(--state-current-fill),
-  $current-ink: var(--state-current-ink)
-) {
+/// The tokens of a light panel inside a dark ground: back to the page's own.
+@mixin on-light {
+  --text: var(--ink);
+  --text-muted: #43574d;
+  --border: rgb(15 33 26 / 17%);
+  --accent: var(--deep);
+  --focus: var(--ink);
+  --state-hover-fill: rgb(15 33 26 / 9%);
+  --state-hover-ink: var(--ink);
+  --state-hover-text: var(--ink);
+  --state-primary-fill: var(--ink);
+  --state-primary-ink: var(--paper);
+  --state-primary-hover-fill: #274637;
+  --state-current-fill: var(--deep);
+  --state-current-ink: var(--paper);
+
+  color: var(--text);
+}
+
+@mixin transition {
+  transition:
+    background-color var(--state-duration) var(--state-ease),
+    color var(--state-duration) var(--state-ease),
+    box-shadow var(--state-duration) var(--state-ease);
+}
+
+/// A button, primary or secondary: its fill changes under the pointer, and a press darkens it in
+/// place. It never moves (#45, #58).
+@mixin button($hover-fill: var(--state-hover-fill), $hover-ink: var(--state-hover-ink)) {
   &:where(#{$live}):hover {
     background-color: $hover-fill;
     color: $hover-ink;
@@ -45,34 +68,44 @@ $live: ':not([aria-current], [aria-disabled="true"], :disabled)';
   &:where(#{$live}):active {
     box-shadow: var(--state-press-shade);
   }
+}
 
-  @if $has-current {
-    &#{$current} {
-      background-color: $current-fill;
-      border-color: $current-fill;
-      color: $current-ink;
+/// One option of a row: a menu item, a format, a city. Hover takes the quiet fill; the current one
+/// takes the one strong fill, and pointing at it only adds a ring: its fill and ink never change.
+@mixin option {
+  &:where(#{$live}):hover {
+    background-color: var(--state-hover-fill);
+    color: var(--state-hover-ink);
+  }
 
-      // A drawing in a current pill takes its ink too, as one colour: the mark's accent layer
-      // would vanish on the accent fill (#110).
-      svg > * {
-        fill: currentColor;
-      }
-    }
+  &:where(#{$live}):active {
+    box-shadow: var(--state-press-shade);
+  }
 
-    // Pressing the page the visitor is already on goes nowhere, so a press shows no shade: only
-    // the ring, as under the pointer (#53).
-    &#{$current}:where(:hover, :focus-visible, :active) {
-      box-shadow: var(--state-hover-ring);
-    }
+  &#{$current} {
+    background-color: var(--state-current-fill);
+    border-color: var(--state-current-fill);
+    color: var(--state-current-ink);
+  }
+
+  // Pressing the page the visitor is already on goes nowhere, so a press shows no shade (#53).
+  &#{$current}:where(:hover, :focus-visible, :active) {
+    box-shadow: var(--state-hover-ring);
   }
 }
 
-/// A text link: the base `a` rule. Hover brings the accent forward; a current or disabled link
-/// keeps its own look. `:where()` keeps the weight of a bare `a:hover`, so a family's own mixin wins.
+/// A text link: the base `a` rule. Its underline grows thicker and its ink stays. `:where()` keeps
+/// the weight of a bare `a:hover`, so a family's own mixin wins.
 @mixin text-link {
   &:where(#{$live}):hover {
-    color: var(--state-hover-ink);
-    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--state-hover-line);
+  }
+}
+
+/// A link that holds a picture and a name: the name takes the underline, nothing moves.
+@mixin named-link($name) {
+  &:where(#{$live}):hover #{$name} {
+    text-decoration: underline;
   }
 }
 
@@ -84,31 +117,14 @@ $external-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 @mixin external-arrow {
   flex: none;
   padding-inline-start: 0.85em;
+  margin-inline-start: 0.28em;
   background: currentColor;
   mask: $external-arrow right center / 0.85em no-repeat;
-  // Not none: forced colours would keep the author's colour on the system's background.
+  // Not none: forced colors would keep the author's color on the system's background.
   forced-color-adjust: preserve-parent-color;
 
   &::before {
     content: "\200d";
-  }
-}
-
-/// A card: under the pointer its shadow deepens, and it presses back; it does not grow (#51).
-@mixin card {
-  &:where(#{$live}):hover {
-    box-shadow: var(--state-lift-shadow);
-  }
-
-  &:where(#{$live}):active {
-    transform: var(--state-press);
-  }
-}
-
-/// An image link shows its state on the image inside it: the image lifts under the pointer.
-@mixin image-link($image) {
-  &:where(#{$live}):hover #{$image} {
-    transform: var(--state-lift);
   }
 }
 
@@ -124,18 +140,4 @@ $external-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
       opacity: var(--state-hover-opacity);
     }
   }
-}
-
-/// A retired pill, the Earlier work tab (#53): muted like the retired rows it leads to. At rest it
-/// takes the muted ink; hover brings it up to the body text, never the accent; current takes the
-/// retired fill, a grey, never the accent of a current subject.
-@mixin retired-pill {
-  color: var(--text-muted);
-
-  @include pill(
-    $hover-ink: var(--state-hover-text),
-    $has-current: true,
-    $current-fill: var(--state-retired-fill),
-    $current-ink: var(--state-current-ink)
-  );
 }

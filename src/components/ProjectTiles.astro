@@ -1,0 +1,40 @@
+---
+import "./ProjectTiles.scss";
+
+import type { CurrentProject } from "../lib/projects";
+import { pagePath, projectColors } from "../lib/projects";
+import ProjectArt from "./ProjectArt.astro";
+import WholeWords from "./WholeWords.astro";
+
+/**
+ * Projects as links to their pages. `cards` is three large drawings with the name under them;
+ * `tiles` is a list with a small drawing beside the name.
+ */
+interface Props {
+  projects: CurrentProject[];
+  look: "cards" | "tiles";
+}
+
+const { projects, look } = Astro.props;
+const size = look === "cards" ? "card" : "tile";
+---
+
+<ul class={`project-${look}`} role="list">
+  {
+    projects.map((project) => (
+      <li>
+        <a class="project-link" href={pagePath(project)} style={projectColors(project)}>
+          <span class="project-link__art">
+            <ProjectArt slug={project.slug} size={size} />
+          </span>
+          <span class="project-link__text">
+            <h3 class="project-link__name">{project.name}</h3>
+            <span class="project-link__tagline">
+              <WholeWords text={project.tagline} />
+            </span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,58 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./Meantime.scss";
+
+import { meantime as words } from "../../db/demos.json";
+import { HOURS_IN_DAY } from "./meantime-hours";
+
+/** Two clocks that move together: the team's city, and his day on the team's hours. */
+const hours = Array.from({ length: HOURS_IN_DAY });
+---
+
+<div class="demo demo-panel" data-demo="meantime">
+  <div class="demo-choices" role="group" aria-label={words.teamLabel}>
+    {
+      words.teams.map(({ city }, index) => (
+        <button class="demo-choice" type="button" aria-pressed={`${index === 0}`} data-part="team">
+          {city}
+        </button>
+      ))
+    }
+  </div>
+  <p class="clock-hours demo-live" aria-live="polite" data-part="hours"></p>
+  {
+    ["theirs", "mine"].map((clock) => (
+      <div class="clock" data-part={clock}>
+        <div>
+          <strong data-part="title" />
+          <span class="clock__day note" data-part="weekday" />
+        </div>
+        <div class="clock__bar" aria-hidden="true">
+          {hours.map(() => (
+            <i data-part="hour" />
+          ))}
+        </div>
+        <time data-part="time" />
+      </div>
+    ))
+  }
+  <label class="clock-slider">
+    <span class="demo-label">{words.slider}</span>
+    <input
+      class="demo-range"
+      type="range"
+      min="-720"
+      max="720"
+      step="15"
+      value="0"
+      data-part="slider"
+    />
+  </label>
+  <div class="demo-say">
+    <p aria-live="polite" data-part="status"></p>
+    <button class="button" type="button" data-part="now">{words.now}</button>
+  </div>
+</div>
+
+<script src="./meantime.ts"></script>

@@ -1,0 +1,33 @@
+@use "../styles/breakpoints" as bp;
+
+.ink {
+  display: grid;
+  align-items: center;
+  gap: var(--space-4) var(--column-gap);
+}
+
+.ink__page {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0.75rem solid #34322c;
+  border-radius: var(--radius-lg);
+  background: #f4f1ea;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ink__says {
+  min-height: 4.3em;
+  margin-bottom: var(--space-2);
+}
+
+.ink__note {
+  margin-top: var(--space-2);
+}
+
+@include bp.up("desktop") {
+  .ink {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}

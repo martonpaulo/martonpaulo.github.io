@@ -1,0 +1,83 @@
+---
+import "../components/Button.scss";
+import "./demos.scss";
+import "./Batuque.scss";
+
+import { batuque as words } from "../../db/demos.json";
+import agbe from "./assets/agbe-maracatu.m4a?url";
+import agogo from "./assets/agogo-short-bell.m4a?url";
+import alfaiaAnswer from "./assets/alfaia-deep-answer.m4a?url";
+import alfaiaMain from "./assets/alfaia-deep-main.m4a?url";
+import caixa from "./assets/caixa-1.m4a?url";
+import { INSTRUMENTS, PATTERN, type Sound, STEPS } from "./rhythm";
+
+/** One turn of a maracatu on a wheel, with the sounds of Batuque. Each instrument can be taken out. */
+const sounds: Record<Sound, string> = { alfaiaMain, alfaiaAnswer, caixa, agbe, agogo };
+const colors = ["#ffb35c", "#a9d8ff", "#ff9ad5", "#d6f26a"];
+const ringRadius = [96, 76, 57, 38];
+// The drum that leads has the larger dots.
+const dotRadius = [6.4, 3.4, 3.4, 3.4];
+
+const rings = INSTRUMENTS.map((instrument, index) => ({
+  instrument,
+  color: colors[index],
+  radius: ringRadius[index]!,
+  dots: PATTERN[instrument].map(({ step, volume }) => {
+    const angle = (step / STEPS) * 2 * Math.PI - Math.PI / 2;
+    return {
+      step,
+      x: Math.cos(angle) * ringRadius[index]!,
+      y: Math.sin(angle) * ringRadius[index]!,
+      radius: dotRadius[index],
+      opacity: Math.min(1, 0.5 + volume),
+    };
+  }),
+}));
+---
+
+<div class="demo rhythm" data-demo="batuque" data-sounds={JSON.stringify(sounds)}>
+  <svg viewBox="-110 -110 220 220" role="img" aria-label={words.wheel}>
+    {
+      rings.map(({ instrument, color, radius, dots }) => (
+        <g data-part="ring" data-instrument={instrument} style={`--paint: ${color}`}>
+          <circle class="rhythm__ring" r={radius} />
+          {dots.map((dot) => (
+            <circle
+              class="rhythm__dot"
+              cx={dot.x}
+              cy={dot.y}
+              r={dot.radius}
+              opacity={dot.opacity}
+              data-part="dot"
+              data-step={dot.step}
+            />
+          ))}
+        </g>
+      ))
+    }
+    <line class="rhythm__hand" y1="-24" y2="-106" data-part="hand"></line>
+  </svg>
+  <div>
+    <p class="lede">{words.text}</p>
+    <div class="rhythm__parts" role="group" aria-label={words.partsLabel}>
+      {
+        rings.map(({ instrument, color }) => (
+          <button
+            class="rhythm__part"
+            type="button"
+            style={`--paint: ${color}`}
+            aria-pressed="true"
+            data-part="instrument"
+            data-instrument={instrument}
+          >
+            {words.parts[instrument]}
+          </button>
+        ))
+      }
+    </div>
+    <button class="button button--primary" type="button" data-part="play">{words.play}</button>
+    <p class="note" role="status" data-part="problem"></p>
+  </div>
+</div>
+
+<script src="./batuque.ts"></script>

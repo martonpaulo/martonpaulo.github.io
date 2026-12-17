@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { aboutDescription, hyphenatedParts, sentenceCase } from "../src/lib/copy.ts";
+import { hyphenatedParts } from "../src/lib/copy.ts";
 
 const BANNED_WORDS = [
   "unlock",
@@ -133,26 +133,17 @@ test("no visible string in db/ breaks the copy rules", async () => {
   }
 });
 
-test("the About description keeps the role's capitals", async () => {
-  const read = async (name) =>
-    JSON.parse(await readFile(new URL(`../db/${name}`, import.meta.url), "utf8"));
-  const [person, copy] = await Promise.all([read("person.json"), read("copy.json")]);
-  assert.ok(aboutDescription(copy.about.description, person).includes(person.role));
-  const role = { name: "Name", role: "AI Developer", location: "Place" };
-  assert.equal(
-    aboutDescription("{name}, {role} in {location}.", role),
-    "Name, AI Developer in Place.",
-  );
-});
-
 // `pnpm validate` tests before it builds, so this part runs only when a build is present.
 const built = new URL("../dist/", import.meta.url);
 test(
-  "no built page shows an unfilled {years}",
+  "no built page shows an unfilled {placeholder}",
   { skip: !existsSync(new URL("index.html", built)) && "no build in dist/" },
   async () => {
-    for (const page of ["index.html", "about/index.html"]) {
-      assert.doesNotMatch(await readFile(new URL(page, built), "utf8"), /\{years\}/, page);
+    const pages = await readdir(built, { recursive: true });
+    for (const page of pages.filter((path) => path.endsWith(".html"))) {
+      const html = await readFile(new URL(page, built), "utf8");
+      const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "");
+      assert.doesNotMatch(text, /\{[a-z]\w*\}/i, page);
     }
   },
 );
@@ -175,11 +166,4 @@ test("hyphenatedParts keeps each hyphenated word whole and the rest as it is", (
     ["e-ink", "command-line"],
   );
   assert.deepEqual(hyphenatedParts("no hyphen"), [{ text: "no hyphen", whole: false }]);
-});
-
-test("sentenceCase lowers a title-case role and keeps acronyms (#100)", () => {
-  assert.equal(
-    sentenceCase("Senior Full Stack Engineer and AI Developer"),
-    "senior full stack engineer and AI developer",
-  );
 });

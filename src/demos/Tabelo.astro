@@ -1,0 +1,40 @@
+---
+import "./demos.scss";
+import "./Tabelo.scss";
+
+import { tabelo as words } from "../../db/demos.json";
+import { FORMATS, toText } from "./table-text";
+
+/** One table, as cells and as text. A change on one side changes the other. */
+---
+
+<div class="demo demo-panel" data-demo="tabelo">
+  <div class="table-editor">
+    <div>
+      <p class="table-editor__title demo-label">{words.gridTitle}</p>
+      <table class="table-editor__grid" aria-label={words.gridLabel} data-part="grid"></table>
+    </div>
+    <div>
+      <div class="demo-choices" role="group" aria-label={words.formatLabel}>
+        {
+          FORMATS.map((format, index) => (
+            <button
+              class="demo-choice"
+              type="button"
+              aria-pressed={`${index === 0}`}
+              data-part="format"
+            >
+              {format}
+            </button>
+          ))
+        }
+      </div>
+      <textarea spellcheck="false" aria-label={words.textLabel} data-part="text"
+        >{toText(words.table, "Markdown")}</textarea
+      >
+    </div>
+  </div>
+  <p class="table-editor__problem" role="status" data-part="problem"></p>
+</div>
+
+<script src="./tabelo.ts"></script>

@@ -5,9 +5,9 @@
 //
 // It reads every page, sorts each control (a link, a button, a form field) into one family of
 // FAMILIES, and fails on a control no family takes, or on a current or selected control whose
-// family has no current state. Then it renders one control of each look (each family, class and
-// place) in each state: rest, hover, keyboard focus and pressed, and every current control on every
-// page as current, current under the pointer, current with focus and current pressed. In each state,
+// family has no current state. Then it renders one control of each look (each family, class, place
+// and ground, so a project's own colors count) in each state: rest, hover, keyboard focus and
+// pressed, and every current control on every page as current, current under the pointer, current with focus and current pressed. In each state,
 // in the light and the dark colour-scheme emulation:
 //
 // - the label must reach its family's contrast against the pixels behind it (WCAG 2.2 AA: 4.5:1 for
@@ -19,7 +19,7 @@
 //
 // With --out, it also saves one PNG per family, look and state. It drives Chrome through
 // playwright-core, headless, at desktop width; nothing reaches the screen.
-/* global document, getComputedStyle, NodeFilter, requestAnimationFrame, SVGElement, window */
+/* global document, getComputedStyle, NodeFilter, requestAnimationFrame, SVGElement */
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
@@ -55,28 +55,54 @@ const SELECTED = '[aria-current], [aria-selected="true"], [aria-pressed="true"]'
  * - label: the element whose ink is measured (default the control); "none" for an image link.
  * - min: the contrast the label needs; current: the family has a current state.
  * - focusable: false for a control the keyboard skips; hidden: shown only under keyboard focus.
- * - hover: false for a control a pointer cannot reach while it is hidden.
+ * - hover: false for a control a pointer cannot reach while it is hidden; still: its look may stay
+ *   the same under the pointer; plain: its current one is told apart by something other than a fill.
  */
 const FAMILIES = [
   { name: "skip-link", selector: ".skip-link", hidden: true, hover: false },
   { name: "primary-button", selector: ".button--primary" },
   { name: "secondary-button", selector: ".button" },
-  { name: "tab", selector: ".work-filters__chip", current: true },
-  { name: "navigation-item", selector: ".nav__link", current: true },
-  { name: "icon-button", selector: ".nav__home", label: "svg", min: AA_ICON, current: true },
-  { name: "card", selector: ".project-card", label: ".project-card__title" },
-  { name: "image-link", selector: ".project-row__icon-link", label: "none", focusable: false },
-  // A project page's card opens its full-size file (#122): a picture, no label of its own.
-  { name: "card-link", selector: ".project__card-link", label: "none" },
+  { name: "navigation-item", selector: ".nav-link", current: true },
+  // His name leads home, and on the home page it is current with no look of its own.
+  {
+    name: "home-link",
+    selector: ".site-header__home",
+    label: ".site-header__name",
+    current: true,
+    plain: true,
+  },
+  {
+    name: "choice",
+    selector: ".stage__need, .demo-choice, .badge-maker__flag",
+    current: true,
+  },
+  // A part of the drum machine: a filled dot and a whole outline say it plays.
+  { name: "drum-part", selector: ".rhythm__part", current: true, plain: true, still: true },
+  // A choice that shows what it chooses: a color. Its ring says it is on.
+  {
+    name: "sample",
+    selector: ".atlas__color, .badge-maker__background",
+    label: "none",
+    current: true,
+    plain: true,
+    still: true,
+  },
+  { name: "calendar-day", selector: ".picker__days button", current: true },
+  { name: "calendar-arrow", selector: ".picker__head button", min: AA_ICON, still: true },
+  { name: "sort-title", selector: ".sort-button" },
+  { name: "tab-row", selector: ".tab-lists__tab" },
+  // The window switcher's picture is its button: a drawing, with no words of its own.
+  { name: "picture-button", selector: ".window-picture", label: "none", still: true },
+  { name: "project-link", selector: ".project-link", label: ".project-link__name" },
+  { name: "strip-link", selector: ".strip__link", label: ".strip__words" },
+  // A field keeps its look under the pointer, and shows what is typed in the page's own ink.
+  { name: "field", selector: "input, select, textarea", label: "none", still: true },
+  { name: "retired-link", selector: ".earlier-row__name" },
   { name: "text-link", selector: "a[href]" },
 ];
 /** How much of a control's markup a failure quotes. */
 const SNIPPET = 120;
 const PERCENT = 100;
-/** The widths at which the floating bar's links are measured over every home card (#48). */
-const BAR_WIDTHS = [390, 1280, 1920];
-/** Where on a card the bar is measured: near its copy, its middle and over its artwork. */
-const BAR_OVER = [0.2, 0.5, 0.8];
 /** The look a current control keeps in every combined state. */
 const CURRENT_LOOK = ["color", "backgroundColor", "borderTopColor"];
 /** What a state may change, compared between two states. */
@@ -86,6 +112,7 @@ const LOOK = [
   "boxShadow",
   "transform",
   "textDecorationLine",
+  "textDecorationThickness",
   "opacity",
 ];
 
@@ -165,11 +192,19 @@ try {
     // The page's arrival fades its content in; a label read mid-fade would measure faint.
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
   };
-  const lookOf = (target) =>
-    target.evaluate((element, keys) => {
-      const style = getComputedStyle(element);
-      return Object.fromEntries(keys.map((key) => [key, style[key]]));
-    }, LOOK.concat(CURRENT_LOOK));
+  // A link that holds a picture and a name underlines the name, so the label's look counts too.
+  const lookOf = (target, { label } = {}) =>
+    target.evaluate(
+      (element, { keys, inside }) => {
+        const read = (node) => {
+          const style = getComputedStyle(node);
+          return Object.fromEntries(keys.map((key) => [key, style[key]]));
+        };
+        const name = inside && element.querySelector(inside);
+        return { ...read(element), ...(name && { label: read(name) }) };
+      },
+      { keys: LOOK.concat(CURRENT_LOOK), inside: label === "none" ? undefined : label },
+    );
   const ringOf = (target) =>
     target.evaluate((element) => {
       const style = getComputedStyle(element);
@@ -257,11 +292,18 @@ try {
         [...document.querySelectorAll(control)].map((element, index) => {
           const family = families.find((candidate) => element.matches(candidate.selector));
           const parent = element.parentElement;
+          // The color the control stands on: the nearest one painted behind it.
+          let behind = parent;
+          const paint = (node) => getComputedStyle(node).backgroundColor;
+          while (behind.parentElement && /, 0\)$/.test(paint(behind)))
+            behind = behind.parentElement;
           return {
             index,
+            // One behind a closed choice or window is checked where it shows, on its own page.
+            shown: element.checkVisibility({ visibilityProperty: true }) && !element.disabled,
             family: family?.name,
             current: element.matches(selected),
-            look: `${element.className}|${parent?.className}|${element.dataset.ink ?? ""}`,
+            look: `${element.className}|${parent?.className}|${paint(behind)}`,
             html: element.outerHTML.slice(0, snippet),
           };
         }),
@@ -277,8 +319,9 @@ try {
         fail(`${path}: ${family.name} has no current state, yet ${control.html} is current`);
         continue;
       }
+      if (!control.shown) continue;
       const key = control.current
-        ? `${family.name}|current|${path}`
+        ? `${family.name}|current|${path}|${control.look}`
         : `${family.name}|${control.look}`;
       if (!samples.has(key)) samples.set(key, { ...control, path, family });
     }
@@ -304,7 +347,7 @@ try {
       /** The look in the state the page is in now, after its label contrast is measured. */
       const state = async (label) => {
         await settle();
-        const look = await lookOf(target);
+        const look = await lookOf(target, family);
         await contrast(target, family, where(label));
         await shot(target, `${name}-${label}`);
         return look;
@@ -313,7 +356,7 @@ try {
       await release();
 
       // Rest, or current.
-      const rest = await lookOf(target);
+      const rest = await lookOf(target, family);
       if (!family.hidden) {
         await contrast(target, family, where(sample.current ? "current" : "rest"));
         await shot(target, `${name}-rest`);
@@ -324,7 +367,7 @@ try {
         await target.hover();
         const hover = await state("hover");
         if (sample.current) keepsCurrent(where("hover"), rest, hover);
-        else if (JSON.stringify(rest) === JSON.stringify(hover)) {
+        else if (!family.still && JSON.stringify(rest) === JSON.stringify(hover)) {
           fail(`${where("hover")}: looks the same as rest`);
         }
 
@@ -350,22 +393,25 @@ try {
 
       // A current control carries a fill of its own: unlike a sibling of its family at rest, and
       // unlike one under the pointer, so current never reads as hover or as nothing at all.
-      if (sample.current) {
+      if (sample.current && !family.plain) {
         const index = await page.evaluate(
-          ({ control, selector }) =>
+          ({ control, selector, selected }) =>
             [...document.querySelectorAll(control)].findIndex(
-              (element) => element.matches(selector) && !element.hasAttribute("aria-current"),
+              (element) =>
+                element.matches(selector) &&
+                !element.matches(selected) &&
+                element.checkVisibility(),
             ),
-          { control: CONTROL, selector: family.selector },
+          { control: CONTROL, selector: family.selector, selected: SELECTED },
         );
         if (index >= 0) {
           const other = page.locator(CONTROL).nth(index);
           await scrollToMiddle(other);
           await release();
-          const resting = await lookOf(other);
+          const resting = await lookOf(other, family);
           await other.hover();
           await settle();
-          const hovered = await lookOf(other);
+          const hovered = await lookOf(other, family);
           for (const [state, look] of [
             ["resting", resting],
             ["hovered", hovered],
@@ -380,20 +426,22 @@ try {
     }
   }
 
-  // 3. Disabled (#45). The site has no disabled control yet, so one control of each family is made
-  //    disabled in place: it fades to --state-disabled-opacity, shows the not-allowed cursor, and
-  //    hover and press leave it exactly as it was.
+  // 3. Disabled (#45). One button of each family is disabled in place, where a script may do
+  //    it: it fades to --state-disabled-opacity, shows the not-allowed cursor, and hover and press
+  //    leave it exactly as it was.
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   for (const family of FAMILIES.filter((candidate) => !candidate.hidden)) {
-    const sample = [...samples.values()].find((item) => item.family === family && !item.current);
+    const sample = [...samples.values()].find(
+      (item) => item.family === family && !item.current && item.html.startsWith("<button"),
+    );
     if (!sample) continue;
     const where = `${family.name} disabled, ${sample.path}`;
     await visit(sample.path);
     const target = page.locator(CONTROL).nth(sample.index);
     await scrollToMiddle(target);
-    await target.evaluate((element) => element.setAttribute("aria-disabled", "true"));
+    await target.evaluate((element) => element.toggleAttribute("disabled", true));
     await release();
-    const rest = await lookOf(target);
+    const rest = await lookOf(target, family);
     const disabled = await target.evaluate((element) => {
       const style = getComputedStyle(element);
       const token = getComputedStyle(document.documentElement).getPropertyValue(
@@ -407,53 +455,17 @@ try {
     }
     await target.hover();
     await settle();
-    if (JSON.stringify(await lookOf(target)) !== JSON.stringify(rest)) {
+    if (JSON.stringify(await lookOf(target, family)) !== JSON.stringify(rest)) {
       fail(`${where}: hover changes it`);
     }
     await page.mouse.down();
     await settle();
-    if (JSON.stringify(await lookOf(target)) !== JSON.stringify(rest)) {
+    if (JSON.stringify(await lookOf(target, family)) !== JSON.stringify(rest)) {
       fail(`${where}: a press changes it`);
     }
     await release();
     rendered += 1;
   }
-
-  // 4. The floating bar over what passes behind it (#48): every home card, its copy, middle and
-  //    artwork in turn under the bar, at each width the owner compared. The links keep their
-  //    contrast over whatever shows through.
-  const bar = FAMILIES.find((family) => family.name === "navigation-item");
-  for (const scheme of SCHEMES) {
-    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
-    for (const width of BAR_WIDTHS) {
-      await page.setViewportSize({ width, height: VIEWPORT.height });
-      await visit("/");
-      const cards = await page.locator(".project-card").count();
-      for (let card = 0; card < cards; card++) {
-        for (const share of BAR_OVER) {
-          await page.evaluate(
-            ({ index, at }) => {
-              const box = document.querySelectorAll(".project-card")[index].getBoundingClientRect();
-              const top = document.querySelector(".nav").getBoundingClientRect().top;
-              window.scrollBy(0, box.top + box.height * at - top);
-            },
-            { index: card, at: share },
-          );
-          await settle();
-          const links = page.locator(".nav__link:not([aria-current])");
-          for (let link = 0; link < (await links.count()); link++) {
-            await contrast(
-              links.nth(link),
-              bar,
-              `navigation-item over home card ${card + 1} at ${share}, ${width}px, ${scheme}`,
-            );
-          }
-          rendered += 1;
-        }
-      }
-    }
-  }
-  await page.setViewportSize(VIEWPORT);
 } finally {
   await browser.close();
   close();

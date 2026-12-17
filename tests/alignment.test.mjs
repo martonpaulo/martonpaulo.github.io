@@ -1,25 +1,20 @@
 // Body paragraphs start at one edge (#85): a centred paragraph of several lines makes the eye hunt
-// for each line's start, so only titles, hero summaries, section headings and Contact are centred.
+// for each line's start. Since #124 the whole site has one left edge, so no text is centred but a
+// button's label and a small version's own drawing.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-
-/** The pages whose body paragraphs the rule names. */
-const BODY_PAGES = ["src/pages/about.astro", "src/pages/[slug].astro"];
+const src = new URL("../src/", import.meta.url);
+/** A button's label, and the screens src/demos/ draws, which follow their own product. */
+const CENTRED = /^(components\/Button\.scss|demos\/)/;
 
 // rule: UI-26
-test("no body paragraph on About or a project page is centred", async () => {
-  for (const path of BODY_PAGES) {
-    const source = await read(path);
-    const centred = [
-      ...source.matchAll(/<(p|section)\b[^>]*class="[^"]*(?:centered-text|stack-center)[^"]*"/g),
-    ];
-    assert.deepEqual(
-      centred.map((match) => match[0]),
-      [],
-      `${path} centres a body paragraph or its section`,
-    );
+test("no text of a page is centred", async () => {
+  const styles = (await readdir(src, { recursive: true })).filter((path) => path.endsWith(".scss"));
+  assert.ok(styles.length > 0, "no stylesheet in src/");
+  for (const path of styles.filter((name) => !CENTRED.test(name))) {
+    const scss = await readFile(new URL(path, src), "utf8");
+    assert.doesNotMatch(scss, /text-align:\s*center/, `src/${path} centres its text`);
   }
 });

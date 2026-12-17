@@ -1,0 +1,35 @@
+---
+import "./demos.scss";
+import "./Croqui.scss";
+
+import { croqui as words } from "../../db/demos.json";
+import ProjectArt from "../components/ProjectArt.astro";
+
+/** The same example screen before and after Croqui, under a line the visitor drags. */
+---
+
+<figure class="before-after" data-demo="croqui">
+  <div class="before-after__screens">
+    <ProjectArt slug="croqui-after" size="half" alt={words.afterAlt} />
+    <div class="before-after__before">
+      <ProjectArt slug="croqui-before" size="half" alt={words.beforeAlt} />
+    </div>
+    <span class="before-after__line" aria-hidden="true"></span>
+    <input
+      class="before-after__slider"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label={words.slider}
+      data-part="slider"
+    />
+  </div>
+  <figcaption>
+    <span>{words.before}</span>
+    <span>{words.hint}</span>
+    <span>{words.after}</span>
+  </figcaption>
+</figure>
+
+<script src="./croqui.ts"></script>

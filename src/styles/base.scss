@@ -32,11 +32,9 @@ html {
 }
 
 body {
-  position: relative;
   margin: 0;
   min-height: 100dvh;
-  font-size: var(--text-md);
-  letter-spacing: var(--tracking-body);
+  font-size: var(--text-base);
 }
 
 ::selection {
@@ -44,53 +42,26 @@ body {
   color: var(--highlight-ink);
 }
 
-// A phrase marked in the muted lede is set in the heading's white, with no background (#90): the
-// emphasis stays, and the headline remains the only loud thing on the screen.
-mark {
-  background: none;
-  color: var(--mark-ink);
-}
-
-@media (forced-colors: active) {
-  mark {
-    forced-color-adjust: none;
-    background: Mark;
-    color: MarkText;
-  }
-}
-
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
-// Disabled, for any control (#45): faded and refusing the pointer, but still in the
-// accessibility tree, so it is announced. Every hover rule skips it through :not(…) below.
-:disabled,
-[aria-disabled="true"] {
+// Disabled, for any control (#45): faded and refusing the pointer. Every hover rule skips it.
+:disabled {
   opacity: var(--state-disabled-opacity);
   cursor: not-allowed;
 }
 
 h1,
 h2,
-h3,
-.heading-1 {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-display);
+h3 {
   margin: 0;
-  color: var(--heading);
+  font-family: var(--font-display);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
   text-wrap: balance;
-}
-
-// .heading-1 sets text as the page title does, where it cannot be one, such as a hero's
-// invisible twin of another page's title.
-h1,
-.heading-1 {
-  font-size: var(--text-3xl);
-  line-height: var(--leading-tight);
 }
 
 h2 {
@@ -101,34 +72,49 @@ h3 {
   font-size: var(--text-lg);
 }
 
-p {
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
   margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+p {
   text-wrap: pretty;
 }
 
-p + p {
-  margin-top: 1em;
-}
-
 a {
-  color: var(--primary);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
   text-decoration-thickness: var(--hairline);
   text-underline-offset: 0.2em;
   transition: color var(--state-duration) var(--state-ease);
 }
 
-// The weight of a bare `a:hover`, so a control's own hover and current looks (a tab, a nav pill, a
-// quiet link) always win over it (#45, #52).
+// The weight of a bare `a:hover`, so a control's own hover and current looks always win over it.
 a {
   @include states.text-link;
 }
 
-ul,
-ol {
-  margin: 0;
-  padding: 0;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 img,
@@ -136,4 +122,8 @@ svg {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+[hidden] {
+  display: none !important;
 }

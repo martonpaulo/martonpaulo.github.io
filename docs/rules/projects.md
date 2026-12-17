@@ -5,59 +5,60 @@ How the Projects, their cards, artwork, icons, order and Earlier work are kept. 
 
 ## Contents
 
-- [PRJ-1: Every current project has its own card](#prj-1-every-current-project-has-its-own-card)
+- [PRJ-1: Every current project has its own page](#prj-1-every-current-project-has-its-own-page)
 - [PRJ-2: The site's share image is generated](#prj-2-the-sites-share-image-is-generated)
-- [PRJ-3: Project artwork is a real capture](#prj-3-project-artwork-is-a-real-capture)
-- [PRJ-4: A project leads where it is best seen](#prj-4-a-project-leads-where-it-is-best-seen)
+- [PRJ-3: A project has one picture](#prj-3-a-project-has-one-picture)
+- [PRJ-4: One address for each project page](#prj-4-one-address-for-each-project-page)
 - [PRJ-5: The current Projects are the owner's list](#prj-5-the-current-projects-are-the-owners-list)
 - [PRJ-6: A private repository is not named](#prj-6-a-private-repository-is-not-named)
-- [PRJ-7: The score orders the current Projects](#prj-7-the-score-orders-the-current-projects)
-- [PRJ-8: A row shows its figures from a threshold](#prj-8-a-row-shows-its-figures-from-a-threshold)
+- [PRJ-7: Numbers are counted](#prj-7-numbers-are-counted)
+- [PRJ-8: Stars and downloads show from a threshold](#prj-8-stars-and-downloads-show-from-a-threshold)
 - [PRJ-9: A Kind is a platform](#prj-9-a-kind-is-a-platform)
-- [PRJ-10: A Subject is a tab](#prj-10-a-subject-is-a-tab)
+- [PRJ-10: An old tab leads to the list](#prj-10-an-old-tab-leads-to-the-list)
 - [PRJ-11: A suite's kinds come from its repository](#prj-11-a-suites-kinds-come-from-its-repository)
 - [PRJ-12: Every row has an icon](#prj-12-every-row-has-an-icon)
-- [PRJ-13: Earlier work is only on its tab](#prj-13-earlier-work-is-only-on-its-tab)
+- [PRJ-13: Earlier work is only on its page](#prj-13-earlier-work-is-only-on-its-page)
 - [PRJ-14: One list of Earlier work](#prj-14-one-list-of-earlier-work)
 - [PRJ-15: Earlier work agrees with the archive](#prj-15-earlier-work-agrees-with-the-archive)
 - [PRJ-16: Earlier work is not indexed](#prj-16-earlier-work-is-not-indexed)
 - [PRJ-17: The period is the years of real work](#prj-17-the-period-is-the-years-of-real-work)
+- [PRJ-18: A small version works and says what it is](#prj-18-a-small-version-works-and-says-what-it-is)
 
-## PRJ-1: Every current project has its own card
+## PRJ-1: Every current project has its own page
 
-Every current project must have its own card, drawn in its own repository: the product's `design/social-card/social-card.html` is rendered to a 1200x630 JPEG and copied to `src/assets/cards/<slug>.jpg`, named by its slug, a project page passes it as `ogImage` (`projectShareImage()` in `src/lib/images.ts`), and every other page, and a project page whose product has no card yet, shares `SHARE_IMAGE` (`/og/site.png`); `tests/cards.test.mjs` fails when a current project has none, and `pnpm build-check` reads each project page's `og:image` and `twitter:image` (owner decision, 2026-11-26, replacing «no per-page cards» of 2026-09-11 for project pages). The card a project page shows links to its full-size file, with no script (`tests/pages.test.mjs`, [#122](https://github.com/martonpaulo/martonpaulo.github.io/issues/122)).
+Every current project must have a page that says what it is, gives the visitor a small version to try, and tells the problem, what was built and what was decided, all from its `page` field in `db/projects.json`, and the page shares the product's own card, drawn in its own repository (`design/social-card/social-card.html`) and kept as a 1200x630 JPEG at `src/assets/cards/<slug>.jpg`; the tests fail when a current project has no page, picture or card, and `pnpm build-check` reads each page's `og:image` and `twitter:image`.
 
-- status: partial
+- status: implemented
 - guard: test
-- paths: `src/assets/cards/**`, `src/lib/images.ts`, `tests/cards.test.mjs`, `tests/pages.test.mjs`, `scripts/earlier-build-check.mjs`
-- decision: [#63](https://github.com/martonpaulo/martonpaulo.github.io/issues/63)
+- paths: `db/projects.json`, `src/components/ProjectPage.astro`, `src/assets/cards/**`, `tests/cards.test.mjs`, `tests/db.test.mjs`, `scripts/earlier-build-check.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## PRJ-2: The site's share image is generated
 
-The site's share image must be generated, never drawn by hand: `src/pages/og/site.png.ts` renders it with satori and resvg for every page but the project pages, writing the copy over `src/assets/share/home-ground.png`, rendered by `pnpm share-ground` from `scripts/share-home/ground.html` (the page glow and every product's icon, `src/assets/share/<slug>.png`, on a wall in perspective) because satori cannot draw 3D transforms or blur, and the ground is rendered again when a product or its icon changes.
+The site's share image must be generated, never drawn by hand: `src/pages/og/site.png.ts` renders it with satori and resvg from the copy and a project's picture, for every page but the project pages.
 
 - status: implemented
 - guard: review
-- paths: `src/pages/og/site.png.ts`, `src/assets/share/home-ground.png`, `scripts/share-home/ground.html`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+- paths: `src/pages/og/site.png.ts`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
-## PRJ-3: Project artwork is a real capture
+## PRJ-3: A project has one picture
 
-`src/assets/projects/<slug>.png` must be a transparent PNG of the product's own interface cut into a rounded panel, or its app icon when there is no interface to capture, referenced from the project's `image` field in `db/projects.json` with an `alt` and a `fit`, and rendered through `<Image>` with the widths in `src/lib/images.ts`.
-
-- status: implemented
-- guard: review
-- paths: `src/assets/projects/**`, `db/projects.json`, `src/lib/images.ts`
-- decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
-
-## PRJ-4: A project leads where it is best seen
-
-`src/lib/targets.ts` is the one rule, shared by the pages, the redirects and the checks, for where a project leads, and every link to a project must follow it: a current project with its own site links straight to it (↗, in a new tab) from its card and row and has no page here, a current project without one has a page at `/<slug>/`, a retired one leads to its frozen build, a page's slug is no path the site or a public repository with a site already answers (`tests/db.test.mjs`), and the build check fails on a page built for a project with its own site or a list linking an old page.
+`src/assets/art/<slug>.webp` must be the product's own drawing on a transparent ground, shown through `ProjectArt.astro` on the home page, in the Projects table and on the project's page; `pnpm card-art` draws it from the product's social card, the others were made once from the product's screen or icon, and the home page names its projects by slug in `db/copy.json`, each of them current and once.
 
 - status: implemented
 - guard: test
-- paths: `src/lib/targets.ts`, `tests/db.test.mjs`, `scripts/earlier-build-check.mjs`
-- decision: [#57](https://github.com/martonpaulo/martonpaulo.github.io/issues/57)
+- paths: `src/assets/art/**`, `scripts/card-art/render.mjs`, `src/components/ProjectArt.astro`, `db/copy.json`, `tests/db.test.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
+
+## PRJ-4: One address for each project page
+
+`src/lib/targets.ts` is the one rule, shared by the pages, the redirects and the checks, for where a project lives here, and every link to a project must follow it: GitHub redirects `martonpaulo.com/<repository>/` to the site a repository has of its own, so the page of a project with its own site is at `/projects/<slug>/`, the page of one without is at `/<slug>/`, a slug is no path the site or such a repository already answers, the other address redirects, and a retired project leads to its frozen build.
+
+- status: implemented
+- guard: test
+- paths: `src/lib/targets.ts`, `tests/targets.test.mjs`, `tests/db.test.mjs`, `scripts/earlier-build-check.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## PRJ-5: The current Projects are the owner's list
 
@@ -77,18 +78,18 @@ A Project whose repository is private has no `source` link and a `note`, and its
 - paths: `db/projects.json`, `scripts/earlier-build-check.mjs`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
 
-## PRJ-7: The score orders the current Projects
+## PRJ-7: Numbers are counted
 
-Every current Project has a score from 0 to 100 (`projectScores()` in `src/lib/status.ts`): real use 40 (log10 of 1 + stars × 10 + forks × 20 + release downloads, over the highest among the current Projects), public availability 30 (a public repository, a live page on its own subdomain of martonpaulo.com, a release with a file to download; one point each, over 3), work invested 20 (log10 of 1 + closed issues + commits, over the highest) and recent activity 10 (commits in the last 90 days over all commits), rounded; the home page must show the six with the highest score, and the Projects list and each subject tab list every current Project in score order, ties broken by name, from the figures recorded in `db/projects.json` as `metrics` with the day they were read by `GH_TOKEN=… node scripts/metrics.mjs`, which reads each Project's `repo`, so the build reads only recorded figures, the same data always gives the same order, and the build check fails when the rendered home page or Projects list differs from it (owner, 2026-11-26).
+A number the site shows must come from a count, never from a text typed by hand: `GH_TOKEN=… node scripts/metrics.mjs` writes each project's `metrics` in `db/projects.json` and the totals of the account in `db/figures.json` with the day they were read, the build reads only those files, the number of projects is rounded down to the ten (`roundedCount()` in `src/lib/figures.ts`, so 29 reads 20+), the years of work are counted from `careerStart`, closed issues order the Projects table, and the one number that comes from an employer is `teamsFigure` in `db/copy.json`, named with its source.
 
 - status: implemented
 - guard: test
-- paths: `src/lib/status.ts`, `scripts/metrics.mjs`, `db/projects.json`, `tests/status.test.mjs`
-- decision: [#43](https://github.com/martonpaulo/martonpaulo.github.io/issues/43)
+- paths: `src/lib/figures.ts`, `scripts/metrics.mjs`, `db/figures.json`, `db/projects.json`, `tests/figures.test.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
-## PRJ-8: A row shows its figures from a threshold
+## PRJ-8: Stars and downloads show from a threshold
 
-A row of the Projects list must show the recorded stars from 10 and downloads from 100, never forks, on the name's line after the name, each with its unit word (`29 stars · 442 downloads`, [#83](https://github.com/martonpaulo/martonpaulo.github.io/issues/83)), and the home cards show none (`src/lib/figures.ts`).
+A project's page must show its recorded stars only from 10 and its downloads only from 100, never its forks, and no list compares projects by them (`src/lib/figures.ts`).
 
 - status: implemented
 - guard: test
@@ -97,21 +98,21 @@ A row of the Projects list must show the recorded stars from 10 and downloads fr
 
 ## PRJ-9: A Kind is a platform
 
-A Kind must be a platform, listed in `projectKinds` in `src/lib/kinds.ts` (web, macOS, iOS, typeface, library, browser extension, Supernote, command-line tool; one Supernote kind covers Ink Tools' plugins and apps, [#82](https://github.com/martonpaulo/martonpaulo.github.io/issues/82)), and a game or an experiment takes the platform it runs on; a kind is a tag on a project's card and row, and `tests/db.test.mjs` fails on a kind no current project has.
+A Kind must be a platform, listed in `projectKinds` in `src/lib/kinds.ts` (web, macOS, iOS, typeface, library, browser extension, Supernote, command-line tool; one Supernote kind covers Ink Tools' plugins and apps, [#82](https://github.com/martonpaulo/martonpaulo.github.io/issues/82)), and a game or an experiment takes the platform it runs on; `tests/db.test.mjs` fails on a kind no current project has.
 
 - status: implemented
 - guard: test
 - paths: `src/lib/kinds.ts`, `tests/db.test.mjs`
 - decision: [#43](https://github.com/martonpaulo/martonpaulo.github.io/issues/43)
 
-## PRJ-10: A Subject is a tab
+## PRJ-10: An old tab leads to the list
 
-Each current project must have exactly one `subject`, from `projectSubjects` in `src/lib/subjects.ts` (Productivity, Design, Learning), and each subject is a tab at `/projects/<subject>/` (`subjectPath`), while a retired project has none; `tests/db.test.mjs` fails on a current project without one or a subject with no current project, so no tab is empty, the old platform tabs (`/projects/kind/<kind>/`) redirect to `/projects/`, the Supernote and AI tabs, folded into Productivity, redirect to it (`mergedSubjects`, [#69](https://github.com/martonpaulo/martonpaulo.github.io/issues/69)), each tab's old address (`/projects/subject/<subject>/`) redirects to the new one, and no subject takes a name in `reservedProjectPaths` or a project's slug, whose old page address it would share ([#70](https://github.com/martonpaulo/martonpaulo.github.io/issues/70)).
+The Projects page is one table with no tab, so each address a tab had, by platform or by subject, must redirect to `/projects/` (`retiredSubjects` and `oldestSubjects` in `src/lib/subjects.ts`), and no project's slug takes one of those names (`reservedProjectPaths`).
 
 - status: implemented
 - guard: test
-- paths: `src/lib/subjects.ts`, `tests/db.test.mjs`, `tests/earlier.test.mjs`
-- decision: [#43](https://github.com/martonpaulo/martonpaulo.github.io/issues/43)
+- paths: `src/lib/subjects.ts`, `astro.config.ts`, `tests/earlier.test.mjs`, `scripts/earlier-build-check.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## PRJ-11: A suite's kinds come from its repository
 
@@ -131,14 +132,14 @@ Every current Project and every Earlier work entry must have its icon, `src/asse
 - paths: `src/assets/share/**`, `scripts/icons.mjs`, `tests/earlier.test.mjs`
 - decision: [#49](https://github.com/martonpaulo/martonpaulo.github.io/issues/49)
 
-## PRJ-13: Earlier work is only on its tab
+## PRJ-13: Earlier work is only on its page
 
-Retired products, older projects and course exercises must be listed only on the Earlier work tab, `/projects/earlier/`, never on the home page or the other tabs.
+Retired products, older projects and course exercises must be listed only on the Earlier work page, `/projects/earlier/`, reached by one quiet link under the Projects table and never from the home page, the header or the footer.
 
 - status: implemented
 - guard: test
-- paths: `src/lib/earlier.ts`, `tests/status.test.mjs`
-- decision: [#42](https://github.com/martonpaulo/martonpaulo.github.io/issues/42)
+- paths: `src/lib/earlier.ts`, `src/pages/projects/earlier.astro`, `tests/status.test.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## PRJ-14: One list of Earlier work
 
@@ -160,7 +161,7 @@ Retired products, older projects and course exercises must be listed only on the
 
 ## PRJ-16: Earlier work is not indexed
 
-The Earlier work tab must carry `noindex` and be left out of the sitemap in `astro.config.ts` (a retired project has no page of its own since [#57](https://github.com/martonpaulo/martonpaulo.github.io/issues/57)), so martonpaulo/domain, which lists martonpaulo.com from the sitemap, does not list them either; `scripts/earlier-build-check.mjs` checks the build for this, and that no page links the archive's root, which serves nothing.
+The Earlier work page must carry `noindex` and be left out of the sitemap in `astro.config.ts` (a retired project has no page of its own since [#57](https://github.com/martonpaulo/martonpaulo.github.io/issues/57)), so martonpaulo/domain, which lists martonpaulo.com from the sitemap, does not list it either; `scripts/earlier-build-check.mjs` checks the build for this, and that no page links the archive's root, which serves nothing.
 
 - status: implemented
 - guard: lint
@@ -175,3 +176,12 @@ The Earlier work tab must carry `noindex` and be left out of the sitemap in `ast
 - guard: review
 - paths: `scripts/earlier-periods.mjs`, `db/earlier.json`, `src/content.config.ts`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+
+## PRJ-18: A small version works and says what it is
+
+A small version in `src/demos/` must do the one thing its product does, with data from `db/demos.json` that names no real person, work with a pointer, a finger and a keyboard, never claim to be the full product, and answer in `pnpm demos-check`, which clicks every one and fails on a project that has no check.
+
+- status: implemented
+- guard: lint
+- paths: `src/demos/**`, `db/demos.json`, `scripts/demos-check.mjs`
+- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)

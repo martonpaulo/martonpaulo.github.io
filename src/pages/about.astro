@@ -1,58 +1,87 @@
 ---
-import DefinitionList from "../components/DefinitionList.astro";
-import Hero from "../components/Hero.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import Button from "../components/Button.astro";
+import NamedList from "../components/NamedList.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Quote from "../components/Quote.astro";
+import WorkHistory from "../components/WorkHistory.astro";
 import Base from "../layouts/Base.astro";
-import { aboutDescription, fill } from "../lib/copy";
-import { getCopy, getPerson, getSite } from "../lib/db";
-import { bioParagraphs, languageRows, stackRows, workRows } from "../lib/person";
+import { fill, labelOf } from "../lib/copy";
+import { getCopy, getLinks, getPerson, getSite } from "../lib/db";
+import { bioParagraphs, yearsWorked } from "../lib/person";
 import { profilePageNode } from "../lib/seo";
 
 const person = await getPerson();
 const site = await getSite();
 const { about } = await getCopy();
-const [lead, ...rest] = bioParagraphs(person);
-const title = fill(about.title, { givenName: person.givenName });
-const description = aboutDescription(about.description, person);
+const linkedIn = (await getLinks()).find(({ id }) => id === "linkedin")!;
+const biography = bioParagraphs(person);
+// The biography reads down the first column and goes on in the second.
+const half = Math.ceil(biography.length / 2);
+
+const lists = [
+  {
+    id: "stack",
+    heading: about.stackHeading,
+    items: person.stack.map(({ group, items }) => ({ name: group, detail: labelOf(items) })),
+  },
+  {
+    id: "languages",
+    heading: about.languagesHeading,
+    items: person.languages.map(({ name, level, cefr, certificate }) => ({
+      name,
+      detail: [
+        labelOf([level, cefr]),
+        certificate && fill(about.certificate, { name: certificate }),
+      ]
+        .filter(Boolean)
+        .join(". "),
+    })),
+  },
+  {
+    id: "education",
+    heading: about.educationHeading,
+    items: person.education.map(({ degree, school, place, year }) => ({
+      name: degree,
+      detail: labelOf([school, place, String(year)]),
+    })),
+  },
+  { id: "recognition", heading: about.recognitionHeading, items: person.recognition },
+];
 ---
 
 <Base
-  title={title}
-  description={description}
+  title={about.documentTitle}
+  description={fill(about.description, { years: yearsWorked(person) })}
   jsonLd={[profilePageNode(site, new URL(Astro.url.pathname, site.url).href)]}
 >
-  <Hero title={title} lede={lead} />
+  <PageHeader title={about.title} lede={person.role} />
 
-  <div class="measure">
-    <section class="section" aria-label={about.biographyLabel}>
-      {rest.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
+  <section class="band" aria-label={about.biographyLabel}>
+    <div class="split split--even">
+      <div>{biography.slice(0, half).map((paragraph) => <p class="lede">{paragraph}</p>)}</div>
+      <div>
+        {biography.slice(half).map((paragraph) => <p class="lede">{paragraph}</p>)}
+        <p class="links"><Button href={linkedIn.url} external>{linkedIn.label}</Button></p>
+      </div>
+    </div>
+  </section>
 
-    <section class="section" aria-labelledby="work-heading">
-      <SectionHeading id="work-heading" title={about.workHeading} />
-      <DefinitionList rows={workRows(person, about)} />
-    </section>
+  <section class="band band--soft" aria-labelledby="work-heading">
+    <h2 id="work-heading">{about.workHeading}</h2>
+    <WorkHistory />
+    <Quote />
+  </section>
 
-    <section class="section" aria-labelledby="now-heading">
-      <SectionHeading id="now-heading" title={about.nowHeading} />
-      <ul class="dot-list" role="list">
-        {person.now.map((item) => <li>{item}</li>)}
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="stack-heading">
-      <SectionHeading id="stack-heading" title={about.stackHeading} />
-      <DefinitionList rows={stackRows(person)} />
-    </section>
-
-    <section class="section" aria-labelledby="languages-heading">
-      <SectionHeading id="languages-heading" title={about.languagesHeading} />
-      <DefinitionList rows={languageRows(person)} />
-    </section>
-
-    <section class="section" aria-labelledby="interests-heading">
-      <SectionHeading id="interests-heading" title={about.interestsHeading} />
-      {person.interests.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
+  <div class="band">
+    <div class="split split--even">
+      {
+        lists.map(({ id, heading, items }) => (
+          <section aria-labelledby={`${id}-heading`}>
+            <h2 id={`${id}-heading`}>{heading}</h2>
+            <NamedList items={items} look="rows" />
+          </section>
+        ))
+      }
+    </div>
   </div>
 </Base>

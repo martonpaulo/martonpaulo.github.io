@@ -1,6 +1,5 @@
 .mark {
   flex: none;
-  overflow: visible;
 }
 
 .mark__data {
@@ -17,15 +16,9 @@
 
 .mark__spark {
   fill: var(--logo-spark);
-  transition: transform var(--state-duration) var(--state-ease);
 }
 
-// The spark lands on the stack under the pointer.
-a:hover .mark__spark {
-  transform: var(--state-nudge);
-}
-
-// Forced colours keep the shapes, in the one text colour the visitor chose.
+// Forced colors keep the shapes, in the one text color the visitor chose.
 @media (forced-colors: active) {
   .mark > * {
     fill: CanvasText;
