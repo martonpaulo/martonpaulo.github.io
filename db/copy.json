@@ -295,5 +295,47 @@
     "cli": {
       "one": "Command-line tool"
     }
+  },
+  "sitePrivacy": {
+    "title": "Privacy policy",
+    "documentTitle": "Privacy policy",
+    "description": "What martonpaulo.com collects about a visit: nothing but the technical logs GitHub Pages keeps, no cookies, no analytics, no sign-in.",
+    "updated": "Last changed: {date}.",
+    "date": "2026-12-18",
+    "headings": {
+      "summary": "Summary",
+      "collected": "What is collected",
+      "kept": "Where it is kept",
+      "shared": "Shared with",
+      "signIn": "Sign-in services",
+      "howLong": "How long",
+      "rights": "Your rights",
+      "contact": "Contact",
+      "changed": "Last changed"
+    },
+    "summary": [
+      "This site collects nothing about you. It sets no cookies, runs no analytics and has no forms or accounts."
+    ],
+    "collected": [
+      "The site itself stores no data about a visit. GitHub Pages, which hosts it, may keep technical logs of each request, such as the IP address and the page asked for, under its own privacy statement.",
+      "If you write to the address under Contact, the email you send is kept in the owner's mailbox."
+    ],
+    "kept": ["Server logs stay with GitHub. An email stays in the owner's mailbox."],
+    "shared": [
+      "Nothing is sold, shared or used for advertising. The site loads no third-party scripts, fonts or trackers."
+    ],
+    "signIn": [
+      "The site has no sign-in. The apps it describes have their own policies: the ones that use Google data are linked from their project pages."
+    ],
+    "howLong": [
+      "GitHub keeps its logs as its own statement says. An email is deleted when you ask."
+    ],
+    "rights": [
+      "You may ask what the owner holds about you, and ask for it to be corrected or deleted. Write to the address under Contact; the owner answers within 30 days."
+    ],
+    "contact": "Questions about this policy, or a request about your data:",
+    "changed": "When this policy changes, this page changes first, with a new date at the top.",
+    "historyLink": "Every change to this page, in the site's public repository",
+    "footerLink": "Privacy policy"
   }
 }

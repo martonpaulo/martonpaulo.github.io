@@ -147,6 +147,9 @@ const claim = z.object({
   source: z.string().optional(),
 });
 
+/** The paragraphs of one section of the site's own policy (#131). */
+const sitePrivacyParagraphs = z.array(z.string()).min(1);
+
 /** Every visible string that is not a project's or a person's own content. `{placeholders}` are filled by src/lib/copy.ts. */
 const copy = defineCollection({
   loader: objectFromDb("copy"),
@@ -296,6 +299,38 @@ const copy = defineCollection({
      * - documentTitle: the tab and search title; the visible heading above keeps its own voice.
      */
     notFound: texts("title", "documentTitle", "lede", "description", "home", "work"),
+    /** The site's own privacy policy at /privacy/ (#131): the template's sections, each a list of paragraphs. */
+    sitePrivacy: texts(
+      "title",
+      "documentTitle",
+      "description",
+      "contact",
+      "updated",
+      "changed",
+      "historyLink",
+      "footerLink",
+    ).extend({
+      /** When the page last changed, as YYYY-MM-DD. */
+      date: z.iso.date(),
+      headings: texts(
+        "summary",
+        "collected",
+        "kept",
+        "shared",
+        "signIn",
+        "howLong",
+        "rights",
+        "contact",
+        "changed",
+      ),
+      summary: sitePrivacyParagraphs,
+      collected: sitePrivacyParagraphs,
+      kept: sitePrivacyParagraphs,
+      shared: sitePrivacyParagraphs,
+      signIn: sitePrivacyParagraphs,
+      howLong: sitePrivacyParagraphs,
+      rights: sitePrivacyParagraphs,
+    }),
     kinds: z.object({
       web: kindLabel,
       macos: kindLabel,

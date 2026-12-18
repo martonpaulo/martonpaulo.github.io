@@ -12,7 +12,7 @@ import TextLink from "./TextLink.astro";
 const site = await getSite();
 const person = await getPerson();
 const links = await getLinks();
-const { contact } = await getCopy();
+const { contact, sitePrivacy } = await getCopy();
 const email = links.find(isEmailLink);
 if (!email) throw new Error("db/links.json: no email link");
 const year = new Date().getFullYear();
@@ -41,6 +41,7 @@ const facts = person.facts.slice(0, -1);
   <div class="footer__colophon">
     <p>{fill(contact.colophon, { year, name: person.name })}</p>
     <TextLink href={site.repository} external>{contact.sourceLink}</TextLink>
+    <TextLink href="/privacy/">{sitePrivacy.footerLink}</TextLink>
     <TextLink href={reportBugUrl(site.repository, contact.reportTitle)} external>
       {contact.reportLink}
     </TextLink>

@@ -1,0 +1,9 @@
+// The link to a picture's full size takes no box of its own, so the picture keeps its layout (#131).
+.art-link {
+  display: contents;
+
+  &:focus-visible img {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

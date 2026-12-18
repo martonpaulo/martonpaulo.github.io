@@ -1,9 +1,14 @@
 ---
+import "./ProjectArt.scss";
+
 import { Image } from "astro:assets";
 
 import { artSizes, artWidths, imageQuality, projectArt } from "../lib/images";
 
-/** A project's own drawing. It is decorative beside the project's name; alone, it needs its alt text. */
+/**
+ * A project's own drawing. It is decorative beside the project's name; alone, it needs its alt text,
+ * and then it opens at full size, as a link to the file (landing-pages.md, Pictures open at full size, #131).
+ */
 interface Props {
   slug: string;
   size: keyof typeof artSizes;
@@ -16,14 +21,23 @@ const { slug, size, alt = "", eager = false } = Astro.props;
 const art = projectArt(slug);
 // With its proportion in the style, a picture limited in height takes its room before it loads.
 const style = `--art-ratio: ${art.width} / ${art.height}`;
+const image = {
+  src: art,
+  alt,
+  style,
+  widths: artWidths.filter((width) => width <= art.width),
+  sizes: artSizes[size],
+  quality: imageQuality,
+  loading: eager ? ("eager" as const) : ("lazy" as const),
+};
 ---
 
-<Image
-  src={art}
-  alt={alt}
-  style={style}
-  widths={artWidths.filter((width) => width <= art.width)}
-  sizes={artSizes[size]}
-  quality={imageQuality}
-  loading={eager ? "eager" : "lazy"}
-/>
+{
+  alt ? (
+    <a class="art-link" href={art.src}>
+      <Image {...image} />
+    </a>
+  ) : (
+    <Image {...image} />
+  )
+}

@@ -1,0 +1,57 @@
+---
+import "../styles/pages/privacy.scss";
+
+import PageHeader from "../components/PageHeader.astro";
+import Base from "../layouts/Base.astro";
+import { fill } from "../lib/copy";
+import { fullDate } from "../lib/dates";
+import { getCopy, getLinks, getSite } from "../lib/db";
+import { sitePrivacyHistory } from "../lib/privacy";
+
+/** The site's own privacy policy (#131), in the template's order: the kit of url-standard.md, section 8. */
+const site = await getSite();
+const copy = (await getCopy()).sitePrivacy;
+const email = (await getLinks()).find((link) => link.id === "email");
+if (!email) throw new Error("db/links.json: no email link");
+const { headings } = copy;
+const sections = [
+  { id: "summary", heading: headings.summary, paragraphs: copy.summary },
+  { id: "collected", heading: headings.collected, paragraphs: copy.collected },
+  { id: "kept", heading: headings.kept, paragraphs: copy.kept },
+  { id: "shared", heading: headings.shared, paragraphs: copy.shared },
+  { id: "sign-in", heading: headings.signIn, paragraphs: copy.signIn },
+  { id: "how-long", heading: headings.howLong, paragraphs: copy.howLong },
+  { id: "rights", heading: headings.rights, paragraphs: copy.rights },
+];
+---
+
+<Base title={copy.documentTitle} description={copy.description}>
+  <PageHeader
+    title={copy.title}
+    lede={fill(copy.updated, { date: fullDate(copy.date, site.locale) })}
+  />
+
+  <div class="privacy band">
+    {
+      sections.map(({ id, heading, paragraphs }) => (
+        <section class="privacy__section" aria-labelledby={id}>
+          <h2 id={id}>{heading}</h2>
+          {paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </section>
+      ))
+    }
+
+    <section class="privacy__section" aria-labelledby="contact">
+      <h2 id="contact">{headings.contact}</h2>
+      <p>{copy.contact} <a href={email.url}>{email.handle}</a></p>
+    </section>
+
+    <section class="privacy__section" aria-labelledby="changed">
+      <h2 id="changed">{headings.changed}</h2>
+      <p>{copy.changed}</p>
+      <p><a href={sitePrivacyHistory(site.repository)}>{copy.historyLink}</a></p>
+    </section>
+  </div>
+</Base>

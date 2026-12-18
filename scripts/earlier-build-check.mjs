@@ -248,6 +248,18 @@ if (personLd?.alumniOf?.map(({ name }) => name).join() !== schools.join())
   problems.push("PERSON /: alumniOf differs from the education in db/person.json");
 if (personLd?.jobTitle !== person.role) problems.push(`PERSON /: jobTitle ${personLd?.jobTitle}`);
 
+// Every content picture opens at full size (#131): an `<img>` with alt text sits in a link to its file.
+// An empty alt marks a decoration, which needs none.
+const FULL_SIZE = /<a [^>]*href="[^"#]+\.(?:png|jpe?g|webp|avif|gif|svg)"[^>]*>\s*$/i;
+for (const file of walk(dist).filter((name) => name.endsWith(".html"))) {
+  const html = readFileSync(file, "utf8");
+  for (const image of html.matchAll(/<img\b[^>]*>/g)) {
+    if (/\balt=""/.test(image[0]) || !/\balt=/.test(image[0])) continue;
+    if (!FULL_SIZE.test(html.slice(0, image.index)))
+      problems.push(`FULL SIZE ${file}: ${image[0].slice(0, 80)} has no link to its full size`);
+  }
+}
+
 // Every view has a primary action (#88), and the 404 page has only one: the way home.
 const primariesIn = (html) => html.match(/class="button button--primary"/g)?.length ?? 0;
 const notFound = readFileSync(join(dist, "404.html"), "utf8");

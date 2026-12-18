@@ -9,3 +9,8 @@ export function privacyPath(project: Pick<TargetProject, "slug" | "links">): str
 export function privacyHistory(repository: string): string {
   return `${repository}/commits/main/db/privacy.json`;
 }
+
+/** Where the history of the site's own policy is public: db/copy.json's commits, which hold its words (#131). */
+export function sitePrivacyHistory(repository: string): string {
+  return `${repository}/commits/main/db/copy.json`;
+}
