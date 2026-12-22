@@ -39,6 +39,8 @@ const site = defineCollection({
     /** The noindex archive of frozen builds (martonpaulo/archive); an Earlier work entry lives at <archive><slug>/. */
     archive: z.url().endsWith("/"),
     twitter: z.string().nullable(),
+    /** The one file the site offers, in public/, and the words of its button (rule: CNT-7). */
+    resume: z.object({ label: z.string(), path: z.string().startsWith("/").endsWith(".pdf") }),
   }),
 });
 

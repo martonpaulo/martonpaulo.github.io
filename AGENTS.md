@@ -11,6 +11,7 @@
 - Public identifiers: the domain `martonpaulo.com`. The npm package name is private and never published.
 - Landing page: the site itself, canonical URL `https://martonpaulo.com`, served by GitHub Pages from this repository's `Deploy` workflow, its DNS record off the Cloudflare proxy ([#75](https://github.com/martonpaulo/martonpaulo.github.io/issues/75)). The certificate and header details, and the GitHub settings that look wrong but are settled, are in `docs/rules/hosting.md`.
 - Icon: `public/favicon.svg`
+- Asset folders: `public/marton-paulo-resume.pdf`: the résumé the site offers (rule: CNT-7).
 - Skill packs: core, design, web
 - License: `MIT`
 - Copyright: 2025 Marton Paulo

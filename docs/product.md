@@ -30,6 +30,7 @@ section of the home page), never as a tag on every project ([#62](https://github
 - Tells who Marton is in his own voice: bio, a short dated work history (title, employer and years
   of each role, newest first, [#102](https://github.com/martonpaulo/martonpaulo.github.io/issues/102)), stack, languages with their certificates, education and recognition.
 - Says what a contract needs: from when, in which hours, from where and in which form.
+- Offers a résumé in PDF, from the home page and from Experience ([#129](https://github.com/martonpaulo/martonpaulo.github.io/issues/129)).
 - Makes contact one action away: email, LinkedIn and GitHub from every page.
 - Is found by search engines and previews well when shared: canonical URLs, titles, descriptions,
   Open Graph and Twitter cards, sitemap, robots, and structured data for a person.

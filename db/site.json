@@ -6,5 +6,9 @@
   "locale": "en",
   "repository": "https://github.com/martonpaulo/martonpaulo.github.io",
   "archive": "https://archive.martonpaulo.com/",
-  "twitter": null
+  "twitter": null,
+  "resume": {
+    "label": "Résumé (PDF)",
+    "path": "/marton-paulo-resume.pdf"
+  }
 }

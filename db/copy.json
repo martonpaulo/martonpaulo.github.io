@@ -63,7 +63,7 @@
         "heading": "issues closed across my projects",
         "text": [
           "I run several coding agents at once, each on its own branch. Workbench is the system I built to run them. It takes an idea from a written issue to tested code.",
-          "I did this at work too. At ITX I built a toolkit for our coding agent, and the company recognized me for innovation."
+          "I did this at work too. At ITX I built a toolkit for GitHub Copilot CLI."
         ],
         "source": "All my live projects, counted on GitHub on {date}. Some of them are private."
       },
@@ -144,8 +144,7 @@
     ],
     "workHeading": "At work",
     "work": [
-      "At ITX I built a toolkit for our coding agent. Its skills take a ticket from the brief to a verified change, and MCP servers connect it to the issue tracker, the wiki, and the code.",
-      "ITX recognized me for innovation in January 2026."
+      "At ITX I built a toolkit for GitHub Copilot CLI. Its skills take a ticket from the brief to a verified change, and MCP servers connect the agent to the issue tracker, the wiki, and the code."
     ],
     "workLink": "See my experience"
   },

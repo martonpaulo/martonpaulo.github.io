@@ -11,6 +11,7 @@ Where the site's words and data live, and how they are checked. Moved from `docs
 - [CNT-4: Redirects come from data](#cnt-4-redirects-come-from-data)
 - [CNT-5: An invariant the schema cannot express is a Node test](#cnt-5-an-invariant-the-schema-cannot-express-is-a-node-test)
 - [CNT-6: Only db is durable state](#cnt-6-only-db-is-durable-state)
+- [CNT-7: The résumé is the approved file](#cnt-7-the-résumé-is-the-approved-file)
 
 ## CNT-1: The db folder is the only content
 
@@ -65,3 +66,12 @@ An invariant of `db/` that the schema cannot express, such as unique slugs, a li
 - guard: review
 - paths: `db/**`, `.gitignore`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
+
+## CNT-7: The résumé is the approved file
+
+`public/marton-paulo-resume.pdf` must be the exact file the owner approved, in English and written outside this repository, always at the address `resume.path` of `db/site.json` gives, which the buttons of the home page and of Experience read; it holds no phone, no address beyond the city, no client name of ITX and nothing the Experience page could not say, with that page's titles and dates, so a change to `work` in `db/person.json` needs a new file, and a new file needs the owner's approval and its SHA-256 in `tests/resume.test.mjs`.
+
+- status: implemented
+- guard: test
+- paths: `public/marton-paulo-resume.pdf`, `db/site.json`, `db/person.json`, `src/pages/index.astro`, `src/pages/about.astro`, `tests/resume.test.mjs`
+- decision: [#129](https://github.com/martonpaulo/martonpaulo.github.io/issues/129)

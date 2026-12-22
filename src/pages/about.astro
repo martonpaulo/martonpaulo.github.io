@@ -61,7 +61,10 @@ const lists = [
       <div>{biography.slice(0, half).map((paragraph) => <p class="lede">{paragraph}</p>)}</div>
       <div>
         {biography.slice(half).map((paragraph) => <p class="lede">{paragraph}</p>)}
-        <p class="links"><Button href={linkedIn.url} external>{linkedIn.label}</Button></p>
+        <div class="actions">
+          <Button href={linkedIn.url} external>{linkedIn.label}</Button>
+          <Button href={site.resume.path}>{site.resume.label}</Button>
+        </div>
       </div>
     </div>
   </section>
