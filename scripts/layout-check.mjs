@@ -4,6 +4,8 @@
 //   the long one shows a scrollbar and the page's width changes with it (#43);
 // - a page's title does not start at the one left edge every page shares (#124);
 // - a page is wider than its window, from the narrowest phone to a small desktop (#43);
+// - the address at the end of a page runs past the right gutter (#129);
+// - the biography on Experience, stacked on a phone, breaks in two (#129);
 // - a project's picture leaves its box: a tile on the home page, a cell of the Projects table (#124);
 // - a page moves while it loads: its pictures and scripts are held back, and what they bring must
 //   find its room already kept (#124);
@@ -56,6 +58,8 @@ const MAX_SHIFT = 0.05;
 
 /** The pages with external links whose arrow must never be underlined (#67). */
 const ARROW_PAGES = ["/", "/projects/meantime/", LONG_PAGE];
+/** The page whose biography is one text in two columns. */
+const BIOGRAPHY_PAGE = "/about/";
 /** The boxes that hold a project's picture, by the page that shows them (#124). */
 const PICTURES = { "/": ".project-link__art", "/projects/": ".project-table__picture" };
 /** The symbol after an external link's name: a hidden, drawn box inside the link. */
@@ -148,6 +152,23 @@ try {
       ]);
       if (scroll > client)
         failures.push(`${width}px: ${path} is ${scroll}px wide, the window ${client}px`);
+      const past = await page
+        .locator(".footer__mail")
+        .evaluate(
+          (line) =>
+            line.querySelector("a").getBoundingClientRect().right -
+            line.getBoundingClientRect().right,
+        );
+      if (past > TOLERANCE)
+        failures.push(`${width}px: ${path}: the address runs ${past}px past the gutter`);
+      if (path === BIOGRAPHY_PAGE && width === PAGE_WIDTHS[0]) {
+        const gaps = await page.locator(".split--text .lede").evaluateAll((found) => {
+          const boxes = found.map((paragraph) => paragraph.getBoundingClientRect());
+          return boxes.slice(1).map((box, index) => box.top - boxes[index].bottom);
+        });
+        if (gaps.length === 0 || Math.max(...gaps) - Math.min(...gaps) > TOLERANCE)
+          failures.push(`${width}px: ${path}: uneven biography paragraphs, ${gaps.join(", ")}px`);
+      }
       if (!PICTURES[path]) continue;
       const boxes = await page.locator(PICTURES[path]).evaluateAll(
         (found, slack) =>

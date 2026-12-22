@@ -57,7 +57,7 @@ const lists = [
   <PageHeader title={about.title} lede={person.role} />
 
   <section class="band" aria-label={about.biographyLabel}>
-    <div class="split split--even">
+    <div class="split split--even split--text">
       <div>{biography.slice(0, half).map((paragraph) => <p class="lede">{paragraph}</p>)}</div>
       <div>
         {biography.slice(half).map((paragraph) => <p class="lede">{paragraph}</p>)}
