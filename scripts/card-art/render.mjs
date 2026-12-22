@@ -40,7 +40,7 @@ const REPOS = {
   tabelo: "tabelo",
   "trickle-tabs": "trickle-tabs",
   windowhop: "windowhop",
-  workbench: "infra/workbench",
+  workbench: "workbench/workbench",
 };
 
 // The ground is painted by the card itself and by its ::before, so hiding the words is not enough.
