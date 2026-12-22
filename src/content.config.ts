@@ -168,7 +168,8 @@ const copy = defineCollection({
       workLink: z.string(),
       namesHeading: z.string(),
       claims: z.object({
-        projects: claim,
+        // Its last sentence: `{downloads}` is the sum of every project's own (#125).
+        projects: claim.extend({ downloads: z.string() }),
         agents: claim,
         teams: claim,
         access: claim,

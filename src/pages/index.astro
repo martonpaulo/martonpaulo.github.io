@@ -26,10 +26,11 @@ import {
   getLinks,
   getPerson,
   getProject,
+  getProjects,
   getProjectsBySlug,
   getSite,
 } from "../lib/db";
-import { countText, roundedCount } from "../lib/figures";
+import { countText, downloadsOf, roundedCount } from "../lib/figures";
 import { isEmailLink } from "../lib/links";
 import { yearsWorked } from "../lib/person";
 import { aiPath, projectColors, projectsPath } from "../lib/projects";
@@ -61,10 +62,20 @@ const counted = {
 };
 const ids = Object.keys(counted) as (keyof typeof counted)[];
 const date = fullDate(figures.at, site.locale);
-const claim = (id: keyof typeof counted) => {
+const claim = (id: keyof typeof counted, added: string[] = []) => {
   const { heading, text, source } = claims[id];
-  return { id, figure: counted[id], heading, text, source: source && fill(source, { date }) };
+  return {
+    id,
+    figure: counted[id],
+    heading,
+    text: [...text, ...added],
+    source: source && fill(source, { date }),
+  };
 };
+/** The sum of what each project's page counts, so the two never disagree (#125). */
+const downloads = fill(claims.projects.downloads, {
+  downloads: countText(downloadsOf(await getProjects())),
+});
 /** The AI page has them all. */
 const HOME_RULES = 4;
 ---
@@ -102,7 +113,7 @@ const HOME_RULES = 4;
     <NamedList items={person.names} look="ruled" />
   </section>
 
-  <Claim {...claim("projects")} top>
+  <Claim {...claim("projects", [downloads])} top>
     <ProjectTiles projects={cards} look="cards" />
     <div class="packages">
       <p class="lede">{home.packages}</p>

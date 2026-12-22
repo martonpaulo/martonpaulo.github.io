@@ -21,3 +21,10 @@ export function roundedCount(count: number): string {
   if (count < ROUND_STEP) return countText(count);
   return `${countText(Math.floor(count / ROUND_STEP) * ROUND_STEP)}+`;
 }
+
+/** The downloads recorded for every project, added up; a project with none recorded adds nothing (#125). */
+export function downloadsOf(
+  projects: readonly { metrics?: { downloads?: number | undefined } | undefined }[],
+): number {
+  return projects.reduce((sum, { metrics }) => sum + (metrics?.downloads ?? 0), 0);
+}

@@ -7,6 +7,7 @@ import { test } from "node:test";
 import {
   countText,
   DOWNLOADS_SHOWN_FROM,
+  downloadsOf,
   roundedCount,
   STARS_SHOWN_FROM,
 } from "../src/lib/figures.ts";
@@ -31,11 +32,19 @@ test("a count is grouped as American English writes it", () => {
   assert.equal(countText(1234), "1,234");
 });
 
+// rule: PRJ-7
+test("the downloads of all projects are the sum of each one's", () => {
+  const projects = [{ metrics: { downloads: 12 } }, { metrics: { stars: 3 } }, {}];
+  assert.equal(downloadsOf([...projects, { metrics: { downloads: 30 } }]), 42);
+  assert.equal(downloadsOf([]), 0);
+});
+
 // A number typed into a text goes stale in silence, so the copy names a placeholder instead.
 // rule: PRJ-7
 test("no text writes by hand a number the site counts", async () => {
   const figures = JSON.parse(await read("db/figures.json"));
   const counted = [
+    downloadsOf(JSON.parse(await read("db/projects.json"))),
     figures.closedIssues,
     figures.skills,
     figures.projects,

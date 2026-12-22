@@ -55,6 +55,7 @@
         "text": [
           "I make things to fix my own problems, and then I put most of them online for free. Other people turned out to have the same problems."
         ],
+        "downloads": "People have downloaded my projects {downloads} times.",
         "source": "Every live project on my GitHub, counted on {date}. Some of them are private."
       },
       "agents": {
