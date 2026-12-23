@@ -17,6 +17,7 @@ const SITE_KIND = {
   plugin: "supernote",
   app: "supernote",
   "Mac app": "macos",
+  "browser extension": "extension",
   CLI: "cli",
 };
 /** A tool the project keeps for its own development, not offered to anyone. */

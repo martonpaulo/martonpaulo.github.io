@@ -140,6 +140,17 @@ test("a project whose kinds come from its repository records the file they come 
   );
 });
 
+test("a suite with no Mac app in its repository's list names none in its copy (#136)", () => {
+  for (const project of projects.filter((project) => project.kindsFrom)) {
+    if (project.kinds.includes("macos")) continue;
+    assert.doesNotMatch(
+      JSON.stringify(project),
+      /Mac (app|tool)/,
+      `${project.slug} names a Mac app`,
+    );
+  }
+});
+
 test("links have unique ids and one of them is email", () => {
   const ids = links.map((link) => link.id);
   assert.equal(new Set(ids).size, ids.length);

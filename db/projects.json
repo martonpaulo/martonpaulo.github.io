@@ -113,8 +113,8 @@
   {
     "slug": "ink-tools",
     "name": "Ink Tools",
-    "tagline": "Unofficial plugins and Mac tools for Supernote e-ink tablets.",
-    "description": "Tablet plugins that sync calendars and to-dos, look up a handwritten word, edit pictures, and send pages over LocalSend, with a Mac app that opens .note notebooks and a command line that drives the tablet. The code is TypeScript, React Native, Java, Swift, and Python. Unofficial and not made by Ratta: Supernote names only the device it runs on.",
+    "tagline": "Unofficial plugins and computer tools for Supernote e-ink tablets.",
+    "description": "Tablet plugins that sync calendars and to-dos, look up a handwritten word, edit pictures, and send pages over LocalSend, with a command line that drives the tablet. The code is TypeScript, React Native, Java, Swift, and Python. Unofficial and not made by Ratta: Supernote names only the device it runs on.",
     "year": 2026,
     "stack": ["TypeScript", "React Native", "Java", "Swift", "Python"],
     "links": {
@@ -122,7 +122,7 @@
       "source": "https://github.com/martonpaulo/ink-tools"
     },
     "status": "active",
-    "kinds": ["supernote", "macos", "cli"],
+    "kinds": ["supernote", "extension", "cli"],
     "repo": "martonpaulo/ink-tools",
     "kindsFrom": "docs/tools.json",
     "metrics": {
@@ -140,7 +140,7 @@
       "alt": "A page of an e-ink tablet. The word soup is selected, and a drawing of a soup bowl is under it.",
       "story": {
         "problem": "I like to write on an e-ink tablet, but it could not sync my calendars, look up a handwritten word, or send a page to my Mac.",
-        "built": "So I wrote plugins for the tablet, a Mac app that opens its notebooks, and a command line that controls it. The code is TypeScript, React Native, Java, Swift, and Python.",
+        "built": "So I wrote plugins for the tablet and a command line that controls it. The code is TypeScript, React Native, Java, Swift, and Python.",
         "decided": "Each tool works alone, so you install only what you need. They are unofficial: Supernote names only the tablet they run on."
       },
       "demo": {
