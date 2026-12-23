@@ -40,6 +40,9 @@ jobs:
       - run: pnpm test
       # The archive's folders and db/earlier.json agree (#42).
       - run: pnpm archive-check
+      # The README header agrees with product.json (martonpaulo/workbench#3127).
+      - name: Check the README header
+        run: python3 scripts/header_check.py
 
   # The page frame in the three engines visitors use: the header is whole and covers no content, no
   # page scrolls sideways and every picture loads, at phone, tablet and desktop sizes (#76). Its own job, on

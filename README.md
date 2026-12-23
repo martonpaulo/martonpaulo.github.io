@@ -1,3 +1,5 @@
+<!-- header:start: written by readme_header.py from product.json; never edit by hand -->
+
 <div align="center">
 
 <img src="design/social-card/social-card.jpg" width="100%" alt="The share image of martonpaulo.com: I build the whole product, his name and role, and the window switcher of WindowHop">
@@ -6,11 +8,14 @@
 
 Marton Paulo's personal site: a static portfolio of projects, skills and contact links, built with Astro from a few JSON files.
 
-[![Validate](https://github.com/martonpaulo/martonpaulo.github.io/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/martonpaulo.github.io/actions/workflows/validate.yml) [![Deploy](https://github.com/martonpaulo/martonpaulo.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/martonpaulo/martonpaulo.github.io/actions/workflows/deploy.yml)
+<a href="https://martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/open-in-your-browser-dark.svg"><img src="docs/readme/header/open-in-your-browser-light.svg" height="66" align="middle" alt="Open in your Browser"></picture></a>
 
-[![Astro 7](https://img.shields.io/badge/Astro-7-bc52ee)](https://astro.build) [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6)](https://www.typescriptlang.org/) [![Node 22.12](https://img.shields.io/badge/Node-22.12-5fa04e)](https://nodejs.org/)
+<a href="https://github.com/martonpaulo/martonpaulo.github.io/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/martonpaulo.github.io/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
+<a href="https://github.com/martonpaulo/martonpaulo.github.io/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/martonpaulo.github.io/deploy.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
 
 </div>
+
+<!-- header:end -->
 
 This is the **personal site and portfolio** of Marton Paulo, senior full-stack developer: the
 projects, the bio, the skills and the links, each with its own page. Every word a visitor reads

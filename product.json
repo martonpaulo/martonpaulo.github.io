@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martonpaulo/workbench/main/skills/bench-setup/assets/product.schema.json",
+  "id": "portfolio",
+  "model": "browser",
+  "colors": {
+    "action": {
+      "fill": "#0b6b43",
+      "text": "#ffffff"
+    },
+    "brand": "#0b6b43"
+  },
+  "sentence": "Marton Paulo's personal site: a static portfolio of projects, skills and contact links, built with Astro from a few JSON files.",
+  "cover": {
+    "path": "design/social-card/social-card.jpg",
+    "alt": "The share image of martonpaulo.com: I build the whole product, his name and role, and the window switcher of WindowHop"
+  },
+  "ways": [
+    {
+      "words": "Open in your Browser",
+      "url": "https://martonpaulo.com/"
+    }
+  ],
+  "states": [
+    {
+      "label": "validate"
+    },
+    {
+      "label": "deploy"
+    }
+  ]
+}
