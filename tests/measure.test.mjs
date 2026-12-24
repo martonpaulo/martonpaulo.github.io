@@ -1,5 +1,5 @@
 // Text fills its column (#124): the grid gives a paragraph its width, so no style caps one. The check
-// itself is scripts/text_width_check.py, which `pnpm validate` runs over src/ and dist/.
+// itself is scripts/croqui_check.py, which `pnpm validate` runs over src/ and dist/.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-const check = fileURLToPath(new URL("../scripts/text_width_check.py", import.meta.url));
+const check = fileURLToPath(new URL("../scripts/croqui_check.py", import.meta.url));
 
 /** Runs the width check over one stylesheet and returns its exit code. */
 async function widthCheck(css) {

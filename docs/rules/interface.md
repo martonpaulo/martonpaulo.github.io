@@ -207,7 +207,7 @@ A text must fill the column the layout gives it, with no width of its own, since
 
 - status: implemented
 - guard: test
-- paths: `src/**`, `scripts/text_width_check.py`, `tests/measure.test.mjs`
+- paths: `src/**`, `scripts/croqui_check.py`, `tests/measure.test.mjs`
 - decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## UI-26: One left edge

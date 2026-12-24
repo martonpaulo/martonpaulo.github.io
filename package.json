@@ -31,7 +31,7 @@
     "kinds-check": "node scripts/kinds.mjs --check",
     "demos-check": "node scripts/demos-check.mjs dist",
     "layout-check": "node scripts/layout-check.mjs dist",
-    "text-width-check": "python3 scripts/text_width_check.py src dist",
+    "text-width-check": "python3 scripts/croqui_check.py src dist",
     "state-check": "node scripts/state-check.mjs dist",
     "engines-check": "node scripts/engines-check.mjs dist"
   },

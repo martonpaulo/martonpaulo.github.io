@@ -118,7 +118,8 @@ $external-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
   flex: none;
   padding-inline-start: 0.85em;
   margin-inline-start: 0.28em;
-  background: currentColor;
+  // Only the place of the arrow: Safari paints a flat color outside the mask of an inline box.
+  background: linear-gradient(currentColor, currentColor) right center / 0.85em 0.85em no-repeat;
   mask: $external-arrow right center / 0.85em no-repeat;
   // Not none: forced colors would keep the author's color on the system's background.
   forced-color-adjust: preserve-parent-color;
