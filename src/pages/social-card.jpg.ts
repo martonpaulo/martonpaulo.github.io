@@ -6,8 +6,8 @@ import type { APIRoute } from "astro";
 import satori from "satori";
 import sharp from "sharp";
 
-import { getCopy, getPerson, getSite } from "../../lib/db";
-import { woffToSfnt } from "../../lib/fonts";
+import { getCopy, getPerson, getSite } from "../lib/db";
+import { woffToSfnt } from "../lib/fonts";
 
 // The site's one share image: every page links to it but a project's (owner decision, 2026-09-11),
 // so a link previews as the home page does: its colors, its heading, and one of the products.
@@ -138,16 +138,13 @@ export const GET: APIRoute = async () => {
     .render()
     .asPng();
 
-  // resvg writes a lightly compressed RGBA PNG, over the 300 KB share-image limit (skill-deck
-  // public-pages.md; WhatsApp has a soft limit near it). The card is opaque, so the alpha channel is
-  // dropped and the PNG re-encoded at the highest level with adaptive filtering, without any loss.
-  // Do not add `effort`, `quality`, `colours` or `dither`: each switches sharp to a palette PNG.
-  const png = await sharp(rendered)
-    .removeAlpha()
-    .png({ compressionLevel: 9, adaptiveFiltering: true })
+  // The address standard names a JPEG (#119). The quality keeps the letters' edges clean, with no
+  // chroma subsampling, at a size far below the 300 KB share-image limit.
+  const jpeg = await sharp(rendered)
+    .jpeg({ quality: 90, chromaSubsampling: "4:4:4", mozjpeg: true })
     .toBuffer();
 
-  return new Response(new Uint8Array(png), {
-    headers: { "Content-Type": "image/png" },
+  return new Response(new Uint8Array(jpeg), {
+    headers: { "Content-Type": "image/jpeg" },
   });
 };

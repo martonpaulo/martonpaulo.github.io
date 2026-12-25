@@ -4,8 +4,8 @@
 //   node scripts/indexnow.mjs
 //
 // It reads the site URL from db/site.json and the key from public/indexnow.txt, which the site
-// serves at its root, so the key is public by design. It reads the live sitemap index and its
-// sitemaps, and posts every listed URL. Exit 0 when IndexNow accepts the list (a 2xx status),
+// serves at its root, so the key is public by design. It reads the live sitemap and posts
+// every listed URL. Exit 0 when IndexNow accepts the list (a 2xx status),
 // 1 otherwise. Node's own fetch only.
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -13,7 +13,7 @@ import { pathToFileURL } from "node:url";
 export const ENDPOINT = "https://api.indexnow.org/indexnow";
 export const KEY_PATH = "indexnow.txt";
 
-/** The <loc> values of one sitemap or sitemap index, in order. */
+/** The <loc> values of a sitemap, in order. */
 export const locations = (xml) =>
   [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc.trim());
 
@@ -37,8 +37,7 @@ async function main() {
     if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
     return response.text();
   };
-  const sitemaps = locations(await text(new URL("sitemap-index.xml", siteUrl).href));
-  const urls = (await Promise.all(sitemaps.map(text))).flatMap(locations);
+  const urls = locations(await text(new URL("sitemap.xml", siteUrl).href));
   const body = payload(siteUrl, key, urls);
   const response = await fetch(ENDPOINT, {
     method: "POST",

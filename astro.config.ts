@@ -1,4 +1,7 @@
+import { readdir, rename, rm } from "node:fs/promises";
+
 import sitemap from "@astrojs/sitemap";
+import type { AstroIntegration } from "astro";
 import { defineConfig, fontProviders } from "astro/config";
 
 import earlier from "./db/earlier.json" with { type: "json" };
@@ -6,7 +9,7 @@ import projects from "./db/projects.json" with { type: "json" };
 import site from "./db/site.json" with { type: "json" };
 import { projectKinds, retiredKinds } from "./src/lib/kinds";
 import { oldestSubjects, retiredSubjects } from "./src/lib/subjects";
-import { hasPage, oldPageTarget, pagePath } from "./src/lib/targets";
+import { hasPage, oldPageTarget, pagePath, shortAddresses } from "./src/lib/targets";
 
 // Every live project gets a short redirect (/p/<slug>) that survives the
 // project moving hosts: the target lives in db/projects.json, not in a list here.
@@ -64,6 +67,20 @@ const oldPageRedirects = Object.fromEntries(
 // martonpaulo/domain's map, which lists martonpaulo.com from it.
 const unlisted = new Set([EARLIER_PATH]);
 
+// The address standard has one /sitemap.xml (#119); @astrojs/sitemap writes an index and numbered files.
+// shortcut: one file holds every page, split sitemap-*.xml again past the format's 50,000 URLs.
+const oneSitemap: AstroIntegration = {
+  name: "one-sitemap",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      const files = (await readdir(dir)).filter((name) => /^sitemap-\d+\.xml$/.test(name));
+      if (files.length !== 1) throw new Error(`one sitemap expected, not ${files.length}`);
+      await rename(new URL(files[0]!, dir), new URL("sitemap.xml", dir));
+      await rm(new URL("sitemap-index.xml", dir));
+    },
+  },
+};
+
 export default defineConfig({
   site: site.url,
   trailingSlash: "always",
@@ -76,6 +93,7 @@ export default defineConfig({
     "/p/atlas-tint/": "/p/atlastint/",
     "/dele-diario/": "/delediario/",
     ...projectRedirects,
+    ...Object.fromEntries(projects.flatMap(shortAddresses)),
     ...kindRedirects,
     ...subjectRedirects,
   },
@@ -87,6 +105,7 @@ export default defineConfig({
         return !path.startsWith("/p/") && !path.startsWith("/design/") && !unlisted.has(path);
       },
     }),
+    oneSitemap,
   ],
   fonts: [
     {

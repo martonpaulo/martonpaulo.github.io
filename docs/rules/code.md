@@ -76,11 +76,11 @@ Internal links must end with `/`, since `trailingSlash: "always"` matches how Gi
 
 ## COD-7: The share image mirrors the tokens
 
-The share image in `src/pages/og/site.png.ts` repeats the colors of the tokens as constants, because satori reads no CSS variable, so a change of a token must change those constants too.
+The share image in `src/pages/social-card.jpg.ts` repeats the colors of the tokens as constants, because satori reads no CSS variable, so a change of a token must change those constants too.
 
 - status: implemented
 - guard: review
-- paths: `src/pages/og/site.png.ts`, `src/styles/tokens.scss`
+- paths: `src/pages/social-card.jpg.ts`, `src/styles/tokens.scss`
 - decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## COD-8: A published token is a contract
@@ -134,7 +134,7 @@ Expensive work must stay out of the build's hot paths: share images are the slow
 
 - status: implemented
 - guard: review
-- paths: `src/pages/og/**`, `src/lib/images.ts`
+- paths: `src/pages/social-card.jpg.ts`, `src/lib/images.ts`
 - decision: [#77](https://github.com/martonpaulo/martonpaulo.github.io/issues/77)
 
 ## COD-14: A new pattern is raised first

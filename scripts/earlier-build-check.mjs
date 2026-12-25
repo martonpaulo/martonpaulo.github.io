@@ -19,7 +19,7 @@ import { SHARE_IMAGE } from "../src/lib/pages.ts";
 import { CONTENT_SECURITY_POLICY, REFERRER_POLICY } from "../src/lib/policies.ts";
 import { currentOnly } from "../src/lib/status.ts";
 import { oldestSubjects, retiredSubjects } from "../src/lib/subjects.ts";
-import { hasPage, pagePath } from "../src/lib/targets.ts";
+import { hasPage, pagePath, shortAddresses } from "../src/lib/targets.ts";
 
 const say = (line) => process.stdout.write(`${line}\n`);
 
@@ -44,11 +44,10 @@ const unlisted = [
   "/projects/earlier/",
   ...earlier.filter((e) => e.project).map((e) => `/projects/${e.project}/`),
 ];
-const sitemap = readdirSync(dist)
-  .filter((name) => /^sitemap-\d+\.xml$/.test(name))
-  .map((name) => readFileSync(join(dist, name), "utf8"))
-  .join("\n");
-if (!sitemap) problems.push("NO SITEMAP in " + dist);
+// One sitemap at the standard address, and none beside it (#119).
+const sitemaps = readdirSync(dist).filter((name) => /^sitemap.*\.xml$/.test(name));
+if (sitemaps.join() !== "sitemap.xml") problems.push(`SITEMAP ${dist}: ${sitemaps.join()}`);
+const sitemap = sitemaps.map((name) => readFileSync(join(dist, name), "utf8")).join("\n");
 const inSitemap = (path) => sitemap.includes(`<loc>${new URL(path, site.url)}</loc>`);
 for (const path of unlisted) {
   if (!NOINDEX.test(page(path))) problems.push(`INDEXED ${path}: no noindex meta`);
@@ -62,7 +61,8 @@ for (const path of ["/", "/projects/", "/ai/", "/about/", ...current.map(pagePat
 }
 
 // Every old address is an unlisted redirect page: a subject's tab (#70) leads to the whole list, and
-// the other address of a project with no site of its own to its page (#124).
+// the other address of a project with no site of its own to its page (#124), and a short address to the
+// product's own site (#119).
 const oldAddresses = [
   ...retiredSubjects.map((subject) => [`/projects/${subject}/`, "/projects/"]),
   ...oldestSubjects.map((subject) => [`/projects/subject/${subject}/`, "/projects/"]),
@@ -70,6 +70,7 @@ const oldAddresses = [
   ...current
     .map((project) => [`/projects/${project.slug}/`, pagePath(project)])
     .filter(([from, to]) => from !== to),
+  ...current.flatMap(shortAddresses),
 ];
 for (const [path, target] of oldAddresses) {
   const html = page(path);

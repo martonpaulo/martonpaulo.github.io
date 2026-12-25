@@ -85,19 +85,19 @@ TypeScript stays on major 6 until `astro check` supports 7.
 
 ## How it is put together
 
-| Where                      | What it owns                                                                                                                                |
-| :------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| `db/`                      | Every word of content and interface copy, one JSON file per collection                                                                      |
-| `src/content.config.ts`    | The collections and schemas over `db/`                                                                                                      |
-| `src/lib/`                 | Typed readers and the logic pages call: projects, navigation, seo, copy                                                                     |
-| `src/layouts/Base.astro`   | The `<head>`: title, description, canonical, Open Graph, JSON-LD, fonts                                                                     |
-| `src/components/`          | One `.astro` (markup) beside one `.scss` (style) per component                                                                              |
-| `src/styles/`              | Tokens, element defaults, utilities, motion, the breakpoint mixin, page styles                                                              |
-| `src/demos/`               | The small version of each product: markup, style, script                                                                                    |
-| `src/pages/`               | index, projects, ai, about, a page per project, 404                                                                                         |
-| `src/pages/og/site.png.ts` | The one share image, rendered with satori and resvg                                                                                         |
-| `src/assets/`              | Each project's picture, share card and icon                                                                                                 |
-| `docs/`                    | `rules/` (the rules the code follows), `product.md` (what the site is for and will never do) and `design-system.md` (what each token means) |
+| Where                          | What it owns                                                                                                                                |
+| :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| `db/`                          | Every word of content and interface copy, one JSON file per collection                                                                      |
+| `src/content.config.ts`        | The collections and schemas over `db/`                                                                                                      |
+| `src/lib/`                     | Typed readers and the logic pages call: projects, navigation, seo, copy                                                                     |
+| `src/layouts/Base.astro`       | The `<head>`: title, description, canonical, Open Graph, JSON-LD, fonts                                                                     |
+| `src/components/`              | One `.astro` (markup) beside one `.scss` (style) per component                                                                              |
+| `src/styles/`                  | Tokens, element defaults, utilities, motion, the breakpoint mixin, page styles                                                              |
+| `src/demos/`                   | The small version of each product: markup, style, script                                                                                    |
+| `src/pages/`                   | index, projects, ai, about, a page per project, 404                                                                                         |
+| `src/pages/social-card.jpg.ts` | The one share image, rendered with satori and resvg                                                                                         |
+| `src/assets/`                  | Each project's picture, share card and icon                                                                                                 |
+| `docs/`                        | `rules/` (the rules the code follows), `product.md` (what the site is for and will never do) and `design-system.md` (what each token means) |
 
 <br />
 

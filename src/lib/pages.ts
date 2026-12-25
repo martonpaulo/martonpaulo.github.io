@@ -15,6 +15,6 @@ export interface ShareImage {
   type: "image/png" | "image/jpeg";
 }
 
-/** The site's share image (src/pages/og/site.png.ts): every page links to it but a project page
+/** The site's share image (src/pages/social-card.jpg.ts): every page links to it but a project page
  * whose product has its own card (#63). */
-export const SHARE_IMAGE: ShareImage = { path: "/og/site.png", type: "image/png" };
+export const SHARE_IMAGE: ShareImage = { path: "/social-card.jpg", type: "image/jpeg" };

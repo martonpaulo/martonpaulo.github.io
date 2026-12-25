@@ -48,3 +48,18 @@ export function oldPageTarget(
   if (entry && !entry.planned) return `${archive}${entry.slug}/`;
   return project.links.source ?? earlierPath;
 }
+
+/**
+ * The short address of a project whose product identifier, its slug without the hyphens, is not the
+ * name of its repository, and its privacy page's, each with the page of its own site it leads to
+ * (#119). GitHub answers /<repository>/ itself for every other project with a site.
+ */
+export function shortAddresses(project: TargetProject): [string, string][] {
+  const { live } = project.links;
+  const id = project.slug.replaceAll("-", "");
+  if (!live || !hasPage(project) || id === project.slug) return [];
+  return [
+    [`/${id}/`, live],
+    [`/${id}/privacy/`, new URL("/privacy/", live).href],
+  ];
+}

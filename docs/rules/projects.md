@@ -35,11 +35,11 @@ Every current project must have a page that says what it is, gives the visitor a
 
 ## PRJ-2: The site's share image is generated
 
-The site's share image must be generated, never drawn by hand: `src/pages/og/site.png.ts` renders it with satori and resvg from the copy and a project's picture, for every page but the project pages.
+The site's share image must be generated, never drawn by hand: `src/pages/social-card.jpg.ts` renders it with satori and resvg from the copy and a project's picture, for every page but the project pages.
 
 - status: implemented
 - guard: review
-- paths: `src/pages/og/site.png.ts`
+- paths: `src/pages/social-card.jpg.ts`
 - decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## PRJ-3: A project has one picture
@@ -53,7 +53,7 @@ The site's share image must be generated, never drawn by hand: `src/pages/og/sit
 
 ## PRJ-4: One address for each project page
 
-`src/lib/targets.ts` is the one rule, shared by the pages, the redirects and the checks, for where a project lives here, and every link to a project must follow it: GitHub redirects `martonpaulo.com/<repository>/` to the site a repository has of its own, so the page of a project with its own site is at `/projects/<slug>/`, the page of one without is at `/<slug>/`, a slug is no path the site or such a repository already answers, the other address redirects, and a retired project leads to its frozen build.
+`src/lib/targets.ts` is the one rule, shared by the pages, the redirects and the checks, for where a project lives here, and every link to a project must follow it: GitHub redirects `martonpaulo.com/<repository>/` to the site a repository has of its own, so the page of a project with its own site is at `/projects/<slug>/`, the page of one without is at `/<slug>/`, a slug is no path the site or such a repository already answers, the other address redirects, and a retired project leads to its frozen build. A product identifier that is not its repository's name, such as `inktools`, has a redirect page to the product's own site, and one for its privacy page ([#119](https://github.com/martonpaulo/martonpaulo.github.io/issues/119)).
 
 - status: implemented
 - guard: test

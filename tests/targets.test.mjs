@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { hasPage, oldPageTarget, pagePath } from "../src/lib/targets.ts";
+import { hasPage, oldPageTarget, pagePath, shortAddresses } from "../src/lib/targets.ts";
 
 const live = "https://app.example.com/";
 const source = "https://github.com/example/app";
@@ -29,4 +29,15 @@ test("an old address leads to the page, the frozen build, the source or the list
   assert.equal(to(gone, [{ slug: "app-2020", project: "app" }]), `${archive}app-2020/`);
   assert.equal(to(gone, [{ slug: "app-2020", project: "app", planned: true }]), source);
   assert.equal(to(project({}, "discontinued")), "/projects/earlier/");
+});
+
+test("an identifier that is no repository name leads to the project's own site", () => {
+  const hyphened = { ...project({ live }), slug: "my-app" };
+  assert.deepEqual(shortAddresses(hyphened), [
+    ["/myapp/", live],
+    ["/myapp/privacy/", `${live}privacy/`],
+  ]);
+  assert.deepEqual(shortAddresses(project({ live })), [], "GitHub answers /app/ itself");
+  assert.deepEqual(shortAddresses({ ...hyphened, links: {} }), []);
+  assert.deepEqual(shortAddresses({ ...hyphened, status: "discontinued" }), []);
 });
