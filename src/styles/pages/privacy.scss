@@ -14,7 +14,8 @@
 }
 
 .privacy p + p,
-.privacy__service + .privacy__service {
+.privacy__service + .privacy__service,
+.privacy__service + p {
   margin-top: var(--space-2);
 }
 

@@ -230,21 +230,11 @@
   "privacy": {
     "title": "Privacy policy",
     "documentTitle": "{name} privacy policy",
-    "description": "How {name} uses Google user data: what it reads, where it is kept, who receives it, and how to remove its access.",
-    "updated": "Last updated: {date}.",
+    "description": "The privacy policy of {name}: what data it uses, where it is kept, who receives it, how long it stays, and how to remove it.",
+    "updated": "Last changed: {date}.",
     "projectLink": "Privacy policy",
     "scopesLabel": "Permissions:",
-    "headings": {
-      "whatItDoes": "What it does",
-      "data": "Data it reads",
-      "storage": "Where it is kept",
-      "sharing": "Sharing",
-      "removal": "How to remove it",
-      "limitedUse": "Limited Use",
-      "website": "This website",
-      "contact": "Contact",
-      "changes": "Changes"
-    },
+    "noSignIn": "It signs in to no service.",
     "revokeLink": {
       "label": "Third-party connections of your Google Account",
       "url": "https://myaccount.google.com/connections"
@@ -255,11 +245,9 @@
       "url": "https://developers.google.com/terms/api-services-user-data-policy",
       "after": ", including the Limited Use requirements."
     },
-    "website": [
-      "This page is part of martonpaulo.com, a static site hosted by GitHub Pages. The site sets no cookies, runs no analytics, and has no forms. GitHub may keep technical logs of each visit, such as the IP address, under its own privacy statement."
-    ],
+    "website": "This page is part of martonpaulo.com, a static site hosted by GitHub Pages. The site sets no cookies, runs no analytics, and has no forms. GitHub may keep technical logs of each visit, such as the IP address, under its own privacy statement.",
     "contact": "Questions about this policy, or a request to delete data:",
-    "changes": "When {name}'s use of Google data changes, this page changes first, with a new date at the top.",
+    "changed": "When {name}'s use of data changes, this page changes first, with a new date at the top.",
     "historyLink": "Every change to this page, in the site's public repository"
   },
   "notFound": {

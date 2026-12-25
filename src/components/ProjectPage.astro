@@ -49,7 +49,7 @@ const { name, slug, page } = project;
 
 const links = projectLinks(project, copy);
 const email = (await getLinks()).find(isEmailLink)!;
-// A project whose app signs in to Google says why, and links its privacy policy (#113).
+// A project with a privacy policy here says what it does with data, and links the policy (#113, #119).
 const privacy = await getPrivacyOf(slug);
 // Workbench's story counts its skills, the one number of a story.
 const { skills } = await getFigures();

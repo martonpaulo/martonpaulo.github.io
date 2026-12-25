@@ -2,6 +2,7 @@
 import "../../styles/pages/privacy.scss";
 
 import PageHeader from "../../components/PageHeader.astro";
+import PrivacySection from "../../components/PrivacySection.astro";
 import Base from "../../layouts/Base.astro";
 import { fill } from "../../lib/copy";
 import { getCopy, getLinks, getPrivacy, getProjects, getSite } from "../../lib/db";
@@ -23,11 +24,12 @@ export async function getStaticPaths() {
 
 const { policy, name } = Astro.props;
 const site = await getSite();
-const copy = (await getCopy()).privacy;
+/** The template's order and headings are the site's own policy's: the kit of url-standard.md, section 8. */
+const { privacy: copy, sitePrivacy } = await getCopy();
+const { headings } = sitePrivacy;
 const email = (await getLinks()).find((link) => link.id === "email");
 if (!email) throw new Error("db/links.json: no email link");
-const headings = copy.headings;
-const website = [...copy.website, ...policy.website];
+const usesGoogle = policy.services.length > 0;
 ---
 
 <Base title={fill(copy.documentTitle, { name })} description={fill(copy.description, { name })}>
@@ -38,13 +40,16 @@ const website = [...copy.website, ...policy.website];
   />
 
   <div class="privacy band">
-    <section class="privacy__section" aria-labelledby="what-it-does">
-      <h2 id="what-it-does">{headings.whatItDoes}</h2>
-      {policy.whatItDoes.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
+    <PrivacySection id="summary" heading={headings.summary} paragraphs={policy.summary} />
+    <PrivacySection
+      id="collected"
+      heading={headings.collected}
+      paragraphs={[...policy.collected, copy.website]}
+    />
+    <PrivacySection id="kept" heading={headings.kept} paragraphs={policy.kept} />
+    <PrivacySection id="shared" heading={headings.shared} paragraphs={policy.shared} />
 
-    <section class="privacy__section" aria-labelledby="data">
-      <h2 id="data">{headings.data}</h2>
+    <PrivacySection id="sign-in" heading={headings.signIn}>
       {
         policy.services.map((service) => (
           <div class="privacy__service">
@@ -62,47 +67,39 @@ const website = [...copy.website, ...policy.website];
           </div>
         ))
       }
-    </section>
+      {
+        usesGoogle ? (
+          <p>
+            {fill(copy.limitedUse.before, { name })}
+            <a href={copy.limitedUse.url}>{copy.limitedUse.link}</a>
+            {copy.limitedUse.after}
+          </p>
+        ) : (
+          <p>{copy.noSignIn}</p>
+        )
+      }
+    </PrivacySection>
 
-    <section class="privacy__section" aria-labelledby="storage">
-      <h2 id="storage">{headings.storage}</h2>
-      {policy.storage.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
+    <PrivacySection id="how-long" heading={headings.howLong} paragraphs={policy.howLong} />
+    <PrivacySection id="rights" heading={headings.rights} paragraphs={policy.rights}>
+      {
+        usesGoogle && (
+          <p>
+            <a href={copy.revokeLink.url}>{copy.revokeLink.label}</a>
+          </p>
+        )
+      }
+    </PrivacySection>
 
-    <section class="privacy__section" aria-labelledby="sharing">
-      <h2 id="sharing">{headings.sharing}</h2>
-      {policy.sharing.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
-
-    <section class="privacy__section" aria-labelledby="removal">
-      <h2 id="removal">{headings.removal}</h2>
-      {policy.removal.map((paragraph) => <p>{paragraph}</p>)}
-      <p><a href={copy.revokeLink.url}>{copy.revokeLink.label}</a></p>
-    </section>
-
-    <section class="privacy__section" aria-labelledby="limited-use">
-      <h2 id="limited-use">{headings.limitedUse}</h2>
-      <p>
-        {fill(copy.limitedUse.before, { name })}<a href={copy.limitedUse.url}
-          >{copy.limitedUse.link}</a
-        >{copy.limitedUse.after}
-      </p>
-    </section>
-
-    <section class="privacy__section" aria-labelledby="website">
-      <h2 id="website">{headings.website}</h2>
-      {website.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
-
-    <section class="privacy__section" aria-labelledby="contact">
-      <h2 id="contact">{headings.contact}</h2>
+    <PrivacySection id="contact" heading={headings.contact}>
       <p>{copy.contact} <a href={email.url}>{email.handle}</a></p>
-    </section>
-
-    <section class="privacy__section" aria-labelledby="changes">
-      <h2 id="changes">{headings.changes}</h2>
-      <p>{fill(copy.changes, { name })}</p>
+    </PrivacySection>
+    <PrivacySection
+      id="changed"
+      heading={headings.changed}
+      paragraphs={[fill(copy.changed, { name })]}
+    >
       <p><a href={privacyHistory(site.repository)}>{copy.historyLink}</a></p>
-    </section>
+    </PrivacySection>
   </div>
 </Base>

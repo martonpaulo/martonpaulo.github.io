@@ -1,0 +1,16 @@
+---
+/** One section of a privacy policy: the kit's heading, its paragraphs and what only it holds (#119). */
+interface Props {
+  id: string;
+  heading: string;
+  paragraphs?: string[];
+}
+
+const { id, heading, paragraphs = [] } = Astro.props;
+---
+
+<section class="privacy__section" aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
+  {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <slot />
+</section>

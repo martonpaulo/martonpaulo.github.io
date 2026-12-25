@@ -2,6 +2,7 @@
 import "../styles/pages/privacy.scss";
 
 import PageHeader from "../components/PageHeader.astro";
+import PrivacySection from "../components/PrivacySection.astro";
 import Base from "../layouts/Base.astro";
 import { fill } from "../lib/copy";
 import { fullDate } from "../lib/dates";
@@ -34,24 +35,15 @@ const sections = [
   <div class="privacy band">
     {
       sections.map(({ id, heading, paragraphs }) => (
-        <section class="privacy__section" aria-labelledby={id}>
-          <h2 id={id}>{heading}</h2>
-          {paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-        </section>
+        <PrivacySection id={id} heading={heading} paragraphs={paragraphs} />
       ))
     }
 
-    <section class="privacy__section" aria-labelledby="contact">
-      <h2 id="contact">{headings.contact}</h2>
+    <PrivacySection id="contact" heading={headings.contact}>
       <p>{copy.contact} <a href={email.url}>{email.handle}</a></p>
-    </section>
-
-    <section class="privacy__section" aria-labelledby="changed">
-      <h2 id="changed">{headings.changed}</h2>
-      <p>{copy.changed}</p>
+    </PrivacySection>
+    <PrivacySection id="changed" heading={headings.changed} paragraphs={[copy.changed]}>
       <p><a href={sitePrivacyHistory(site.repository)}>{copy.historyLink}</a></p>
-    </section>
+    </PrivacySection>
   </div>
 </Base>

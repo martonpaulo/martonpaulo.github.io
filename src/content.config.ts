@@ -149,8 +149,8 @@ const claim = z.object({
   source: z.string().optional(),
 });
 
-/** The paragraphs of one section of the site's own policy (#131). */
-const sitePrivacyParagraphs = z.array(z.string()).min(1);
+/** The paragraphs of one section of a privacy policy (#131, #119). */
+const paragraphs = z.array(z.string()).min(1);
 
 /** Every visible string that is not a project's or a person's own content. `{placeholders}` are filled by src/lib/copy.ts. */
 const copy = defineCollection({
@@ -274,17 +274,7 @@ const copy = defineCollection({
       updated: z.string(),
       projectLink: z.string(),
       scopesLabel: z.string(),
-      headings: texts(
-        "whatItDoes",
-        "data",
-        "storage",
-        "sharing",
-        "removal",
-        "limitedUse",
-        "website",
-        "contact",
-        "changes",
-      ),
+      noSignIn: z.string(),
       revokeLink: z.object({ label: z.string(), url: z.url() }),
       /** Google's suggested Limited Use sentence, cut around the policy's link. */
       limitedUse: z.object({
@@ -293,9 +283,9 @@ const copy = defineCollection({
         url: z.url(),
         after: z.string(),
       }),
-      website: z.array(z.string()).min(1),
+      website: z.string(),
       contact: z.string(),
-      changes: z.string(),
+      changed: z.string(),
       historyLink: z.string(),
     }),
     /**
@@ -326,13 +316,13 @@ const copy = defineCollection({
         "contact",
         "changed",
       ),
-      summary: sitePrivacyParagraphs,
-      collected: sitePrivacyParagraphs,
-      kept: sitePrivacyParagraphs,
-      shared: sitePrivacyParagraphs,
-      signIn: sitePrivacyParagraphs,
-      howLong: sitePrivacyParagraphs,
-      rights: sitePrivacyParagraphs,
+      summary: paragraphs,
+      collected: paragraphs,
+      kept: paragraphs,
+      shared: paragraphs,
+      signIn: paragraphs,
+      howLong: paragraphs,
+      rights: paragraphs,
     }),
     kinds: z.object({
       web: kindLabel,
@@ -462,9 +452,9 @@ const earlier = defineCollection({
 });
 
 /**
- * The privacy policy of a project's Google OAuth app, at /<project>/privacy/ (#113): what it reads,
- * with the exact scopes, where it is kept, who receives it and how to remove it. The headings, the
- * Limited Use sentence, the website, contact and changes text are shared, in `copy.privacy`.
+ * The privacy policy of a project with no site of its own, at /<project>/privacy/ (#113), in the
+ * kit's sections (#119). The headings are the site's own policy's, in `copy.sitePrivacy`; the Limited
+ * Use sentence, the website, contact and last-changed text are shared, in `copy.privacy`.
  */
 const privacy = defineCollection({
   loader: listFromDb("privacy", "project"),
@@ -473,17 +463,18 @@ const privacy = defineCollection({
     project: z.string(),
     order: z.number().int(),
     updated: z.iso.date(),
-    /** One sentence on the project page: why the app asks for Google data. */
+    /** The sentence beside the policy's link on the project page. */
     why: z.string(),
-    whatItDoes: z.array(z.string()).min(1),
-    services: z
-      .array(z.object({ name: z.string(), scopes: z.array(z.string()).min(1), use: z.string() }))
-      .min(1),
-    storage: z.array(z.string()).min(1),
-    sharing: z.array(z.string()).min(1),
-    removal: z.array(z.string()).min(1),
-    /** Paragraphs added to the shared website text, such as API keys on public data. */
-    website: z.array(z.string()),
+    summary: paragraphs,
+    collected: paragraphs,
+    kept: paragraphs,
+    shared: paragraphs,
+    /** The Google services it signs in to, with the exact scopes; none for an app with no sign-in. */
+    services: z.array(
+      z.object({ name: z.string(), scopes: z.array(z.string()).min(1), use: z.string() }),
+    ),
+    howLong: paragraphs,
+    rights: paragraphs,
   }),
 });
 
