@@ -14,8 +14,8 @@
     "metrics": {
       "stars": 0,
       "downloads": 0,
-      "closedIssues": 2751,
-      "at": "2026-12-17"
+      "closedIssues": 2990,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "an AI agent system",
@@ -51,9 +51,9 @@
     "repo": "martonpaulo/windowhop",
     "metrics": {
       "stars": 27,
-      "downloads": 775,
-      "closedIssues": 189,
-      "at": "2026-12-17"
+      "downloads": 912,
+      "closedIssues": 194,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a window switcher for macOS",
@@ -90,8 +90,8 @@
     "metrics": {
       "stars": 0,
       "downloads": 0,
-      "closedIssues": 2571,
-      "at": "2026-12-17"
+      "closedIssues": 2632,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "one inbox for every chat on the Mac",
@@ -126,10 +126,10 @@
     "repo": "martonpaulo/ink-tools",
     "kindsFrom": "docs/tools.json",
     "metrics": {
-      "stars": 2,
-      "downloads": 66,
-      "closedIssues": 696,
-      "at": "2026-12-17"
+      "stars": 3,
+      "downloads": 82,
+      "closedIssues": 771,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "plugins for e-ink tablets",
@@ -165,8 +165,8 @@
     "metrics": {
       "stars": 1,
       "downloads": 0,
-      "closedIssues": 421,
-      "at": "2026-12-17"
+      "closedIssues": 428,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a table editor for text",
@@ -205,8 +205,8 @@
     "metrics": {
       "stars": 1,
       "downloads": 0,
-      "closedIssues": 57,
-      "at": "2026-12-17"
+      "closedIssues": 59,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a world map you can color",
@@ -244,9 +244,9 @@
     "repo": "martonpaulo/meantime",
     "metrics": {
       "stars": 2,
-      "downloads": 113,
-      "closedIssues": 28,
-      "at": "2026-12-17"
+      "downloads": 130,
+      "closedIssues": 35,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "world clocks for the Mac",
@@ -284,9 +284,9 @@
     "repo": "martonpaulo/moon-uniform",
     "metrics": {
       "stars": 0,
-      "downloads": 5,
-      "closedIssues": 90,
-      "at": "2026-12-17"
+      "downloads": 10,
+      "closedIssues": 98,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a font for the Moon alphabet",
@@ -325,8 +325,8 @@
     "metrics": {
       "stars": 0,
       "downloads": 0,
-      "closedIssues": 0,
-      "at": "2026-12-17"
+      "closedIssues": 8,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a design plugin for Claude",
@@ -365,8 +365,8 @@
     "metrics": {
       "stars": 0,
       "downloads": 0,
-      "closedIssues": 320,
-      "at": "2026-12-17"
+      "closedIssues": 332,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "Spanish exam practice on iPhone",
@@ -401,9 +401,9 @@
     "repo": "martonpaulo/leve",
     "metrics": {
       "stars": 0,
-      "downloads": 8,
-      "closedIssues": 30,
-      "at": "2026-12-17"
+      "downloads": 50,
+      "closedIssues": 43,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a calm meeting reminder for the Mac",
@@ -439,8 +439,8 @@
     "metrics": {
       "stars": 0,
       "downloads": 0,
-      "closedIssues": 71,
-      "at": "2026-12-17"
+      "closedIssues": 86,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "the rhythms of Pernambuco",
@@ -476,8 +476,8 @@
     "metrics": {
       "stars": 1,
       "downloads": 0,
-      "closedIssues": 30,
-      "at": "2026-12-17"
+      "closedIssues": 31,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "badges from flags",
@@ -513,8 +513,8 @@
     "metrics": {
       "stars": 0,
       "downloads": 0,
-      "closedIssues": 116,
-      "at": "2026-12-17"
+      "closedIssues": 124,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a date picker for Mac apps",
@@ -549,9 +549,9 @@
     "repo": "martonpaulo/trickle-tabs",
     "metrics": {
       "stars": 0,
-      "downloads": 3,
-      "closedIssues": 27,
-      "at": "2026-12-17"
+      "downloads": 10,
+      "closedIssues": 34,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "a tab loader for Brave",
@@ -585,10 +585,10 @@
     "kinds": ["web"],
     "repo": "martonpaulo/lights",
     "metrics": {
-      "stars": 0,
+      "stars": 1,
       "downloads": 0,
-      "closedIssues": 25,
-      "at": "2026-12-17"
+      "closedIssues": 27,
+      "at": "2026-12-26"
     },
     "page": {
       "noun": "generative art in the browser",
