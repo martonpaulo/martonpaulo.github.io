@@ -80,11 +80,11 @@ A Project whose repository is private has no `source` link and a `note`, and its
 
 ## PRJ-7: Numbers are counted
 
-A number the site shows must come from a count, never from a text typed by hand: `GH_TOKEN=… node scripts/metrics.mjs` writes each project's `metrics` in `db/projects.json` and the totals of the account in `db/figures.json` with the day they were read, with the contribution calendar of the last months and the organizations contributed to in them, each with its picture in `src/assets/organizations/`, the build reads only those files, the number of projects is rounded down to the ten (`roundedCount()` in `src/lib/figures.ts`, so 29 reads 20+), the years of work are counted from `careerStart`, closed issues order the Projects table, the downloads on the home page are the sum of the projects' own (`downloadsOf()`, [#125](https://github.com/martonpaulo/martonpaulo.github.io/issues/125)), and the one number that comes from an employer is `teamsFigure` in `db/copy.json`, named with its source.
+A number the site shows must come from a count, never from a text typed by hand: `GH_TOKEN=… node scripts/metrics.mjs` writes each project's `metrics` in `db/projects.json` and the totals of the account in `db/figures.json` with the day they were read, with the contribution calendar of the last months and the organizations contributed to in them, each with its picture in `src/assets/organizations/`, the weekly pass of the owner's main computer counts again with `node scripts/figures-refresh.mjs` and publishes only when a number changed, the day left out, and `pnpm validate` passed, any other end restoring those files ([#126](https://github.com/martonpaulo/martonpaulo.github.io/issues/126)), the build reads only those files, the number of projects is rounded down to the ten (`roundedCount()` in `src/lib/figures.ts`, so 29 reads 20+), the years of work are counted from `careerStart`, closed issues order the Projects table, the downloads on the home page are the sum of the projects' own (`downloadsOf()`, [#125](https://github.com/martonpaulo/martonpaulo.github.io/issues/125)), and the one number that comes from an employer is `teamsFigure` in `db/copy.json`, named with its source.
 
 - status: implemented
 - guard: test
-- paths: `src/lib/figures.ts`, `scripts/metrics.mjs`, `db/figures.json`, `db/projects.json`, `tests/figures.test.mjs`
+- paths: `src/lib/figures.ts`, `scripts/metrics.mjs`, `scripts/figures-refresh.mjs`, `scripts/lib/figures-refresh.mjs`, `db/figures.json`, `db/projects.json`, `tests/figures.test.mjs`, `tests/figures-refresh.test.mjs`
 - decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
 
 ## PRJ-8: Stars and downloads show from a threshold
