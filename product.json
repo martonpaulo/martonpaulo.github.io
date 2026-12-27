@@ -27,5 +27,21 @@
     {
       "label": "deploy"
     }
+  ],
+  "frozen": [
+    {
+      "what": "a public address",
+      "value": "martonpaulo.com",
+      "files": ["astro.config.ts", "public/robots.txt", "db/site.json"],
+      "state": "kept",
+      "reason": "the owner's profiles, résumé and search engines hold it, and DNS points it at GitHub Pages"
+    },
+    {
+      "what": "a public file path",
+      "value": "/marton-paulo-resume.pdf",
+      "files": ["public/marton-paulo-resume.pdf"],
+      "state": "kept",
+      "reason": "job applications and profiles link the résumé at this path"
+    }
   ]
 }
