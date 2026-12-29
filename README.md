@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="design/social-card/social-card.jpg" width="100%" alt="The share image of martonpaulo.com: I build the whole product, his name and role, and the window switcher of WindowHop">
+<img src="design/social-card/social-card.jpg" width="100%" alt="The share image of martonpaulo.com: Marton Paulo, I build the whole product, his role, and real screens of Panoram, Batuque, Meantime and Country Badge">
 
 # Portfolio
 

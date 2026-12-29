@@ -1,8 +1,8 @@
 {
   "start": "<!-- header:start: written by readme_header.py from product.json; never edit by hand -->",
   "end": "<!-- header:end -->",
-  "product": "9448569fce502a3e4eb65a33107b6da2aaf8c0881a69bfb4ac78b8ffe35eccc4",
-  "block": "855f29c31d0665db9592ba03a6fbce3dd7d1035ab35599431997e83402655dae",
+  "product": "dbcdb7b89f424a836971fb2918b663f4de9ca71fbfc746b36dba22a4245b01bb",
+  "block": "5cd527e19677f1e2cd07851f47fac026cab19594ce0a4efc2187e10d85782419",
   "pictures": {
     "open-in-your-browser-dark.svg": "0766064ae328ff1a6d6d45b715bc85950f303a3093420f8f32bf5b3263897ea2",
     "open-in-your-browser-light.svg": "0766064ae328ff1a6d6d45b715bc85950f303a3093420f8f32bf5b3263897ea2"

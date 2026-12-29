@@ -35,12 +35,12 @@ Every current project must have a page that says what it is, gives the visitor a
 
 ## PRJ-2: The site's share image is generated
 
-The site's share image must be generated, never drawn by hand: `src/pages/social-card.jpg.ts` renders it with satori and resvg from the copy and a project's picture, for every page but the project pages.
+The site's share image must be generated, never drawn by hand: `src/pages/social-card.jpg.ts` renders it with satori and resvg from the copy and real screens of four products, `src/assets/screens/<slug>.webp`, for every page but the project pages; a screen is a capture of the running app, never a drawing or a mock-up.
 
 - status: implemented
 - guard: review
-- paths: `src/pages/social-card.jpg.ts`
-- decision: [#124](https://github.com/martonpaulo/martonpaulo.github.io/issues/124)
+- paths: `src/pages/social-card.jpg.ts`, `src/assets/screens/**`
+- decision: [#137](https://github.com/martonpaulo/martonpaulo.github.io/issues/137)
 
 ## PRJ-3: A project has one picture
 
