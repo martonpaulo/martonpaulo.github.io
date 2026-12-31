@@ -1,0 +1,142 @@
+@use "../styles/breakpoints" as bp;
+@use "../styles/states";
+
+.ship-choices {
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.ship-sheet {
+  @include states.on-deep;
+
+  // The night of Teseu's own page, its linen line and the gold of a new part.
+  --sheet: #0b1c2a;
+  --line: #83827c;
+  --new-part: #f2b84b;
+
+  display: grid;
+  gap: var(--space-3) var(--column-gap);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--sheet);
+}
+
+.ship-sheet__art {
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  [data-choose] {
+    cursor: pointer;
+  }
+
+  .sh-line,
+  .sh-plank,
+  .sh-blade {
+    fill: var(--sheet);
+    stroke: var(--line);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+
+  .sh-thin,
+  .sh-sea,
+  .sh-edge,
+  .sh-keel,
+  .sh-shaft,
+  .sh-engrave {
+    fill: none;
+    stroke: var(--line);
+    stroke-linecap: round;
+  }
+
+  .sh-thin,
+  .sh-sea {
+    stroke-width: 1.6;
+  }
+
+  .sh-sea {
+    opacity: 0.6;
+  }
+
+  .sh-edge,
+  .sh-shaft {
+    stroke-width: 3;
+  }
+
+  .sh-keel {
+    stroke-width: 6;
+  }
+
+  .sh-engrave {
+    stroke-width: 2;
+  }
+
+  .sh-port,
+  .sh-rivet {
+    fill: var(--line);
+  }
+
+  &[data-replaced="name"] .sh-plate .sh-line,
+  &[data-replaced="screen"] .sh-sail .sh-line,
+  &[data-replaced="database"] .oar-database .sh-blade,
+  &[data-replaced="vendor"] .oar-vendor .sh-blade,
+  &[data-replaced="all"] .sh-plank {
+    fill: var(--new-part);
+    stroke: var(--new-part);
+  }
+
+  &[data-replaced="all"] .sh-plank {
+    stroke: var(--sheet);
+  }
+
+  &[data-replaced="database"] .oar-database .sh-shaft,
+  &[data-replaced="vendor"] .oar-vendor .sh-shaft {
+    stroke: var(--new-part);
+    stroke-width: 9;
+  }
+
+  &[data-replaced="name"] .sh-plate .sh-engrave,
+  &[data-replaced="screen"] .sh-sail .sh-thin {
+    stroke: var(--sheet);
+  }
+
+  &[data-replaced="name"] .sh-plate .sh-rivet {
+    fill: var(--sheet);
+  }
+}
+
+/* Every answer takes the same place, so the sheet has the height of the longest and nothing moves. */
+.ship-sheet__answers {
+  display: grid;
+}
+
+.ship-sheet__answer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+
+  &.is-shown {
+    visibility: visible;
+  }
+
+  h3 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xl);
+  }
+
+  dt {
+    font-weight: var(--weight-strong);
+  }
+
+  dd {
+    margin: 0 0 var(--space-2);
+  }
+}
+
+@include bp.up("desktop") {
+  .ship-sheet {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+}

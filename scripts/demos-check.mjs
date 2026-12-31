@@ -232,6 +232,20 @@ const CHECKS = {
       "opening starts again": (await text("used-count")) === "1",
     };
   },
+  async teseu({ part, text }) {
+    const shown = () => part("answer").locator("visible=true").locator("h3").allTextContents();
+    const first = await shown();
+    await part("change").nth(1).click();
+    const byButton = await shown();
+    await part("ship").locator('[data-choose="screen"]').click();
+    const byPart = await shown();
+    return {
+      "a change has its own answer": first.length === 1 && first[0] !== byButton[0],
+      "a part of the ship chooses its change": byPart[0] !== byButton[0],
+      "the ship shows the part": (await part("ship").getAttribute("data-replaced")) === "screen",
+      "the answer is said": (await text("says")).startsWith(byPart[0]),
+    };
+  },
   async lights({ part, changed, text }) {
     const start = await text("voice");
     await part("listen").click();

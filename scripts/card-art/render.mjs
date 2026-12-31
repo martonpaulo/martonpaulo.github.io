@@ -6,7 +6,7 @@
 // in. Run it after a product's card changes; nothing in the build depends on it.
 //
 //   pnpm card-art [<slug>...]
-/* global document */
+/* global document, getComputedStyle */
 import path from "node:path";
 
 import sharp from "sharp";
@@ -38,6 +38,7 @@ const REPOS = {
   "moon-uniform": "moon-uniform",
   panoram: "panoram",
   tabelo: "tabelo",
+  teseu: "teseu",
   "trickle-tabs": "trickle-tabs",
   windowhop: "windowhop",
   workbench: "workbench/workbench",
@@ -75,7 +76,11 @@ try {
     await page.locator("[data-card] *").evaluateAll((parts, least) => {
       for (const part of parts) {
         if (part.getBoundingClientRect().width < least) continue;
-        part.style.setProperty("box-shadow", "none", "important");
+        // A shadow inside a part, such as the lower edge of a plank, is the drawing's own.
+        const own = getComputedStyle(part)
+          .boxShadow.split(/,(?![^(]*\))/)
+          .filter((shadow) => shadow.includes("inset"));
+        part.style.setProperty("box-shadow", own.join() || "none", "important");
         part.style.setProperty("filter", "none", "important");
       }
     }, CARD_SIZE.width * FRAME);

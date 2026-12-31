@@ -46,6 +46,7 @@ const OWNER_CURRENT = [
   "moon-uniform",
   "panoram",
   "tabelo",
+  "teseu",
   "trickle-tabs",
   "windowhop",
   "workbench",

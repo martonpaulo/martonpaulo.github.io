@@ -351,6 +351,44 @@
     }
   },
   {
+    "slug": "teseu",
+    "name": "Teseu",
+    "tagline": "Twenty rules that let a project change every part and stay the same project.",
+    "description": "Names, databases, screens, and vendors change with time. Teseu gives each of them one known place, so a change replaces one part and leaves the rest as it was. The rules fit any programming language. A checker holds the ones a program can judge, and a skill for Claude Code applies only the ones that fit a project.",
+    "year": 2026,
+    "stack": ["Python", "JavaScript", "Claude Code"],
+    "links": {
+      "live": "https://teseu.martonpaulo.com/",
+      "source": "https://github.com/martonpaulo/teseu"
+    },
+    "status": "active",
+    "kinds": ["library", "cli"],
+    "repo": "martonpaulo/teseu",
+    "metrics": {
+      "stars": 0,
+      "downloads": 0,
+      "closedIssues": 29,
+      "at": "2027-01-01"
+    },
+    "page": {
+      "noun": "rules for software that grows",
+      "what": "Software architecture rules",
+      "colors": {
+        "deep": "#14324a",
+        "pale": "#d3e6f2"
+      },
+      "alt": "A boat with a white sail. Three of the eight planks of its hull are new.",
+      "story": {
+        "problem": "A new name, a new database, or a new vendor should be a small change. In my own projects it often touched files everywhere, and repairs followed.",
+        "built": "Teseu is twenty short rules for the shape of a project, each with its reason and an example that runs. A command checks the rules a program can judge. A skill for Claude Code reads the rules and says which ones do not fit your project.",
+        "decided": "The rules name no language, host, or vendor. To measure them, one product was built twice, with the rules and without, and the site also shows where they cost more than they gave. A prototype or a script in one file does not need them."
+      },
+      "demo": {
+        "title": "Try it here"
+      }
+    }
+  },
+  {
     "slug": "delediario",
     "name": "DELE Diario",
     "tagline": "Daily iPhone practice with the real task types of DELE C1, DELE C2, and CCSE.",

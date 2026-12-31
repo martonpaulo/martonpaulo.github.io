@@ -36,12 +36,27 @@
   "meantime": {
     "teamLabel": "Your team's city",
     "teams": [
-      { "city": "New York", "zone": "America/New_York" },
-      { "city": "San Francisco", "zone": "America/Los_Angeles" },
-      { "city": "São Paulo", "zone": "America/Sao_Paulo" },
-      { "city": "London", "zone": "Europe/London" }
+      {
+        "city": "New York",
+        "zone": "America/New_York"
+      },
+      {
+        "city": "San Francisco",
+        "zone": "America/Los_Angeles"
+      },
+      {
+        "city": "São Paulo",
+        "zone": "America/Sao_Paulo"
+      },
+      {
+        "city": "London",
+        "zone": "Europe/London"
+      }
     ],
-    "home": { "city": "Valencia", "zone": "Europe/Madrid" },
+    "home": {
+      "city": "Valencia",
+      "zone": "Europe/Madrid"
+    },
     "hours": "{from} to {to} in {city} is {localFrom} to {localTo} for me. I work those hours.",
     "midnight": "midnight",
     "teamClock": "Your team, in {city}",
@@ -178,7 +193,11 @@
   "inkTools": {
     "page": "A page to draw on. A shape becomes clean, and writing stays as you wrote it.",
     "start": "This is Smart Pen. Draw a circle, a triangle, or a rectangle on the page, and lift the pen.",
-    "shapes": { "circle": "Circle", "triangle": "Triangle", "rectangle": "Rectangle" },
+    "shapes": {
+      "circle": "Circle",
+      "triangle": "Triangle",
+      "rectangle": "Rectangle"
+    },
     "clear": "Clear the page",
     "note": "The buttons draw a shape for you.",
     "clean": "That is a {shape}, so the pen made it clean.",
@@ -221,17 +240,101 @@
     "window": "Panoram",
     "apps": ["WhatsApp", "Telegram", "Instagram", "LinkedIn", "Gmail"],
     "messages": [
-      { "app": 0, "from": "Book club", "text": "Same place on Friday?", "time": "10:42 AM" },
-      { "app": 1, "from": "Running group", "text": "7 AM at the river", "time": "10:31 AM" },
-      { "app": 2, "from": "Print shop", "text": "Your poster is ready", "time": "10:17 AM" },
-      { "app": 3, "from": "Recruiter", "text": "Are you open to a call?", "time": "9:58 AM" },
-      { "app": 4, "from": "Landlord", "text": "The plumber comes on Tuesday", "time": "9:40 AM" },
-      { "app": 0, "from": "Dentist", "text": "Your appointment is at 4 PM", "time": "9:21 AM" },
-      { "app": 4, "from": "Library", "text": "Two books are due", "time": "9:05 AM" }
+      {
+        "app": 0,
+        "from": "Book club",
+        "text": "Same place on Friday?",
+        "time": "10:42 AM"
+      },
+      {
+        "app": 1,
+        "from": "Running group",
+        "text": "7 AM at the river",
+        "time": "10:31 AM"
+      },
+      {
+        "app": 2,
+        "from": "Print shop",
+        "text": "Your poster is ready",
+        "time": "10:17 AM"
+      },
+      {
+        "app": 3,
+        "from": "Recruiter",
+        "text": "Are you open to a call?",
+        "time": "9:58 AM"
+      },
+      {
+        "app": 4,
+        "from": "Landlord",
+        "text": "The plumber comes on Tuesday",
+        "time": "9:40 AM"
+      },
+      {
+        "app": 0,
+        "from": "Dentist",
+        "text": "Your appointment is at 4 PM",
+        "time": "9:21 AM"
+      },
+      {
+        "app": 4,
+        "from": "Library",
+        "text": "Two books are due",
+        "time": "9:05 AM"
+      }
     ],
     "says": [
       "Seven messages in five apps. You open each one to find them.",
       "One window, in order of time. Each message still says where it came from."
+    ]
+  },
+  "teseu": {
+    "ask": "What do you want to change?",
+    "hint": "The project is drawn as a boat. Choose a change, and what it replaces turns gold.",
+    "on": "On the boat",
+    "changed": "Changes",
+    "stays": "Stays",
+    "changes": [
+      {
+        "id": "name",
+        "label": "The name",
+        "title": "A new name changes one value",
+        "on": "The plate on the bow.",
+        "changes": "One value. The name is data, kept in one place.",
+        "stays": "The frozen values. They are written down, so a new name does not touch them."
+      },
+      {
+        "id": "database",
+        "label": "The database",
+        "title": "A new database changes one adapter",
+        "on": "One oar. The database is in the sea, and an oar is the adapter that reaches it.",
+        "changes": "One adapter, the only file that knows the store.",
+        "stays": "The core and the screens. Stored data keeps one owner and one version."
+      },
+      {
+        "id": "screen",
+        "label": "The screen",
+        "title": "A new screen adds one form",
+        "on": "The sail.",
+        "changes": "One form. A second form shares the core and the edges.",
+        "stays": "The rules of the product. A rule lives where every client reaches it."
+      },
+      {
+        "id": "vendor",
+        "label": "A vendor",
+        "title": "A new vendor changes one adapter",
+        "on": "One oar. The vendor is in the sea, and an oar is the adapter that reaches it.",
+        "changes": "One adapter, the only file that names the vendor.",
+        "stays": "The core, and every test but the adapter's own."
+      },
+      {
+        "id": "all",
+        "label": "Every part",
+        "title": "Every plank is new, and it is still the same boat",
+        "on": "Every plank of the hull.",
+        "changes": "Every plank, one at a time.",
+        "stays": "The rules of the product, the data of its people, and the promises made to others."
+      }
     ]
   }
 }

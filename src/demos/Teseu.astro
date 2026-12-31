@@ -1,0 +1,61 @@
+---
+import "./demos.scss";
+import "./Teseu.scss";
+
+import { teseu as words } from "../../db/demos.json";
+import ship from "./assets/teseu-ship.svg?raw";
+
+/**
+ * Teseu's own sheet: a project drawn as the ship of Theseus. The visitor chooses a change, and the
+ * part it replaces turns gold, beside what changes and what stays. The drawing and the answers are
+ * the ones of Teseu's site (its scripts/landing_art.mjs).
+ */
+const [first] = words.changes;
+---
+
+<div class="demo" data-demo="teseu">
+  <p class="lede">{words.hint}</p>
+  <div class="demo-choices ship-choices" role="group" aria-label={words.ask}>
+    {
+      words.changes.map(({ id, label }) => (
+        <button
+          class="demo-choice"
+          type="button"
+          aria-pressed={`${id === first!.id}`}
+          data-change={id}
+          data-part="change"
+        >
+          {label}
+        </button>
+      ))
+    }
+  </div>
+  <div class="ship-sheet">
+    <div class="ship-sheet__art" data-replaced={first!.id} data-part="ship">
+      <Fragment set:html={ship} />
+    </div>
+    <div class="ship-sheet__answers">
+      {
+        words.changes.map(({ id, title, on, changes, stays }) => (
+          <div
+            class:list={["ship-sheet__answer", { "is-shown": id === first!.id }]}
+            data-part="answer"
+          >
+            <h3>{title}</h3>
+            <dl>
+              <dt>{words.on}</dt>
+              <dd>{on}</dd>
+              <dt>{words.changed}</dt>
+              <dd>{changes}</dd>
+              <dt>{words.stays}</dt>
+              <dd>{stays}</dd>
+            </dl>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-part="says"></p>
+</div>
+
+<script src="./teseu.ts"></script>

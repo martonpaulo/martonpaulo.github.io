@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 900 462" aria-hidden="true">
+<defs><clipPath id="teseu-hull"><path d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/></clipPath></defs>
+<path class="sh-sea" d="M-30,410q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0q37.5,-9 75,0"/>
+<path class="sh-thin" d="M440,66L142,172M440,66L788,244"/>
+<rect class="sh-line" x="435" y="60" width="10" height="238" rx="3"/>
+<g class="sh-sail" data-choose="screen"><path class="sh-line" d="M300,92H580C593,150 591,206 572,252H308C289,206 287,150 300,92Z"/>
+<path class="sh-thin" d="M370,94C362,150 364,204 372,250M440,94V250M510,94C518,150 516,204 508,250"/></g>
+<rect class="sh-line" x="290" y="84" width="300" height="9" rx="4"/>
+<path class="sh-shaft" d="M158,282L124,470"/><path class="sh-blade" d="M131,428L112,486L126,490L140,432Z"/>
+<path class="sh-line" d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/>
+<g clip-path="url(#teseu-hull)" data-choose="all">
+<rect class="sh-plank" x="99" y="300" width="188" height="32" rx="4"/><rect class="sh-plank" x="293" y="300" width="322" height="32" rx="4"/><rect class="sh-plank" x="621" y="300" width="136" height="32" rx="4"/><rect class="sh-plank" x="763" y="300" width="104" height="32" rx="4"/>
+<rect class="sh-plank" x="99" y="336" width="102" height="32" rx="4"/><rect class="sh-plank" x="207" y="336" width="174" height="32" rx="4"/><rect class="sh-plank" x="387" y="336" width="176" height="32" rx="4"/><rect class="sh-plank" x="569" y="336" width="162" height="32" rx="4"/><rect class="sh-plank" x="737" y="336" width="130" height="32" rx="4"/>
+<rect class="sh-plank" x="123" y="372" width="204" height="32" rx="4"/><rect class="sh-plank" x="333" y="372" width="184" height="32" rx="4"/><rect class="sh-plank" x="523" y="372" width="168" height="32" rx="4"/><rect class="sh-plank" x="697" y="372" width="170" height="32" rx="4"/>
+</g>
+<path class="sh-edge" d="M132,296H770L778,246Q790,234 801,246L797,318Q813,356 864,380L812,399Q790,405 760,409C600,433 300,433 196,411C150,399 112,356 100,296C92,246 100,196 127,160Q141,146 153,160C134,196 126,250 132,296Z"/>
+<rect class="sh-line" x="150" y="287" width="612" height="10" rx="3"/>
+<path class="sh-thin" d="M132,158Q120,140 104,138M139,152Q134,132 122,122M148,154Q150,134 144,120"/>
+<ellipse class="sh-line" cx="778" cy="330" rx="11" ry="7"/><circle class="sh-port" cx="780" cy="330" r="3.4"/>
+<rect class="sh-line sh-hold" x="312" y="302" width="280" height="28" rx="6"/>
+<path class="sh-keel" d="M100,296C112,356 150,399 196,411C300,433 600,433 760,409Q790,405 812,399L864,380"/>
+<g class="sh-plate" data-choose="name"><rect class="sh-line" x="648" y="303" width="92" height="26" rx="4"/><path class="sh-engrave" d="M668,312H720M668,320H704"/><circle class="sh-rivet" cx="657" cy="316" r="2.4"/><circle class="sh-rivet" cx="731" cy="316" r="2.4"/></g>
+<g>
+<g class="sh-oar"><path class="sh-shaft" d="M206,352L166,462"/><path class="sh-blade" d="M171,448L160,478L168,480L177,451Z"/><circle class="sh-port" cx="206" cy="352" r="5"/></g>
+<g class="sh-oar"><path class="sh-shaft" d="M256,352L216,462"/><path class="sh-blade" d="M221,448L210,478L218,480L227,451Z"/><circle class="sh-port" cx="256" cy="352" r="5"/></g>
+<g class="sh-oar oar-database" data-choose="database"><path class="sh-shaft" d="M306,352L266,462"/><path class="sh-blade" d="M271,448L260,478L268,480L277,451Z"/><circle class="sh-port" cx="306" cy="352" r="5"/></g>
+<g class="sh-oar"><path class="sh-shaft" d="M356,352L316,462"/><path class="sh-blade" d="M321,448L310,478L318,480L327,451Z"/><circle class="sh-port" cx="356" cy="352" r="5"/></g>
+<g class="sh-oar"><path class="sh-shaft" d="M406,352L366,462"/><path class="sh-blade" d="M371,448L360,478L368,480L377,451Z"/><circle class="sh-port" cx="406" cy="352" r="5"/></g>
+<g class="sh-oar oar-vendor" data-choose="vendor"><path class="sh-shaft" d="M456,352L416,462"/><path class="sh-blade" d="M421,448L410,478L418,480L427,451Z"/><circle class="sh-port" cx="456" cy="352" r="5"/></g>
+<g class="sh-oar"><path class="sh-shaft" d="M506,352L466,462"/><path class="sh-blade" d="M471,448L460,478L468,480L477,451Z"/><circle class="sh-port" cx="506" cy="352" r="5"/></g>
+<g class="sh-oar"><path class="sh-shaft" d="M556,352L516,462"/><path class="sh-blade" d="M521,448L510,478L518,480L527,451Z"/><circle class="sh-port" cx="556" cy="352" r="5"/></g>
+</g>
+<path class="sh-sea" d="M-30,452q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0q30,-7 60,0"/><path class="sh-sea" d="M-30,486q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0q45,-6 90,0"/>
+</svg>
